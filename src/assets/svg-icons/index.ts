@@ -36,7 +36,9 @@ export { default as trash } from "./trash.svg";
 export { default as trashBlue } from "./trash-blue.svg";
 export { default as editBrand } from "./edit-brand.svg";
 export { default as deleteBrand } from "./delete-brand.svg";
-export { default as moreVertical } from "./more-vertical.svg";
+export { default as lock } from "./lock.svg";
+export { default as pause } from "./pause.svg";
+export { default as play } from "./play.svg";
 export { default as check } from "./check.svg";
 
 export { default as translusentAdd } from "./translusent_add.svg";
@@ -51,5 +53,3 @@ export { default as flowerCutRight } from "./flower-cut-right.svg";
 export { default as checkGreen } from "./check-green.svg";
 export { default as alert } from "./alert.svg";
 export { default as crown } from "./crown.svg";
-
-

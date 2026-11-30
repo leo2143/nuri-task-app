@@ -23,7 +23,7 @@ export default function GoalSubGoalForm() {
   const [modalMessage, setModalMessage] = useState("");
   const [isConflictModal, setIsConflictModal] = useState(false);
 
-  const pageTitle = "Asociar Metas";
+  const pageTitle = "Agregar SubMeta";
 
   const [goalId, setGoalId] = useState("");
   const [parentGoal, setParentGoal] = useState<IGoal | null>(null);

@@ -57,40 +57,40 @@ export default function Button({
   const variantStyles = {
     primary: `
       bg-primary hover:bg-primary-light text-white shadow-lg hover:shadow-xl
-      focus:outline-none focus:ring-4
+      focus:outline-none focus-visible:ring-4
       disabled:opacity-50 disabled:cursor-not-allowed
-      focus:ring-primary/50
+      focus-visible:ring-primary/50
       disabled:hover:bg-primary
     `,
     secondary: `
       bg-secondary hover:bg-secondary-dark hover: text-neutral shadow-lg hover:shadow-xl
-      focus:outline-none focus:ring-4
+      focus:outline-none focus-visible:ring-4
       disabled:opacity-50 disabled:cursor-not-allowed
-      focus:ring-secondary/50
+      focus-visible:ring-secondary/50
       disabled:hover:bg-secondary
     `,
     danger: `
       bg-red-600 hover:bg-red-700 text-white shadow-lg hover:shadow-xl
-      focus:outline-none focus:ring-4
+      focus:outline-none focus-visible:ring-4
       disabled:opacity-50 disabled:cursor-not-allowed
 
-      focus:ring-red-500/50
+      focus-visible:ring-red-500/50
       disabled:hover:bg-red-600
     `,
     success: `
       bg-green-600 hover:bg-green-700 text-white shadow-lg hover:shadow-xl
-      focus:outline-none focus:ring-4
+      focus:outline-none focus-visible:ring-4
       disabled:opacity-50 disabled:cursor-not-allowed
 
-      focus:ring-green-500/50
+      focus-visible:ring-green-500/50
       disabled:hover:bg-green-600
     `,
     brand: `
       bg-brand hover:bg-brand/80 text-white shadow-lg hover:shadow-xl
-      focus:outline-none focus:ring-4
+      focus:outline-none focus-visible:ring-4
       disabled:opacity-50 disabled:cursor-not-allowed
 
-      focus:ring-brand/50
+      focus-visible:ring-brand/50
       disabled:hover:bg-brand
     `,
     ghost: `
@@ -99,13 +99,13 @@ export default function Button({
     outline: `
       bg-white text-primary border-2 border-primary
       hover:bg-primary/5
-      focus:outline-none focus:ring-4 focus:ring-primary/50
+      focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/50
       disabled:opacity-50 disabled:cursor-not-allowed
     `,
     onDark: `
       bg-neutral text-secondary-dark
       hover:bg-brand
-      focus:outline-none focus:ring-4 focus:ring-brand/50
+      focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/50
       disabled:opacity-50 disabled:cursor-not-allowed
     `,
   };

@@ -27,7 +27,7 @@ import { goalService } from "../../services/goalService";
 import { todoservice } from "../../services/todoService";
 import Loading from "../../components/Loading";
 import FilterableList from "../../components/FilterableList";
-import GoalOverflowMenu from "../../components/GoalOverflowMenu";
+import GoalPauseToggle from "../../components/GoalPauseToggle";
 import { canCloseGoal } from "../../utils/canCloseGoal";
 import {
   goalFilterConfig,
@@ -50,11 +50,11 @@ function withTrailingPeriod(text: string): string {
  * Mensaje del diálogo de reapertura. Si el padre directo también está
  * completado, se reabre en cascada y el texto lo nombra.
  */
-function buildReopenMessage(goalTitle: string, parentTitle: string | null) {
+function buildReopenMessage(parentTitle: string | null) {
   const cascade = parentTitle
     ? ` Como es parte de “${parentTitle}”, esa meta también se reabre.`
     : "";
-  return `“${goalTitle}” vuelve a estar activa y le podés sumar tareas y submetas.${cascade} Lo que lograste no se pierde: tu progreso, métricas y logros quedan como están.`;
+  return `Tu meta vuelve a estar activa, vas a poder sumar tareas y submetas.${cascade}`;
 }
 
 export default function GoalDetail() {
@@ -377,7 +377,7 @@ export default function GoalDetail() {
   };
 
   /**
-   * En una meta completada, "+" y "Asociar Meta" piden reabrirla primero.
+   * En una meta completada, "+" y "Agregar SubMeta" piden reabrirla primero.
    * Solo se nombra el padre directo, y solo si también está completado.
    */
   const handleRequestReopen = async () => {
@@ -520,7 +520,7 @@ export default function GoalDetail() {
     <section className="max-w-4xl mx-auto flex flex-col">
       <div className="bg-secondary-dark rounded-lg p-5 text-white flex flex-col gap-5">
         <div className="flex items-center justify-between gap-3">
-          <StatusBadge status={goal.status} />
+          <StatusBadge status={goal.status} showLock />
           <div className="flex items-center gap-3 shrink-0">
             <Link
               to={`/goals/${goal._id}/edit`}
@@ -547,11 +547,11 @@ export default function GoalDetail() {
                 className="w-5 h-5 shrink-0"
               />
             </button>
-            <GoalOverflowMenu
+            <GoalPauseToggle
               status={goal.status}
               disabled={updatingStatus}
-              onPause={() => void handleStatusChange("paused")}
-              onResume={() => void handleStatusChange("active")}
+              onPause={() => handleStatusChange("paused")}
+              onResume={() => handleStatusChange("active")}
             />
           </div>
         </div>
@@ -608,11 +608,11 @@ export default function GoalDetail() {
                 variant="onDark"
                 size="sm"
                 fullWidth
-                className="text-base h-10 shadow-none hover:scale-100"
+                className="h-10 !rounded-[9px] border-2 border-solid border-primary !bg-neutral !text-base !text-primary shadow-none hover:scale-100 hover:!bg-neutral-dark"
                 disabled={updatingStatus || isClosingGoal}
                 onClick={() => setIsCloseModalOpen(true)}
               >
-                Cerrar meta
+                Finalizar
               </Button>
             </div>
           )}
@@ -628,7 +628,7 @@ export default function GoalDetail() {
           className="mt-3 h-[42px] rounded-[9px] text-base shadow-none hover:scale-100 [&_img]:size-6 [&_img]:left-5"
           onClick={() => void handleRequestReopen()}
         >
-          Asociar Meta
+          Agregar SubMeta
         </Button>
       ) : (
         <ButtonLink
@@ -639,7 +639,7 @@ export default function GoalDetail() {
           icon="add"
           className="mt-3 h-[42px] rounded-[9px] text-base shadow-none hover:scale-100 [&_img]:size-6 [&_img]:left-5"
         >
-          Asociar Meta
+          Agregar SubMeta
         </ButtonLink>
       )}
 
@@ -647,7 +647,7 @@ export default function GoalDetail() {
         <TabGroup
           tabs={[
             { id: "tasks", label: "Tareas" },
-            { id: "subgoals", label: "Metas Asociadas" },
+            { id: "subgoals", label: "SubMetas" },
           ]}
           activeTab={activeTab}
           onTabChange={(tabId) => setActiveTab(tabId as TabType)}
@@ -719,9 +719,9 @@ export default function GoalDetail() {
         isOpen={isCloseModalOpen}
         onClose={() => setIsCloseModalOpen(false)}
         onConfirm={handleConfirmCloseGoal}
-        title="¿Cerrar meta?"
-        message="Completaste los pasos. ¿La damos por cerrada?"
-        confirmText="Cerrar meta"
+        title="¿Finalizar meta?"
+        message="Completaste los pasos. ¿La damos por finalizada?"
+        confirmText="Finalizar"
         cancelText="Todavía no"
         variant="success"
         loading={isClosingGoal}
@@ -732,7 +732,7 @@ export default function GoalDetail() {
         onClose={() => setIsReopenModalOpen(false)}
         onConfirm={() => void handleConfirmReopen()}
         title="¿La reabrimos?"
-        message={buildReopenMessage(goal.title, reopenParentTitle)}
+        message={buildReopenMessage(reopenParentTitle)}
         confirmText="Reabrir"
         cancelText="Ahora no"
         variant="reopen"
