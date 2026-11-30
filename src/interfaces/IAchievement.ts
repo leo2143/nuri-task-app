@@ -68,21 +68,6 @@ export interface IAchievement {
 }
 
 /**
- * Interface para estadísticas de logros
- */
-export interface IAchievementStats {
-  total: number;
-  byType: {
-    task: number;
-    goal: number;
-    metric: number;
-    streak: number;
-  };
-  active: number;
-  inactive: number;
-}
-
-/**
  * Interface para crear un nuevo logro (solo admin)
  */
 export interface ICreateAchievement {
