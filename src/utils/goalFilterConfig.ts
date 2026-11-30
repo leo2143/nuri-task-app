@@ -1,6 +1,6 @@
 import type { FilterConfig, FilterValues } from "../interfaces";
 
-/** Filtros compartidos para listados de metas (Mis Metas y Metas Asociadas). */
+/** Filtros compartidos para listados de metas (Mis Metas y SubMetas). */
 export const goalFilterConfig: FilterConfig[] = [
   {
     key: "status",

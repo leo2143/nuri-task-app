@@ -377,7 +377,7 @@ export default function GoalDetail() {
   };
 
   /**
-   * En una meta completada, "+" y "Asociar Meta" piden reabrirla primero.
+   * En una meta completada, "+" y "Agregar SubMeta" piden reabrirla primero.
    * Solo se nombra el padre directo, y solo si también está completado.
    */
   const handleRequestReopen = async () => {
@@ -628,7 +628,7 @@ export default function GoalDetail() {
           className="mt-3 h-[42px] rounded-[9px] text-base shadow-none hover:scale-100 [&_img]:size-6 [&_img]:left-5"
           onClick={() => void handleRequestReopen()}
         >
-          Asociar Meta
+          Agregar SubMeta
         </Button>
       ) : (
         <ButtonLink
@@ -639,7 +639,7 @@ export default function GoalDetail() {
           icon="add"
           className="mt-3 h-[42px] rounded-[9px] text-base shadow-none hover:scale-100 [&_img]:size-6 [&_img]:left-5"
         >
-          Asociar Meta
+          Agregar SubMeta
         </ButtonLink>
       )}
 
@@ -647,7 +647,7 @@ export default function GoalDetail() {
         <TabGroup
           tabs={[
             { id: "tasks", label: "Tareas" },
-            { id: "subgoals", label: "Metas Asociadas" },
+            { id: "subgoals", label: "SubMetas" },
           ]}
           activeTab={activeTab}
           onTabChange={(tabId) => setActiveTab(tabId as TabType)}
@@ -719,9 +719,9 @@ export default function GoalDetail() {
         isOpen={isCloseModalOpen}
         onClose={() => setIsCloseModalOpen(false)}
         onConfirm={handleConfirmCloseGoal}
-        title="¿Cerrar meta?"
-        message="Completaste los pasos. ¿La damos por cerrada?"
-        confirmText="Cerrar meta"
+        title="¿Finalizar meta?"
+        message="Completaste los pasos. ¿La damos por finalizada?"
+        confirmText="Finalizar"
         cancelText="Todavía no"
         variant="success"
         loading={isClosingGoal}
