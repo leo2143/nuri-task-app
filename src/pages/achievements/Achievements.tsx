@@ -22,15 +22,11 @@ export default function AchievementList() {
 
       if (tierDiff !== 0) return tierDiff;
 
-      // Los bloqueados no traen título: van después de los accesibles del mismo tier
-      if (!currentAchievement.isAccessible || !nextAchievement.isAccessible) {
-        return (
-          Number(!currentAchievement.isAccessible) -
-          Number(!nextAchievement.isAccessible)
-        );
-      }
-
-      return currentAchievement.title.localeCompare(nextAchievement.title, "es");
+      // Offline cache or an older API may still serve locked items without a title.
+      return (currentAchievement.title ?? "").localeCompare(
+        nextAchievement.title ?? "",
+        "es",
+      );
     },
   );
 
