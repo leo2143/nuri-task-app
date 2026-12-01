@@ -1,6 +1,6 @@
 /**
  * Interface para el modelo de Moodboard (Tablero de Inspiración)
- * Representa un tablero visual con imágenes y frases motivacionales
+ * Representa un tablero visual con imágenes motivacionales
  */
 
 /**
@@ -14,13 +14,6 @@ export interface IMoodboardImage {
 }
 
 /**
- * Interface para una frase en el moodboard
- */
-export interface IMoodboardPhrase {
-  phrase: string;
-}
-
-/**
  * Interface para el modelo de Moodboard
  */
 export interface IMoodboard {
@@ -28,7 +21,6 @@ export interface IMoodboard {
   title: string;
   userId: string;
   images: IMoodboardImage[];
-  phrases: IMoodboardPhrase[];
   createdAt?: Date;
   updatedAt?: Date;
 }
@@ -40,7 +32,6 @@ export interface ICreateMoodboard {
   title: string;
   userId: string;
   images?: IMoodboardImage[];
-  phrases?: IMoodboardPhrase[];
 }
 
 /**
@@ -49,7 +40,6 @@ export interface ICreateMoodboard {
 export interface IUpdateMoodboard {
   title?: string;
   images?: IMoodboardImage[];
-  phrases?: IMoodboardPhrase[];
 }
 
 /**
@@ -59,11 +49,4 @@ export interface IAddMoodboardImage {
   imageUrl: string;
   imageAlt: string;
   imagePositionNumber: number;
-}
-
-/**
- * Interface para agregar una frase al moodboard
- */
-export interface IAddMoodboardPhrase {
-  phrase: string;
 }
