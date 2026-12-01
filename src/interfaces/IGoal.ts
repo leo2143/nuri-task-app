@@ -92,7 +92,6 @@ export interface IGoal {
   totalTasks: number;
   completedTasks: number;
   progress: number;
-  calculatedProgress?: number;
   userId: string | IGoalUser;
   createdAt?: Date | string;
   updatedAt?: Date | string;
