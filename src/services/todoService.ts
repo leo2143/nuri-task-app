@@ -83,7 +83,6 @@ export const todoservice = {
    * Obtener una tarea por ID
    * GET /api/todos/:id
    * @requires Bearer Token
-   * NOTA: userId viene poblado con datos del usuario (name, email, avatar)
    */
   getTodoById: async (id: string): Promise<ITodo | null> => {
     try {

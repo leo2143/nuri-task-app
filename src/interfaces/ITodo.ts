@@ -14,16 +14,6 @@ export interface ITodoComment {
 }
 
 /**
- * Interface para datos básicos del usuario en el populate
- */
-export interface ITodoUser {
-  _id: string;
-  name: string;
-  email: string;
-  avatar?: string;
-}
-
-/**
  * Interface para el modelo de Todo
  */
 export interface ITodo {
@@ -35,7 +25,7 @@ export interface ITodo {
   isLocked?: boolean;
   /** Hora del servidor en que se completó; null en tareas pendientes o legacy */
   completedAt?: string | null;
-  userId: string | ITodoUser;
+  userId: string;
   GoalId?: string | null;
   goalTitle?: string | null;
   priority: TodoPriority;

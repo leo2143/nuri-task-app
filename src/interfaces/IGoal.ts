@@ -53,16 +53,6 @@ export interface IReopenGoalResult {
 }
 
 /**
- * Interface para datos básicos del usuario en el populate
- */
-export interface IGoalUser {
-  _id: string;
-  name: string;
-  email: string;
-  avatar?: string;
-}
-
-/**
  * Meta padre poblada por el backend: GET /api/goals (lista) trae { _id, title } y
  * GET /api/goals/:id (detalle) trae { _id, description }
  */
@@ -92,7 +82,7 @@ export interface IGoal {
   totalTasks: number;
   completedTasks: number;
   progress: number;
-  userId: string | IGoalUser;
+  userId: string;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   __v?: number;
