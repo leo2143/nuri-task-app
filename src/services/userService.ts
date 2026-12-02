@@ -228,6 +228,23 @@ export const userService = {
   },
 
   /**
+   * Eliminar la imagen de perfil del usuario autenticado
+   * DELETE /api/user/profile-image
+   * @requires validarToken
+   */
+  deleteProfileImage: async (): Promise<IUserProfile> => {
+    try {
+      const response = await apiClient.delete<ISuccessResponse<IUserProfile>>(
+        `${API_BASE_URL}/api/user/profile-image`,
+      );
+      return response.data.data!;
+    } catch (error) {
+      console.error("Error deleting profile image:", error);
+      throw error;
+    }
+  },
+
+  /**
    * Cierra sesión en el API (limpia la cookie HttpOnly).
    */
   logout: async (): Promise<void> => {
