@@ -25,11 +25,11 @@ export type IAccessibleUserAchievement = IAchievement & {
 };
 
 /**
- * Logro premium bloqueado (usuario sin suscripción activa): la API no envía título, descripción ni reglas.
+ * Logro premium bloqueado (usuario sin suscripción activa): la API envía el título pero no la descripción ni las reglas.
  */
 export type ILockedUserAchievement = Pick<
   IAchievement,
-  "_id" | "tier" | "imageUrl" | "isActive"
+  "_id" | "tier" | "title" | "imageUrl" | "isActive"
 > & {
   isAccessible: false;
   userProgress: IUserProgress;

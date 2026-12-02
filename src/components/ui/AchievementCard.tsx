@@ -8,7 +8,7 @@ interface AchievementCardProps {
 
 /**
  * Tarjeta de logro con tres estados:
- * - bloqueado (premium + usuario free): gris, sin título ni descripción; candado sobre el borde inferior del avatar y la pastilla PRO debajo
+ * - bloqueado (premium + usuario free): gris, con título pero sin descripción; candado sobre el borde inferior del avatar, el título y la pastilla PRO debajo
  * - en progreso (locked/unlocked): saturado-0 + barra de progreso
  * - completado: color completo
  */
@@ -20,7 +20,7 @@ export default function AchievementCard({ achievement }: AchievementCardProps) {
 
         <div className="relative z-10">
           <div className="opacity-40">
-            <Avatar imageUrl={achievement.imageUrl} name="Logro premium" size="md" />
+            <Avatar imageUrl={achievement.imageUrl} name={achievement.title} size="md" />
           </div>
           <svg
             className="absolute left-1/2 -translate-x-1/2 bottom-[-6px] w-7 h-7 text-gray-400"
@@ -38,7 +38,9 @@ export default function AchievementCard({ achievement }: AchievementCardProps) {
           </svg>
         </div>
 
-        <span className="relative z-10 mt-3 text-[10px] font-bold uppercase tracking-widest text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full">
+        <h3 className="mt-3 text-base text-center">{achievement.title}</h3>
+
+        <span className="relative z-10 mt-2 text-[10px] font-bold uppercase tracking-widest text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full">
           PRO
         </span>
         <span className="sr-only">Logro premium bloqueado</span>

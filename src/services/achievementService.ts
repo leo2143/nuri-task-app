@@ -1,7 +1,6 @@
 import apiClient from "../config/axios";
 import type {
   IAchievement,
-  IAchievementStats,
   IAchievementCatalog,
   IAchievementInProgressCount,
   ICreateAchievement,
@@ -57,23 +56,6 @@ export const achievementService = {
       return response.data;
     } catch (error) {
       console.error("Error fetching achievements:", error);
-      throw error;
-    }
-  },
-
-  /**
-   * Obtiene estadísticas globales de logros
-   * GET /api/achievements/stats
-   * @requires validarAdminToken
-   */
-  getAchievementStats: async (): Promise<IAchievementStats> => {
-    try {
-      const response = await apiClient.get<ISuccessResponse<IAchievementStats>>(
-        `${API_BASE_URL}/api/achievements/stats`,
-      );
-      return response.data.data!;
-    } catch (error) {
-      console.error("Error fetching achievement stats:", error);
       throw error;
     }
   },
