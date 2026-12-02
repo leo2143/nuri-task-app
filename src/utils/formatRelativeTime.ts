@@ -11,7 +11,7 @@ const WEEK = DAY * 7;
  * Para fechas mayores a 7 días muestra la fecha formateada.
  * El tiempo relativo solo aplica a instantes; una fecha de calendario (`kind: "calendarDate"`)
  * se muestra siempre como su día guardado, sin corrimiento por zona horaria.
- * @param options.timeZone Zona del usuario para la fecha formateada de los instantes
+ * Los instantes se formatean en APP_TIME_ZONE.
  */
 export function formatRelativeTime(
   dateStr: string,

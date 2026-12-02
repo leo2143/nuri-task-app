@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import Loading from "../../components/Loading";
-import { useAppNavigate, useAuthState } from "../../hooks";
+import { useAppNavigate } from "../../hooks";
 import StateMessage from "../../components/StateMessage";
 import { notificationApiService } from "../../services/notificationApiService";
 import { formatRelativeTime } from "../../utils";
@@ -41,7 +41,6 @@ function NotificationIcon({ type }: { type: NotificationType }) {
 
 export default function Notifications() {
   const navigate = useAppNavigate();
-  const { user } = useAuthState();
   const [notifications, setNotifications] = useState<INotification[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -144,7 +143,7 @@ export default function Notifications() {
                       {notif.body}
                     </p>
                     <span className="font-body text-xs text-gray-400 mt-1 block">
-                      {formatRelativeTime(notif.createdAt, { timeZone: user?.timezone })}
+                      {formatRelativeTime(notif.createdAt)}
                     </span>
                   </div>
                 </button>

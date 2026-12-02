@@ -1,15 +1,16 @@
 /**
  * Tipo de fecha a mostrar:
- * - instant: un momento (createdAt, completedAt); se muestra en la zona del usuario.
+ * - instant: un momento (createdAt, completedAt); se muestra en la zona de la app (APP_TIME_ZONE).
  * - calendarDate: un día de calendario (dueDate, guardada como YYYY-MM-DDT12:00:00Z); se muestra como el Y-M-D
  *   guardado, sin corrimiento por zona horaria.
  */
 export type DateKind = "instant" | "calendarDate";
 
+/** Zona fija con la que el servidor interpreta y muestra los instantes */
+export const APP_TIME_ZONE = "America/Argentina/Buenos_Aires";
+
 export interface DateDisplayOptions {
   kind?: DateKind;
-  /** Zona del usuario; si falta o `Intl` la rechaza, se usa la del dispositivo */
-  timeZone?: string | null;
 }
 
 /**
@@ -27,7 +28,7 @@ function toCalendarDateInstant(date: Date): Date {
 export function formatMediumDate(
   date: Date,
   locale: string,
-  { kind = "instant", timeZone }: DateDisplayOptions = {},
+  { kind = "instant" }: DateDisplayOptions = {},
 ): string {
   if (kind === "calendarDate") {
     return new Intl.DateTimeFormat(locale, {
@@ -36,15 +37,8 @@ export function formatMediumDate(
     }).format(toCalendarDateInstant(date));
   }
 
-  try {
-    return new Intl.DateTimeFormat(locale, {
-      dateStyle: "medium",
-      timeZone: timeZone ?? undefined,
-    }).format(date);
-  } catch {
-    // Zona rechazada por Intl: se cae a la del dispositivo
-    return new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(
-      date,
-    );
-  }
+  return new Intl.DateTimeFormat(locale, {
+    dateStyle: "medium",
+    timeZone: APP_TIME_ZONE,
+  }).format(date);
 }
