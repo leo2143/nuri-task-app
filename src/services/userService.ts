@@ -45,14 +45,11 @@ export const userService = {
    * POST /api/auth/google
    * @public
    */
-  googleLogin: async (
-    code: string,
-    timezone?: string,
-  ): Promise<IAuthResponse> => {
+  googleLogin: async (code: string): Promise<IAuthResponse> => {
     try {
       const response = await apiClient.post<ISuccessResponse<IAuthResponse>>(
         `${API_BASE_URL}/api/auth/google`,
-        { code, timezone },
+        { code },
       );
 
       return response.data.data!;
@@ -167,26 +164,6 @@ export const userService = {
   },
 
   /**
-   * Sincroniza la zona horaria del usuario con la del dispositivo
-   * PUT /api/user/timezone
-   * El servidor descarta una zona inválida y responde igual con la guardada (updated: false).
-   * @requires validarToken
-   */
-  updateTimezone: async (
-    timezone: string,
-  ): Promise<{ timezone: string; updated: boolean }> => {
-    try {
-      const response = await apiClient.put<
-        ISuccessResponse<{ timezone: string; updated: boolean }>
-      >(`${API_BASE_URL}/api/user/timezone`, { timezone });
-      return response.data.data!;
-    } catch (error) {
-      console.error("Error updating timezone:", error);
-      throw error;
-    }
-  },
-
-  /**
    * Hidrata sesión por cookie. 401 no redirige.
    */
   getSessionProfile: async (): Promise<IUserProfile | null> => {
@@ -246,6 +223,23 @@ export const userService = {
       return response.data.data!;
     } catch (error) {
       console.error("Error updating profile image:", error);
+      throw error;
+    }
+  },
+
+  /**
+   * Eliminar la imagen de perfil del usuario autenticado
+   * DELETE /api/user/profile-image
+   * @requires validarToken
+   */
+  deleteProfileImage: async (): Promise<IUserProfile> => {
+    try {
+      const response = await apiClient.delete<ISuccessResponse<IUserProfile>>(
+        `${API_BASE_URL}/api/user/profile-image`,
+      );
+      return response.data.data!;
+    } catch (error) {
+      console.error("Error deleting profile image:", error);
       throw error;
     }
   },
@@ -420,12 +414,10 @@ export const userService = {
 
   verifyEmail: async (
     token: string,
-    timezone?: string,
   ): Promise<{ message: string; user?: IAuthResponse["user"] }> => {
     try {
       const response = await apiClient.get<ISuccessResponse<{ user: IAuthResponse["user"] }>>(
         `${API_BASE_URL}/api/users/verify-email/${token}`,
-        { params: timezone ? { timezone } : undefined },
       );
       return {
         message: response.data.message || "Email verificado",

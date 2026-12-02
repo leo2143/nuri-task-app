@@ -4,38 +4,17 @@
 export type TodoPriority = "low" | "medium" | "high";
 
 /**
- * Interface para comentarios en una tarea
- */
-export interface ITodoComment {
-  _id?: string;
-  text: string;
-  author: string;
-  date: Date;
-}
-
-/**
- * Interface para datos básicos del usuario en el populate
- */
-export interface ITodoUser {
-  _id: string;
-  name: string;
-  email: string;
-  avatar?: string;
-}
-
-/**
  * Interface para el modelo de Todo
  */
 export interface ITodo {
   _id?: string;
   title: string;
   description?: string;
-  comments: ITodoComment[];
   completed: boolean;
   isLocked?: boolean;
   /** Hora del servidor en que se completó; null en tareas pendientes o legacy */
   completedAt?: string | null;
-  userId: string | ITodoUser;
+  userId: string;
   GoalId?: string | null;
   goalTitle?: string | null;
   priority: TodoPriority;
@@ -88,12 +67,4 @@ export interface ITodoFilters {
   sortOrder?: "asc" | "desc";
   limit?: number;
   cursor?: string;
-}
-
-/**
- * Interface para agregar un comentario a una tarea
- */
-export interface IAddTodoComment {
-  text: string;
-  author: string;
 }

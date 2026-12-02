@@ -128,7 +128,6 @@ export const goalService = {
    * Obtener una meta por ID
    * GET /api/goals/:id
    * @requires Bearer Token
-   * NOTA: userId viene poblado con datos del usuario (name, email, avatar)
    */
   getGoalById: async (id: string): Promise<IGoal | null> => {
     try {

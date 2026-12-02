@@ -5,7 +5,6 @@ import type {
   ISuccessResponse,
   ICreateTodo,
   ITodoFilters,
-  IAddTodoComment,
   IUpdateTodoState,
   ICompletionEvents,
   IWithCompletionEvents,
@@ -83,7 +82,6 @@ export const todoservice = {
    * Obtener una tarea por ID
    * GET /api/todos/:id
    * @requires Bearer Token
-   * NOTA: userId viene poblado con datos del usuario (name, email, avatar)
    */
   getTodoById: async (id: string): Promise<ITodo | null> => {
     try {
@@ -209,27 +207,6 @@ export const todoservice = {
       await apiClient.delete(`${API_BASE_URL}/api/todos/${id}`);
     } catch (error) {
       console.error(`Error deleting Todo ${id}:`, error);
-      throw error;
-    }
-  },
-
-  /**
-   * Agregar un comentario a una tarea
-   * POST /api/todos/:id/comments
-   * @requires Bearer Token
-   */
-  addComment: async (
-    id: string,
-    commentData: IAddTodoComment,
-  ): Promise<ITodo> => {
-    try {
-      const response = await apiClient.post<ISuccessResponse<ITodo>>(
-        `${API_BASE_URL}/api/todos/${id}/comments`,
-        commentData,
-      );
-      return response.data.data!;
-    } catch (error) {
-      console.error(`Error adding comment to Todo ${id}:`, error);
       throw error;
     }
   },

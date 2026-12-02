@@ -59,7 +59,7 @@ export default function UserProfile() {
   const handleImageRemove = async () => {
     try {
       setIsUpdating(true);
-      await userService.updateProfileImage("");
+      await userService.deleteProfileImage();
       await refetch();
     } catch (error) {
       console.error("Error removing profile image:", error);
