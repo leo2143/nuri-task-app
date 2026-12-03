@@ -38,30 +38,6 @@ export interface ISuccessResponse<T = unknown> extends IBaseResponse {
 }
 
 /**
- * Interface para respuestas de error genéricas
- * @property {null} data - Siempre null en errores
- * @property {null} meta - Siempre null en errores genéricos
- */
-export interface IErrorResponse extends IBaseResponse {
-  data: null;
-  meta: null;
-  success: false;
-  status: number;
-}
-
-/**
- * Interface para respuestas de recurso no encontrado (404)
- * @property {null} data - Siempre null
- * @property {null} meta - Siempre null
- */
-export interface INotFoundResponse extends IBaseResponse {
-  data: null;
-  meta: null;
-  status: 404;
-  success: false;
-}
-
-/**
  * Interface para respuestas de recurso creado exitosamente (201)
  * @property {T} data - Datos del recurso creado
  * @property {Object | null} meta - p. ej. `{ emailSent }` en registro
@@ -71,18 +47,6 @@ export interface ICreatedResponse<T = unknown> extends IBaseResponse {
   meta: { emailSent?: boolean } | null;
   status: 201;
   success: true;
-}
-
-/**
- * Interface para errores de validación (400)
- * @property {null} data - Siempre null
- * @property {Object | null} meta - Metadatos con los errores de validación
- */
-export interface IValidationErrorResponse extends IBaseResponse {
-  data: null;
-  meta: { errors: Record<string, string[]> } | null;
-  status: 400;
-  success: false;
 }
 
 /**
@@ -111,34 +75,3 @@ export interface IConflictResponse extends IBaseResponse {
   status: 409;
   success: false;
 }
-
-/**
- * Interface para solicitudes incorrectas (400)
- * Usado para errores generales de solicitud (parámetros faltantes, formato incorrecto, etc.)
- * @property {null} data - Siempre null
- * @property {Object | null} meta - Metadatos con detalles adicionales del error
- * @example
- * // Uso típico: parámetros faltantes, formato incorrecto, etc.
- * const response: IBadRequestResponse = {
- *   success: false,
- *   status: 400,
- *   message: 'El campo email es requerido',
- *   data: null,
- *   meta: { details: { field: 'email', reason: 'required' } }
- * };
- */
-export interface IBadRequestResponse extends IBaseResponse {
-  data: null;
-  meta: { details: unknown } | null;
-  status: 400;
-  success: false;
-}
-
-export type ApiResponse<T = unknown> =
-  | ISuccessResponse<T>
-  | IErrorResponse
-  | INotFoundResponse
-  | ICreatedResponse<T>
-  | IValidationErrorResponse
-  | IConflictResponse
-  | IBadRequestResponse;
