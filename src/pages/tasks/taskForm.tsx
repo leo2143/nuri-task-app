@@ -21,6 +21,7 @@ import { Input, Select, TextArea } from "../../components/ui";
 import Loading from "../../components/Loading";
 import { goalService } from "../../services/goalService";
 import { validateMinLength, validateMaxLength } from "../../utils/validations";
+import { toCalendarDateIso, toDateInputValue } from "../../utils";
 
 export default function TaskForm() {
   const navigate = useAppNavigate();
@@ -182,12 +183,10 @@ export default function TaskForm() {
             }
           }
 
-          let formattedDate = "";
-          if (data.dueDate) {
-            const date = new Date(data.dueDate);
-            formattedDate = date.toISOString().split("T")[0];
-            setDueDate(formattedDate);
-          }
+          const formattedDate = data.dueDate
+            ? toDateInputValue(data.dueDate)
+            : "";
+          setDueDate(formattedDate);
 
           setInitialValues({
             title: data.title,
@@ -283,7 +282,7 @@ export default function TaskForm() {
         title: title.trim(),
         description: description.trim(),
         priority,
-        dueDate: dueDate ? `${dueDate}T12:00:00.000Z` : undefined,
+        dueDate: dueDate ? toCalendarDateIso(dueDate) : undefined,
         GoalId: goalId || undefined,
       };
 
