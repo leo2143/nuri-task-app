@@ -7,9 +7,9 @@
 export type DateKind = "instant" | "calendarDate";
 
 /** Zona fija con la que el servidor interpreta y muestra los instantes */
-export const APP_TIME_ZONE = "America/Argentina/Buenos_Aires";
+const APP_TIME_ZONE = "America/Argentina/Buenos_Aires";
 
-export interface DateDisplayOptions {
+interface DateDisplayOptions {
   kind?: DateKind;
 }
 
