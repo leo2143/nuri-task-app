@@ -237,24 +237,19 @@ export default function TaskForm() {
 
   const validateTitle = (value: string): string => {
     if (!value.trim()) return "Dale un nombre a tu tarea";
-    const minError = validateMinLength(value, 3, "El nombre");
-    if (minError) return minError;
-    const maxError = validateMaxLength(value, 50, "El nombre");
-    if (maxError) return maxError;
-    return "";
+    return (
+      validateMinLength(value, 3, "El nombre") ||
+      validateMaxLength(value, 50, "El nombre") ||
+      ""
+    );
   };
 
-  const handleTitleBlur = () => {
-    setTitleError(validateTitle(title));
-  };
+  const validateDescription = (value: string): string =>
+    validateMaxLength(value, 100, "La descripción") || "";
 
-  const handleDescriptionBlur = () => {
-    if (description.length > 100) {
-      setDescriptionError("La descripción no puede superar los 100 caracteres");
-      return;
-    }
-    setDescriptionError("");
-  };
+  const handleTitleBlur = () => setTitleError(validateTitle(title));
+  const handleDescriptionBlur = () =>
+    setDescriptionError(validateDescription(description));
 
   // Handlers para modales
   const handleSuccessModalClose = () => {
@@ -276,15 +271,10 @@ export default function TaskForm() {
     clearError();
 
     const titleValidationError = validateTitle(title);
-    if (titleValidationError) {
-      setTitleError(titleValidationError);
-      return;
-    }
-
-    if (description.length > 100) {
-      setDescriptionError("La descripción no puede superar los 100 caracteres");
-      return;
-    }
+    const descriptionValidationError = validateDescription(description);
+    setTitleError(titleValidationError);
+    setDescriptionError(descriptionValidationError);
+    if (titleValidationError || descriptionValidationError) return;
 
     try {
       setLoading(true);
