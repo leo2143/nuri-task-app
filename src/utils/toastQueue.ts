@@ -18,24 +18,24 @@ export interface ToastQueueState {
   recentTask: { count: number; at: number } | null;
 }
 
-export const MAX_PENDING_TOASTS = 3;
-export const TASK_MERGE_WINDOW_MS = 2000;
+const MAX_PENDING_TOASTS = 3;
+const TASK_MERGE_WINDOW_MS = 2000;
 
-export const TOAST_PRIORITY: Record<ToastKind, number> = {
+const TOAST_PRIORITY: Record<ToastKind, number> = {
   achievement: 4,
   goal: 3,
   streak: 2,
   task: 1,
 };
 
-export const TASK_SINGLE_MESSAGES = [
+const TASK_SINGLE_MESSAGES = [
   "¡Una menos! Lo estás haciendo bien",
   "¡Tachada! Un pasito más",
   "Hecho es mejor que perfecto",
   "Una menos en la lista, una más en tu historia",
 ];
 
-export const TASK_GROUP_MESSAGES = [
+const TASK_GROUP_MESSAGES = [
   "¡Qué ritmo! Lo estás haciendo increíble",
   "¡Nadás como nutria en el agua!",
   "Una tras otra, ¡imparable!",
@@ -43,7 +43,7 @@ export const TASK_GROUP_MESSAGES = [
   "¡Estás en modo productivo!",
 ];
 
-export const GOAL_MESSAGES = [
+const GOAL_MESSAGES = [
   "No dejaste nada atrás ¡Llegaste al final!✨",
   "¡Cruzaste el río entero!",
   "Lo soñaste, lo planeaste, lo lograste",
@@ -55,7 +55,7 @@ export const GOAL_MESSAGES = [
 function pickMessage(messages: string[]): string {
   return messages[Math.floor(Math.random() * messages.length)];
 }
-export const STREAK_MESSAGES = [
+const STREAK_MESSAGES = [
   "Día a día, brazada a brazada",
   "La constancia también es un logro",
   "A tu ritmo, pero sin soltar el remo",
@@ -65,7 +65,7 @@ export const STREAK_MESSAGES = [
   "Hoy también nadamos juntos",
 ];
 
-export function streakMessageFor(days: number): string {
+function streakMessageFor(days: number): string {
   return STREAK_MESSAGES[Math.abs(days) % STREAK_MESSAGES.length];
 }
 export const initialToastQueueState: ToastQueueState = {

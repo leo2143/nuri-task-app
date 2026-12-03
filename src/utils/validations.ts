@@ -1,10 +1,8 @@
 // ========================================
 // CONSTANTES
 // ========================================
-export const EMAIL_REGEX = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
-export const PASSWORD_MIN_LENGTH = 6;
-export const HAS_UPPERCASE = /[A-Z]/;
-export const HAS_NUMBER = /\d/;
+const EMAIL_REGEX = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+const PASSWORD_MIN_LENGTH = 6;
 
 /**
  * Valida que un campo no esté vacío
@@ -12,7 +10,7 @@ export const HAS_NUMBER = /\d/;
  * @param fieldName - Nombre del campo para el mensaje de error
  * @returns Mensaje de error o null si es válido
  */
-export const validateRequired = (
+const validateRequired = (
   value: string,
   fieldName: string = "Este campo",
 ): string | null => {
@@ -58,7 +56,7 @@ export const validateMaxLength = (
   return null;
 };
 
-export const isValidEmail = (email: string): boolean => {
+const isValidEmail = (email: string): boolean => {
   return EMAIL_REGEX.test(email.trim());
 };
 
