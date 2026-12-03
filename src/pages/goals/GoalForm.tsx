@@ -24,6 +24,7 @@ import {
 } from "../../hooks";
 import { goalService } from "../../services/goalService";
 import { validateMaxLength, validateMinLength } from "../../utils/validations";
+import { toCalendarDateIso, toDateInputValue } from "../../utils";
 import Loading from "../../components/Loading";
 
 export default function GoalForm() {
@@ -133,12 +134,10 @@ export default function GoalForm() {
           setStatus(data.status);
           setPriority(data.priority);
 
-          let formattedDate = "";
-          if (data.dueDate) {
-            const date = new Date(data.dueDate);
-            formattedDate = date.toISOString().split("T")[0];
-            setDueDate(formattedDate);
-          }
+          const formattedDate = data.dueDate
+            ? toDateInputValue(data.dueDate)
+            : "";
+          setDueDate(formattedDate);
 
           setInitialValues({
             title: data.title,
@@ -255,7 +254,7 @@ export default function GoalForm() {
           description: description.trim() || undefined,
           reason: reason.trim() || undefined,
           priority,
-          dueDate: dueDate ? `${dueDate}T12:00:00.000Z` : undefined,
+          dueDate: dueDate ? toCalendarDateIso(dueDate) : undefined,
         };
         if (goal?.status !== "completed") {
           updateData.status = status;
@@ -269,7 +268,7 @@ export default function GoalForm() {
           description: description.trim() || undefined,
           reason: reason.trim() || undefined,
           priority,
-          dueDate: dueDate ? `${dueDate}T12:00:00.000Z` : undefined,
+          dueDate: dueDate ? toCalendarDateIso(dueDate) : undefined,
           ...(parentGoalId ? { parentGoalId } : {}),
         };
         await goalService.createGoal(createData);
