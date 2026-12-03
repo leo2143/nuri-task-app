@@ -69,14 +69,10 @@ function Step1() {
     <div className="h-full bg-secondary overflow-y-auto">
       <div className="onboarding-trama-bg w-full h-28 overflow-x-visible" />
 
-      <div className="text-center mt-4">
-        <h1 className="text-[clamp(2rem,8vw,2.5rem)] leading-tight font-heading font-bold text-neutral">
-          Bienvenido
-        </h1>
-        <h1 className="text-[clamp(2.5rem,10vw,3rem)] leading-tight font-heading font-bold text-neutral">
-          a Nuri Task
-        </h1>
-      </div>
+      <h1 className="text-center mt-4 leading-tight font-heading font-bold text-neutral">
+        <span className="block text-[clamp(2rem,8vw,2.5rem)]">Bienvenido</span>
+        <span className="block text-[clamp(2.5rem,10vw,3rem)]">a Nuri Task</span>
+      </h1>
 
       <div className="flex justify-center pt-4 pr-5">
         <img
@@ -97,6 +93,7 @@ function Step1() {
 function Step2() {
   return (
     <div className="h-full bg-neutral overflow-y-auto">
+      <h1 className="sr-only">Qué podés hacer con Nuri</h1>
       <div className="flex justify-center">
         <img
           src={plantDecoration}
@@ -112,18 +109,14 @@ function Step2() {
             className={`${feature.bg} rounded-lg shadow-[0px_4px_5px_0px_rgba(0,0,0,0.25)] overflow-hidden flex items-center shrink-0 min-h-[120px]`}
           >
             <div className="w-[120px] shrink-0 flex items-center justify-center self-stretch">
-              <img
-                src={feature.image}
-                alt={feature.title}
-                className={feature.imgClass}
-              />
+              <img src={feature.image} alt="" className={feature.imgClass} />
             </div>
             <div className="flex-1 min-w-0 pr-4">
-              <h3
+              <h2
                 className={`font-heading font-bold text-base ${feature.textColor} mb-1`}
               >
                 {feature.title}
-              </h3>
+              </h2>
               <p
                 className={`font-body text-sm ${feature.textColor} leading-snug`}
               >
@@ -151,9 +144,9 @@ function Step3() {
         />
 
         <div className="text-center mb-4">
-          <h2 className="text-2xl font-heading font-bold text-tertiary mb-4">
+          <h1 className="text-2xl font-heading font-bold text-tertiary mb-4">
             Ya conocés lo esencial
-          </h2>
+          </h1>
           <p className="text-2xl font-heading font-extrabold text-brand leading-snug">
             ¡Estás listo para empezar a construir tus metas!
           </p>
