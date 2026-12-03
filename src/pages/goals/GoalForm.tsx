@@ -23,7 +23,7 @@ import {
   useUnsavedChanges,
 } from "../../hooks";
 import { goalService } from "../../services/goalService";
-import { validateMinLength } from "../../utils/validations";
+import { validateMaxLength, validateMinLength } from "../../utils/validations";
 import Loading from "../../components/Loading";
 
 export default function GoalForm() {
@@ -187,46 +187,29 @@ export default function GoalForm() {
   }, [isEditMode, parentGoalId]);
 
   // Validaciones
-  const handleTitleBlur = () => {
-    const minError = validateMinLength(title, 3, "El nombre de tu meta");
-    if (minError) {
-      setTitleError(minError);
-      return;
-    }
-    if (title.length > 50) {
-      setTitleError("El nombre no puede superar los 50 caracteres");
-      return;
-    }
-    if (!title.trim()) {
-      setTitleError("Dale un nombre a tu meta");
-      return;
-    }
-    setTitleError("");
+  const validateTitle = (value: string): string => {
+    if (!value.trim()) return "Dale un nombre a tu meta";
+    return (
+      validateMinLength(value, 3, "El nombre de tu meta") ||
+      validateMaxLength(value, 50, "El nombre") ||
+      ""
+    );
   };
 
-  const handleDescriptionBlur = () => {
-    if (description.length > 100) {
-      setDescriptionError("La descripción no puede superar los 100 caracteres");
-      return;
-    }
-    setDescriptionError("");
-  };
+  const validateDescription = (value: string): string =>
+    validateMaxLength(value, 100, "La descripción") || "";
 
-  const handleReasonBlur = () => {
-    if (reason.length > 50) {
-      setReasonError("Este campo no puede superar los 50 caracteres");
-      return;
-    }
-    setReasonError("");
-  };
+  const validateReason = (value: string): string =>
+    validateMaxLength(value, 50) || "";
 
-  const handleDueDateBlur = () => {
-    if (!dueDate) {
-      setDueDateError("Elegí una fecha para tu meta");
-      return;
-    }
-    setDueDateError("");
-  };
+  const validateDueDate = (value: string): string =>
+    value ? "" : "Elegí una fecha para tu meta";
+
+  const handleTitleBlur = () => setTitleError(validateTitle(title));
+  const handleDescriptionBlur = () =>
+    setDescriptionError(validateDescription(description));
+  const handleReasonBlur = () => setReasonError(validateReason(reason));
+  const handleDueDateBlur = () => setDueDateError(validateDueDate(dueDate));
 
   // Handlers para modales
   const handleSuccessModalClose = () => {
@@ -240,41 +223,19 @@ export default function GoalForm() {
 
   // Valida todos los campos del formulario
   const validateAllFields = (): boolean => {
-    setTitleError("");
-    setDescriptionError("");
-    setReasonError("");
-    setDueDateError("");
+    const errors = {
+      title: validateTitle(title),
+      description: validateDescription(description),
+      reason: validateReason(reason),
+      dueDate: validateDueDate(dueDate),
+    };
 
-    if (!title.trim()) {
-      setTitleError("Dale un nombre a tu meta");
-      return false;
-    }
-    const minError = validateMinLength(title, 3, "El nombre de tu meta");
-    if (minError) {
-      setTitleError(minError);
-      return false;
-    }
-    if (title.length > 50) {
-      setTitleError("El nombre no puede superar los 50 caracteres");
-      return false;
-    }
+    setTitleError(errors.title);
+    setDescriptionError(errors.description);
+    setReasonError(errors.reason);
+    setDueDateError(errors.dueDate);
 
-    if (description.length > 100) {
-      setDescriptionError("La descripción no puede superar los 100 caracteres");
-      return false;
-    }
-
-    if (reason.length > 50) {
-      setReasonError("Este campo no puede superar los 50 caracteres");
-      return false;
-    }
-
-    if (!dueDate) {
-      setDueDateError("Elegí una fecha para tu meta");
-      return false;
-    }
-
-    return true;
+    return Object.values(errors).every((error) => !error);
   };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
