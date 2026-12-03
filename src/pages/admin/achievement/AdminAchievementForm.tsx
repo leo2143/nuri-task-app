@@ -240,32 +240,26 @@ export default function AdminAchievementForm() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
-  // Validación del título
-  const handleTitleBlur = () => {
-    const error = validateField("El título", title);
-    setTitleError(error || "");
+  // Validaciones
+  const validateTitle = (value: string): string =>
+    validateField("El título", value) || "";
+
+  const validateDescription = (value: string): string =>
+    validateField("La descripción", value) || "";
+
+  const validateTargetCount = (value: string): string => {
+    if (!value.trim()) return "Ingresá un objetivo numérico";
+    const numericValue = Number.parseInt(value, 10);
+    return Number.isNaN(numericValue) || numericValue <= 0
+      ? "El objetivo debe ser mayor a 0"
+      : "";
   };
 
-  // Validación de la descripción
-  const handleDescriptionBlur = () => {
-    const error = validateField("La descripción", description);
-    setDescriptionError(error || "");
-  };
-
-  // Validación del targetCount
-  const handleTargetCountBlur = () => {
-    if (!targetCount.trim()) {
-      setTargetCountError("Ingresá un objetivo numérico");
-      return;
-    }
-
-    const numericValue = Number.parseInt(targetCount, 10);
-    if (Number.isNaN(numericValue) || numericValue <= 0) {
-      setTargetCountError("El objetivo debe ser mayor a 0");
-    } else {
-      setTargetCountError("");
-    }
-  };
+  const handleTitleBlur = () => setTitleError(validateTitle(title));
+  const handleDescriptionBlur = () =>
+    setDescriptionError(validateDescription(description));
+  const handleTargetCountBlur = () =>
+    setTargetCountError(validateTargetCount(targetCount));
 
   // Cambiar el evento o las condiciones reinicia el progreso en curso de los usuarios
   const changesProgressMeaning =
@@ -282,35 +276,15 @@ export default function AdminAchievementForm() {
     if (!catalog) return;
     clearError();
 
-    let hasErrors = false;
-
-    const titleValidationError = validateField("El título", title);
-    if (titleValidationError) {
-      setTitleError(titleValidationError);
-      hasErrors = true;
-    }
-
-    const descriptionValidationError = validateField(
-      "La descripción",
-      description,
-    );
-    if (descriptionValidationError) {
-      setDescriptionError(descriptionValidationError);
-      hasErrors = true;
-    }
-
-    if (!targetCount.trim()) {
-      setTargetCountError("Ingresá un objetivo numérico");
-      hasErrors = true;
-    } else {
-      const numericValue = Number.parseInt(targetCount, 10);
-      if (Number.isNaN(numericValue) || numericValue <= 0) {
-        setTargetCountError("El objetivo debe ser mayor a 0");
-        hasErrors = true;
-      }
-    }
-
-    if (hasErrors) return;
+    const errors = {
+      title: validateTitle(title),
+      description: validateDescription(description),
+      targetCount: validateTargetCount(targetCount),
+    };
+    setTitleError(errors.title);
+    setDescriptionError(errors.description);
+    setTargetCountError(errors.targetCount);
+    if (Object.values(errors).some(Boolean)) return;
 
     if (isEditMode && changesProgressMeaning) {
       try {
