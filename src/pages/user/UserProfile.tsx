@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button, ButtonLink, InfoCard, Input, ToggleSwitch } from "../../components/ui";
 import { ImageUploadSlot } from "../../components/ImageUploadSlot";
-import { useAppNavigate, useAuthActions, useFetchData, useFormatDate, useCloudinaryUpload, useNotifications } from "../../hooks";
+import { useAppNavigate, useAuthActions, useFetchData, useFormatDate, useCloudinaryUpload, getImageErrorMessage, useNotifications } from "../../hooks";
 import { userService } from "../../services/userService";
 import { subscriptionService } from "../../services/subscriptionService";
 import type { IUserProfile } from "../../interfaces";
@@ -16,6 +16,7 @@ export default function UserProfile() {
   const { isSupported, permission, isSubscribed, isLoading: pushLoading, subscribe, unsubscribe } = useNotifications();
   const [isUpdating, setIsUpdating] = useState(false);
   const [isCancelling, setIsCancelling] = useState(false);
+  const [imageError, setImageError] = useState("");
 
   const { data: user, loading, errorMessage, refetch } = useFetchData<IUserProfile>({
     fetchFn: userService.getProfile,
@@ -42,15 +43,15 @@ export default function UserProfile() {
   };
 
   const handleImageUpload = async (file: File) => {
+    setImageError("");
     try {
       setIsUpdating(true);
       const result = await upload(file);
-      if (result?.secure_url) {
-        await userService.updateProfileImage(result.secure_url);
-        await refetch();
-      }
+      await userService.updateProfileImage(result.secure_url);
+      await refetch();
     } catch (error) {
       console.error("Error uploading profile image:", error);
+      setImageError(getImageErrorMessage(error));
     } finally {
       setIsUpdating(false);
     }
@@ -101,6 +102,11 @@ export default function UserProfile() {
             variant="avatar"
             className="w-24 h-24 rounded-full"
           />
+          {imageError && (
+            <p role="alert" className="text-xs text-red-500 font-body text-center">
+              {imageError}
+            </p>
+          )}
 
           <InfoCard
             items={[

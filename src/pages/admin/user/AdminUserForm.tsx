@@ -9,7 +9,7 @@ import type {
   UpdateAdminUserDto,
   IUser,
 } from "../../../interfaces";
-import { useHttpError, useCloudinaryUpload, useUnsavedChanges, useAppNavigate } from "../../../hooks";
+import { useHttpError, useCloudinaryUpload, getImageErrorMessage, useUnsavedChanges, useAppNavigate } from "../../../hooks";
 import { userService } from "../../../services/userService";
 import { Input } from "../../../components/ui";
 import Loading from "../../../components/Loading";
@@ -269,11 +269,11 @@ export default function AdminUserForm() {
   const handleImageUpload = async (file: File) => {
     try {
       const result = await upload(file);
-      if (result?.secure_url) {
-        setProfileImageUrl(result.secure_url);
-      }
+      setProfileImageUrl(result.secure_url);
     } catch (error) {
       console.error("Error uploading profile image:", error);
+      setModalMessage(getImageErrorMessage(error));
+      setIsErrorModalOpen(true);
     }
   };
 

@@ -11,7 +11,7 @@ interface GoalPauseToggleProps {
 }
 
 /**
- * Pausar/Reanudar junto a editar y borrar. Completar no vive acá.
+ * Pausar/Reanudar
  */
 export default function GoalPauseToggle({
   status,
@@ -20,7 +20,6 @@ export default function GoalPauseToggle({
   onResume,
 }: GoalPauseToggleProps) {
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
-  // Frozen when the dialog opens so its copy does not flip while it fades out after the status changes.
   const [confirmAction, setConfirmAction] = useState<"pause" | "resume">(
     "pause",
   );

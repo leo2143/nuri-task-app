@@ -107,6 +107,7 @@ export default function Moodboard() {
           onImageAdd={handleImageAdd}
           onImageEdit={handleImageEdit}
           onImageRemove={handleImageRemove}
+          onUploadError={setOperationError}
         />
       )}
     </section>

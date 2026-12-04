@@ -20,7 +20,7 @@ import type {
   IAchievementCatalog,
   IAchievementConditions,
 } from "../../../interfaces";
-import { useHttpError, useCloudinaryUpload, useUnsavedChanges, useAppNavigate } from "../../../hooks";
+import { useHttpError, useCloudinaryUpload, getImageErrorMessage, useUnsavedChanges, useAppNavigate } from "../../../hooks";
 import { achievementService } from "../../../services/achievementService";
 import Loading from "../../../components/Loading";
 import { validateField } from "../../../utils/validations";
@@ -406,11 +406,11 @@ export default function AdminAchievementForm() {
   const handleImageUpload = async (file: File) => {
     try {
       const result = await upload(file);
-      if (result?.secure_url) {
-        setImageUrl(result.secure_url);
-      }
+      setImageUrl(result.secure_url);
     } catch (error) {
       console.error("Error uploading achievement image:", error);
+      setModalMessage(getImageErrorMessage(error));
+      setIsErrorModalOpen(true);
     }
   };
 

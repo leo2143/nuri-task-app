@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ImageUploadSlot } from './ImageUploadSlot';
-import { useCloudinaryUpload } from '../hooks/useCloudinaryUpload';
+import { useCloudinaryUpload, getImageErrorMessage } from '../hooks/useCloudinaryUpload';
 import type { IMoodboardImage } from '../interfaces';
 
 const GRID_LAYOUT = [
@@ -12,7 +12,7 @@ const GRID_LAYOUT = [
   { position: 6, colSpan: 2 },
   { position: 7, colSpan: 2 },
   { position: 8, colSpan: 3 },
-  { position: 9, colSpan: 3 },
+  { position: 9, colSpan: 3 }, 
   { position: 10, colSpan: 3 },
   { position: 11, colSpan: 3 },
 ];
@@ -22,9 +22,10 @@ interface VisualBoardProps {
   onImageAdd: (image: IMoodboardImage) => Promise<void>;
   onImageEdit?: (imageId: string, image: IMoodboardImage) => Promise<void>;
   onImageRemove?: (imageId: string) => Promise<void>;
+  onUploadError: (message: string) => void;
 }
 
-export function VisualBoard({ images, onImageAdd, onImageEdit, onImageRemove }: VisualBoardProps) {
+export function VisualBoard({ images, onImageAdd, onImageEdit, onImageRemove, onUploadError }: VisualBoardProps) {
   const { upload } = useCloudinaryUpload();
   const [uploadingPosition, setUploadingPosition] = useState<number | null>(null);
   const [editingPosition, setEditingPosition] = useState<number | null>(null);
@@ -36,34 +37,34 @@ export function VisualBoard({ images, onImageAdd, onImageEdit, onImageRemove }: 
 
   const handleImageSelect = async (file: File, position: number) => {
     setUploadingPosition(position);
-
-    const result = await upload(file);
-
-    if (result) {
+    try {
+      const result = await upload(file);
       await onImageAdd({
         imageUrl: result.secure_url,
         imageAlt: file.name,
         imagePositionNumber: position,
       });
+    } catch (err) {
+      onUploadError(getImageErrorMessage(err));
+    } finally {
+      setUploadingPosition(null);
     }
-
-    setUploadingPosition(null);
   };
 
   const handleImageEdit = async (file: File, position: number, imageId: string) => {
     setEditingPosition(position);
-
-    const result = await upload(file);
-
-    if (result && onImageEdit) {
-      await onImageEdit(imageId, {
+    try {
+      const result = await upload(file);
+      await onImageEdit?.(imageId, {
         imageUrl: result.secure_url,
         imageAlt: file.name,
         imagePositionNumber: position,
       });
+    } catch (err) {
+      onUploadError(getImageErrorMessage(err));
+    } finally {
+      setEditingPosition(null);
     }
-
-    setEditingPosition(null);
   };
 
   const handleImageRemove = async (imageId: string) => {
