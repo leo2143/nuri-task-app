@@ -148,7 +148,6 @@ export function useFetchList<T, F = void>({
           setLoading(true);
           clearError();
         }
-        // `filters` no va en deps: useFilterableList lo recrea cada render.
         const result = await fetchFn(filters);
         if (cancelled) return;
         setResponse(result);

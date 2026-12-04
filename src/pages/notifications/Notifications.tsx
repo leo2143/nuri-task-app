@@ -90,7 +90,7 @@ export default function Notifications() {
           prev.map((n) => (n._id === notif._id ? { ...n, read: true } : n)),
         );
       } catch {
-        // El inbox sigue navegando aunque el mark falle.
+        // 
       }
     }
     navigate(notif.url);

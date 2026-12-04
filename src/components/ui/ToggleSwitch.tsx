@@ -5,10 +5,6 @@ interface ToggleSwitchProps {
   ariaLabel: string;
 }
 
-/**
- * Switch 53×28 alineado a Figma: track cream + thumb primary apagado,
- * track primary + thumb cream encendido.
- */
 export default function ToggleSwitch({
   checked,
   onChange,

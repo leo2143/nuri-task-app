@@ -5,7 +5,6 @@ type StatusType = "active" | "paused" | "completed";
 interface StatusBadgeProps {
   status: StatusType;
   className?: string;
-  /** Shows a lock before the label when the goal is completed (read-only). */
   showLock?: boolean;
 }
 

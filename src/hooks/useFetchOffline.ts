@@ -4,7 +4,6 @@ import { useHttpError } from "./useHttpError";
 import { offlineStorage } from "../utils/offlineStorage";
 import type { ISuccessResponse } from "../interfaces";
 
-// ── useFetchByIdOffline ─────────────────────────────────────────────
 
 export interface UseFetchByIdOfflineOptions<T> {
   fetchFn: (id: string) => Promise<T | null>;
@@ -102,7 +101,6 @@ export function useFetchByIdOffline<T>({
   return { data, loading, errorMessage, isOffline, refetch: fetchData, clearError };
 }
 
-// ── useFetchListOffline ─────────────────────────────────────────────
 
 export interface UseFetchListOfflineOptions<T, F = void> {
   fetchFn: (filters?: F) => Promise<ISuccessResponse<T[]>>;

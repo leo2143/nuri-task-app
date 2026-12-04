@@ -1,6 +1,5 @@
 /**
  * Interface para el modelo de User (Usuario)
- * Basado en el esquema de Mongoose userModel.js
  */
 
 /**

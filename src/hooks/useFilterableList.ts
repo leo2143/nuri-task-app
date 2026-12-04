@@ -103,7 +103,7 @@ export function useFilterableList<T, F>({
     if (!pagination?.enabled || !nextCursor || loadingMore) return;
 
     try {
-      // Activar ref ANTES de todo (evita que useEffect sobrescriba)
+      
       isLoadingMoreRef.current = true;
       setLoadingMore(true);
 
@@ -115,7 +115,7 @@ export function useFilterableList<T, F>({
       const newResponse = await fetchFn(moreFilters);
 
       if (newResponse?.data) {
-        // Append: agregar nuevos datos a los existentes
+        // agregar nuevos datos a los existentes
         setAccumulatedData((prev) => [...prev, ...newResponse.data!]);
         setNextCursor(newResponse.meta?.nextCursor || null);
         setHasMore(newResponse.meta?.hasMore || false);
@@ -124,12 +124,11 @@ export function useFilterableList<T, F>({
       console.error("Error al cargar más datos:", err);
     } finally {
       setLoadingMore(false);
-      // Desactivar ref DESPUÉS de todo
+      
       isLoadingMoreRef.current = false;
     }
   }, [pagination, nextCursor, loadingMore, debouncedSearch, activeFilters, buildFilters, fetchFn]);
 
-  // Use accumulated data if pagination is enabled, otherwise use response data
   const data = pagination?.enabled ? accumulatedData : (response?.data || []);
 
   return {

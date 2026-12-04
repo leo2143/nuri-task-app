@@ -43,7 +43,6 @@ export function useCloudinaryUpload(): UseCloudinaryUploadReturn {
       const data = await response.json();
       setProgress(100);
 
-      // Permite DELETE /api/cloudinary/image si el usuario cancela sin persistir
       try {
         await cloudinaryService.registerPendingImage(data.secure_url);
       } catch {

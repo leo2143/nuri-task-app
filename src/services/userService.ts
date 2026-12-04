@@ -249,7 +249,6 @@ export const userService = {
    */
   logout: async (): Promise<void> => {
     await apiClient.post(`${API_BASE_URL}/api/users/logout`);
-    localStorage.removeItem("user");
   },
 
   // ==========================================

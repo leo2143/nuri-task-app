@@ -63,7 +63,6 @@ export default function ForgotPassword() {
         "Si el email existe en nuestro sistema, recibirás un correo con instrucciones para recuperar tu contraseña.",
       );
 
-      // En desarrollo, mostrar el token en consola
       if (response.devToken) {
         console.log("🔑 Token de desarrollo:", response.devToken);
         console.log(

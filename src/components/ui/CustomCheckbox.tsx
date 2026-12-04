@@ -11,10 +11,7 @@ interface CustomCheckboxProps {
   disabled?: boolean;
 }
 
-/**
- * Checkbox 20×20 alineado a Figma (NONE-CHECK): radio 4, borde 1px.
- * Locked marca y deshabilita. Disabled solo bloquea interacción.
- */
+
 export default function CustomCheckbox({
   id,
   checked,

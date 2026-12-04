@@ -22,7 +22,6 @@ export default function AchievementList() {
 
       if (tierDiff !== 0) return tierDiff;
 
-      // Offline cache or an older API may still serve locked items without a title.
       return (currentAchievement.title ?? "").localeCompare(
         nextAchievement.title ?? "",
         "es",

@@ -10,7 +10,7 @@ import type {
 } from "../context/AuthContext";
 
 /**
- * Estado de auth (user, flags). No se suscribe a login/logout.
+ * Estado de auth (user, flags)
  * @throws {Error} Si se usa fuera del AuthProvider
  */
 export function useAuthState(): AuthState {
@@ -22,7 +22,7 @@ export function useAuthState(): AuthState {
 }
 
 /**
- * Acciones de auth. Identidad estable; no se pinta si cambia user/isLoading.
+ * acciones de auth
  * @throws {Error} Si se usa fuera del AuthProvider
  */
 export function useAuthActions(): AuthActions {
@@ -34,7 +34,7 @@ export function useAuthActions(): AuthActions {
 }
 
 /**
- * Merge de estado + acciones. Los guards y páginas mixtas siguen acá.
+ * Merge de estado + acciones
  * @throws {Error} Si se usa fuera del AuthProvider
  */
 export function useAuth(): AuthContextType {

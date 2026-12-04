@@ -98,7 +98,7 @@ export default function Register() {
   const onSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
 
-    // 1. VALIDAR formulario
+    // VALIDAR formulario
     const errorValidacion = validar();
     if (errorValidacion) {
       setNameError(errorValidacion.name || "");
@@ -115,11 +115,11 @@ export default function Register() {
     setConfirmPasswordError("");
     clearError();
 
-    // 2. ACTIVAR loading
+    // ACTIVAR loading
     setLoading(true);
 
     try {
-      // 3. Preparar datos del usuario
+      // Preparar datos del usuario
       const userData: ICreateUser = {
         name: name.value,
         email: email.value,
@@ -134,6 +134,7 @@ export default function Register() {
       });
       authLogin(authResponse.user);
       navigate(emailSent ? "/" : "/verify-email-pending", { replace: true });
+    
     } catch (err: unknown) {
       console.error("Error en registro:", err);
       const data = (err as AxiosError | undefined)?.response?.data;
@@ -146,7 +147,6 @@ export default function Register() {
         handleError(err);
       }
     } finally {
-      // 8. SIEMPRE desactivar loading
       setLoading(false);
     }
   };
