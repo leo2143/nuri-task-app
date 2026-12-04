@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, ButtonLink, InfoCard, Input, ToggleSwitch } from "../../components/ui";
+import { Button, ButtonLink, ConfirmModal, InfoCard, Input, ToggleSwitch } from "../../components/ui";
 import { ImageUploadSlot } from "../../components/ImageUploadSlot";
 import { useAppNavigate, useAuthActions, useFetchData, useFormatDate, useCloudinaryUpload, getImageErrorMessage, useNotifications } from "../../hooks";
 import { userService } from "../../services/userService";
@@ -86,6 +86,16 @@ export default function UserProfile() {
 
   return (
     <section className="flex flex-col gap-5">
+      <ConfirmModal
+        isOpen={!!imageError}
+        onClose={() => setImageError("")}
+        onConfirm={() => setImageError("")}
+        title="¡Ups!"
+        message={imageError}
+        confirmText="Cerrar"
+        variant="danger"
+      />
+
       <div className="flex flex-col gap-8">
         <div className="flex gap-5 items-center justify-between">
           <h2 className="font-heading">Tus Datos</h2>
@@ -102,11 +112,6 @@ export default function UserProfile() {
             variant="avatar"
             className="w-24 h-24 rounded-full"
           />
-          {imageError && (
-            <p role="alert" className="text-xs text-red-500 font-body text-center">
-              {imageError}
-            </p>
-          )}
 
           <InfoCard
             items={[

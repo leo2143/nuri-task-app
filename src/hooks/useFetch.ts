@@ -201,9 +201,9 @@ export function useFetchData<T>({
   const [loading, setLoading] = useState(true);
   const { errorMessage, handleError, clearError } = useHttpError();
 
+  // Refresca en segundo plano: los datos actuales siguen en pantalla hasta que llegan los nuevos
   const fetchData = async () => {
     try {
-      setLoading(true);
       clearError();
       const result = await fetchFn();
       setData(result);
