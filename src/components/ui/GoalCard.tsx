@@ -36,6 +36,7 @@ export function GoalCard({
         {progress !== undefined && (
           <ProgressBar
             progress={progress}
+            label="Progreso de la meta"
             variant="inline"
             height="lg"
             color="bg-brand"

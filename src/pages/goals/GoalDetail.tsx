@@ -594,6 +594,7 @@ export default function GoalDetail() {
           <div className=" -mx-2.5">
             <ProgressBar
               progress={goal.progress}
+              label="Progreso de la meta"
               variant="inline"
               height="xl"
               color="bg-brand"
