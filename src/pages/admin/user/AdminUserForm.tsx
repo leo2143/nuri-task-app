@@ -17,7 +17,6 @@ import {
   validateField,
   validateEmail,
   validatePassword,
-  validateMinLength,
 } from "../../../utils/validations";
 
 /** Formulario de administración para crear o editar un usuario. */
@@ -189,11 +188,7 @@ export default function AdminUserForm() {
         hasErrors = true;
       }
     } else if (password.trim()) {
-      const passwordValidationError = validateMinLength(
-        password,
-        5,
-        "La contraseña",
-      );
+      const passwordValidationError = validatePassword(password);
       if (passwordValidationError) {
         setPasswordError(passwordValidationError);
         hasErrors = true;
@@ -245,11 +240,7 @@ export default function AdminUserForm() {
         setProfileImageUrl("");
       }
     } catch (err) {
-      handleError(err);
-      setModalMessage(
-        errorMessage ||
-        "Algo salió mal, ¿podés intentar de nuevo?",
-      );
+      setModalMessage(handleError(err));
       setIsErrorModalOpen(true);
     } finally {
       setLoading(false);
