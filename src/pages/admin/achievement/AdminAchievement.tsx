@@ -6,6 +6,7 @@ import type { IAchievement, AchievementFilters, FilterConfig } from "../../../in
 import { achievementService } from "../../../services/achievementService";
 import FilterableList from "../../../components/FilterableList";
 
+/** Listado paginado de logros para administración, con búsqueda y filtros por tipo y estado. */
 export default function AdminAchievement() {
   const achievementFilterConfig: FilterConfig[] = useMemo(
     () => [
@@ -39,6 +40,7 @@ export default function AdminAchievement() {
     pagination: { enabled: true, limit: 5 },
   });
 
+  /** Fila de un logro con su resumen y enlace al detalle. */
   const renderAchievementItem = (achievement: IAchievement) => (
     <div
       key={achievement._id}

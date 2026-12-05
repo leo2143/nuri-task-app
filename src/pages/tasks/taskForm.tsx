@@ -21,7 +21,9 @@ import { Input, Select, TextArea } from "../../components/ui";
 import Loading from "../../components/Loading";
 import { goalService } from "../../services/goalService";
 import { validateMinLength, validateMaxLength } from "../../utils/validations";
+import { toCalendarDateIso, toDateInputValue } from "../../utils";
 
+/** Formulario para crear o editar una tarea, opcionalmente asociada a una meta. */
 export default function TaskForm() {
   const navigate = useAppNavigate();
   const { id } = useParams<{ id: string }>();
@@ -117,6 +119,7 @@ export default function TaskForm() {
   useEffect(() => {
     let cancelled = false;
 
+    /** Trae las metas no completadas disponibles para asociar a la tarea. */
     const fetchGoalCatalog = async () => {
       if (preselectedGoalId) return;
 
@@ -147,6 +150,7 @@ export default function TaskForm() {
       };
     }
 
+    /** Trae la tarea a editar y carga sus datos en el formulario; redirige si ya está completada o bloqueada. */
     const fetchTaskDetail = async () => {
       try {
         setLoading(true);
@@ -182,12 +186,10 @@ export default function TaskForm() {
             }
           }
 
-          let formattedDate = "";
-          if (data.dueDate) {
-            const date = new Date(data.dueDate);
-            formattedDate = date.toISOString().split("T")[0];
-            setDueDate(formattedDate);
-          }
+          const formattedDate = data.dueDate
+            ? toDateInputValue(data.dueDate)
+            : "";
+          setDueDate(formattedDate);
 
           setInitialValues({
             title: data.title,
@@ -218,6 +220,7 @@ export default function TaskForm() {
     if (isEditMode || !preselectedGoalId) return;
 
     let cancelled = false;
+    /** Trae la meta preseleccionada a la que se asocia la tarea. */
     const fetchAssociatedGoal = async () => {
       try {
         const data = await goalService.getGoalById(preselectedGoalId);
@@ -237,24 +240,19 @@ export default function TaskForm() {
 
   const validateTitle = (value: string): string => {
     if (!value.trim()) return "Dale un nombre a tu tarea";
-    const minError = validateMinLength(value, 3, "El nombre");
-    if (minError) return minError;
-    const maxError = validateMaxLength(value, 50, "El nombre");
-    if (maxError) return maxError;
-    return "";
+    return (
+      validateMinLength(value, 3, "El nombre") ||
+      validateMaxLength(value, 50, "El nombre") ||
+      ""
+    );
   };
 
-  const handleTitleBlur = () => {
-    setTitleError(validateTitle(title));
-  };
+  const validateDescription = (value: string): string =>
+    validateMaxLength(value, 100, "La descripción") || "";
 
-  const handleDescriptionBlur = () => {
-    if (description.length > 100) {
-      setDescriptionError("La descripción no puede superar los 100 caracteres");
-      return;
-    }
-    setDescriptionError("");
-  };
+  const handleTitleBlur = () => setTitleError(validateTitle(title));
+  const handleDescriptionBlur = () =>
+    setDescriptionError(validateDescription(description));
 
   // Handlers para modales
   const handleSuccessModalClose = () => {
@@ -271,20 +269,16 @@ export default function TaskForm() {
   };
 
   // Manejador del submit
+  /** Valida los campos y crea o actualiza la tarea. */
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     clearError();
 
     const titleValidationError = validateTitle(title);
-    if (titleValidationError) {
-      setTitleError(titleValidationError);
-      return;
-    }
-
-    if (description.length > 100) {
-      setDescriptionError("La descripción no puede superar los 100 caracteres");
-      return;
-    }
+    const descriptionValidationError = validateDescription(description);
+    setTitleError(titleValidationError);
+    setDescriptionError(descriptionValidationError);
+    if (titleValidationError || descriptionValidationError) return;
 
     try {
       setLoading(true);
@@ -293,7 +287,7 @@ export default function TaskForm() {
         title: title.trim(),
         description: description.trim(),
         priority,
-        dueDate: dueDate ? `${dueDate}T12:00:00.000Z` : undefined,
+        dueDate: dueDate ? toCalendarDateIso(dueDate) : undefined,
         GoalId: goalId || undefined,
       };
 

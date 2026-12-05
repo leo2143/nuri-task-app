@@ -3,6 +3,7 @@ import NotFound from "./NotFound";
 import Forbidden from "./Forbidden";
 import ServerError from "./ServerError";
 
+/** Muestra la página de error que corresponde al error de ruta: 404, 401 y 403, o error del servidor. */
 export default function RootErrorBoundary() {
   const error = useRouteError();
 

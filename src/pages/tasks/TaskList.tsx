@@ -6,8 +6,10 @@ import { useFilterableList, useToastActions } from "../../hooks";
 import { todoservice } from "../../services/todoService";
 import FilterableList from "../../components/FilterableList";
 
+/** Cantidad de tareas por página. */
 const ITEMS_PER_PAGE = 5;
 
+/** Listado paginado de tareas con búsqueda y filtros; resalta y fija arriba la tarea indicada en la URL. */
 export default function TaskList() {
   const [searchParams] = useSearchParams();
   const { id: pathTaskId } = useParams<{ id: string }>();
@@ -97,6 +99,7 @@ export default function TaskList() {
     }
 
     let cancelled = false;
+    /** Trae la tarea resaltada cuando no está en la página cargada. */
     const fetchPinnedTask = async () => {
       try {
         const task = await todoservice.getTodoById(highlightedTaskId);
@@ -138,6 +141,7 @@ export default function TaskList() {
     [visibleTasks],
   );
 
+  /** Completa la tarea pendiente de confirmar y muestra los toasts de los eventos generados. */
   const handleConfirmComplete = useCallback(async () => {
     if (!taskToConfirm?._id) return;
     setIsConfirming(true);
@@ -157,14 +161,17 @@ export default function TaskList() {
     }
   }, [taskToConfirm, notifyCompletion]);
 
+  /** Estado de completado de la tarea, priorizando el cambio local. */
   const getTaskCompleted = (task: ITodo): boolean => {
     return localTaskStates[task._id!] ?? task.completed;
   };
 
+  /** Indica si la tarea está bloqueada, priorizando el cambio local. */
   const getTaskLocked = (task: ITodo): boolean => {
     return lockedTasks[task._id!] ?? task.isLocked ?? false;
   };
 
+  /** Tarjeta de una tarea del listado. */
   const renderTaskItem = (task: ITodo) => (
     <TaskCard
       key={task._id}

@@ -2,6 +2,7 @@ import NuriTaskIcon from "../assets/ilustrations/nuri-task-icon.svg";
 import NenufarIcon from "../assets/icons/nenufar-whit-border.svg";
 import FlorIcon from "../assets/icons/flor.svg";
 
+/** Pantalla de carga a pantalla completa. */
 export default function Loading() {
   return (
     <div

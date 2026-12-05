@@ -12,6 +12,7 @@ interface FilterBottomSheetProps {
   onApply: (values: FilterValues) => void;
 }
 
+/** Panel inferior para editar los filtros (chips, fechas e interruptores) y aplicarlos o limpiarlos. */
 export default function FilterBottomSheet({
   isOpen,
   onClose,
@@ -50,6 +51,7 @@ export default function FilterBottomSheet({
     }));
   };
 
+  /** Aplica los filtros del borrador sin los valores vacíos y cierra el panel. */
   const handleApply = () => {
     const cleaned: FilterValues = {};
     for (const [k, v] of Object.entries(draft)) {

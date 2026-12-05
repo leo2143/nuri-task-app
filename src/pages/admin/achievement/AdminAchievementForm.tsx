@@ -20,11 +20,12 @@ import type {
   IAchievementCatalog,
   IAchievementConditions,
 } from "../../../interfaces";
-import { useHttpError, useCloudinaryUpload, useUnsavedChanges, useAppNavigate } from "../../../hooks";
+import { useHttpError, useCloudinaryUpload, getImageErrorMessage, useUnsavedChanges, useAppNavigate } from "../../../hooks";
 import { achievementService } from "../../../services/achievementService";
 import Loading from "../../../components/Loading";
 import { validateField } from "../../../utils/validations";
 
+/** Opciones del tipo de logro. */
 const ACHIEVEMENT_TYPE_OPTIONS = [
   { id: "task", title: "Tarea" },
   { id: "goal", title: "Meta" },
@@ -41,11 +42,13 @@ const ACHIEVEMENT_TRIGGER_LABELS: Record<string, string> = {
   "task:goal-changed": "Mover una tarea a otra meta",
 };
 
+/** Opciones del nivel de acceso del logro. */
 const ACHIEVEMENT_TIER_OPTIONS = [
   { id: "basic", title: "Basic — visible para todos" },
   { id: "premium", title: "Premium — solo suscriptores" },
 ];
 
+/** Formulario de administración para crear o editar un logro, con su evento disparador y condiciones. */
 export default function AdminAchievementForm() {
   const navigate = useAppNavigate();
   const { id } = useParams<{ id: string }>();
@@ -161,6 +164,7 @@ export default function AdminAchievementForm() {
   // Cargar el catálogo de eventos y condiciones
   useEffect(() => {
     let cancelled = false;
+    /** Trae el catálogo de eventos y condiciones disponibles. */
     const fetchCatalog = async () => {
       try {
         const data = await achievementService.getCatalog();
@@ -185,6 +189,7 @@ export default function AdminAchievementForm() {
     if (!isEditMode) return;
 
     let cancelled = false;
+    /** Trae el logro a editar y carga sus datos en el formulario. */
     const fetchAchievementDetail = async () => {
       try {
         setLoading(true);
@@ -240,32 +245,26 @@ export default function AdminAchievementForm() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
-  // Validación del título
-  const handleTitleBlur = () => {
-    const error = validateField("El título", title);
-    setTitleError(error || "");
+  // Validaciones
+  const validateTitle = (value: string): string =>
+    validateField("El título", value) || "";
+
+  const validateDescription = (value: string): string =>
+    validateField("La descripción", value) || "";
+
+  const validateTargetCount = (value: string): string => {
+    if (!value.trim()) return "Ingresá un objetivo numérico";
+    const numericValue = Number.parseInt(value, 10);
+    return Number.isNaN(numericValue) || numericValue <= 0
+      ? "El objetivo debe ser mayor a 0"
+      : "";
   };
 
-  // Validación de la descripción
-  const handleDescriptionBlur = () => {
-    const error = validateField("La descripción", description);
-    setDescriptionError(error || "");
-  };
-
-  // Validación del targetCount
-  const handleTargetCountBlur = () => {
-    if (!targetCount.trim()) {
-      setTargetCountError("Ingresá un objetivo numérico");
-      return;
-    }
-
-    const numericValue = Number.parseInt(targetCount, 10);
-    if (Number.isNaN(numericValue) || numericValue <= 0) {
-      setTargetCountError("El objetivo debe ser mayor a 0");
-    } else {
-      setTargetCountError("");
-    }
-  };
+  const handleTitleBlur = () => setTitleError(validateTitle(title));
+  const handleDescriptionBlur = () =>
+    setDescriptionError(validateDescription(description));
+  const handleTargetCountBlur = () =>
+    setTargetCountError(validateTargetCount(targetCount));
 
   // Cambiar el evento o las condiciones reinicia el progreso en curso de los usuarios
   const changesProgressMeaning =
@@ -276,41 +275,22 @@ export default function AdminAchievementForm() {
     maxDurationHours !== initialValues.maxDurationHours;
 
   // Manejador del submit
+  /** Valida los campos y guarda el logro; si el cambio reinicia el progreso de usuarios en curso, pide confirmación antes. */
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     // Sin catálogo no se sabe qué condiciones admite el evento y se guardaría `conditions` vacío
     if (!catalog) return;
     clearError();
 
-    let hasErrors = false;
-
-    const titleValidationError = validateField("El título", title);
-    if (titleValidationError) {
-      setTitleError(titleValidationError);
-      hasErrors = true;
-    }
-
-    const descriptionValidationError = validateField(
-      "La descripción",
-      description,
-    );
-    if (descriptionValidationError) {
-      setDescriptionError(descriptionValidationError);
-      hasErrors = true;
-    }
-
-    if (!targetCount.trim()) {
-      setTargetCountError("Ingresá un objetivo numérico");
-      hasErrors = true;
-    } else {
-      const numericValue = Number.parseInt(targetCount, 10);
-      if (Number.isNaN(numericValue) || numericValue <= 0) {
-        setTargetCountError("El objetivo debe ser mayor a 0");
-        hasErrors = true;
-      }
-    }
-
-    if (hasErrors) return;
+    const errors = {
+      title: validateTitle(title),
+      description: validateDescription(description),
+      targetCount: validateTargetCount(targetCount),
+    };
+    setTitleError(errors.title);
+    setDescriptionError(errors.description);
+    setTargetCountError(errors.targetCount);
+    if (Object.values(errors).some(Boolean)) return;
 
     if (isEditMode && changesProgressMeaning) {
       try {
@@ -332,7 +312,7 @@ export default function AdminAchievementForm() {
     await saveAchievement();
   };
 
-  // Condiciones a enviar: solo las que admite el evento elegido
+  /** Condiciones a enviar: solo las que admite el evento elegido */
   const buildConditions = (): IAchievementConditions => {
     const conditions: IAchievementConditions = {};
     if (allowsTimeWindow && (timeStart || timeEnd)) {
@@ -349,6 +329,7 @@ export default function AdminAchievementForm() {
     return conditions;
   };
 
+  /** Crea o actualiza el logro con los datos del formulario. */
   const saveAchievement = async () => {
     try {
       setLoading(true);
@@ -429,14 +410,15 @@ export default function AdminAchievementForm() {
   };
 
   // Manejadores de imagen del logro
+  /** Sube la imagen del logro a Cloudinary. */
   const handleImageUpload = async (file: File) => {
     try {
       const result = await upload(file);
-      if (result?.secure_url) {
-        setImageUrl(result.secure_url);
-      }
+      setImageUrl(result.secure_url);
     } catch (error) {
       console.error("Error uploading achievement image:", error);
+      setModalMessage(getImageErrorMessage(error));
+      setIsErrorModalOpen(true);
     }
   };
 

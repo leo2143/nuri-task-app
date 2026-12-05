@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 
+/** Aviso fijo que se muestra mientras el navegador no tiene conexión. */
 export default function OfflineBanner() {
   const [isOffline, setIsOffline] = useState(!navigator.onLine);
 

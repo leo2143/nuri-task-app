@@ -7,6 +7,7 @@ interface InfoCardProps {
   items: InfoItem[];
 }
 
+/** Lista de pares etiqueta y valor en tarjetas apiladas. */
 export function InfoCard({ items }: InfoCardProps) {
   const getPosition = (index: number, total: number) => {
     if (total === 1) return "rounded-lg";

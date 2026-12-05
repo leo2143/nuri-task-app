@@ -28,8 +28,6 @@ export interface AuthActions {
 
 export type AuthContextType = AuthState & AuthActions;
 
-const USER_STORAGE_KEY = "user";
-
 /**
  * Perfil de API → usuario de sesión (sin JWT).
  */
@@ -50,19 +48,12 @@ function toAuthUser(profile: IUserProfile): IAuthUser {
   };
 }
 
-function persistUser(userData: IAuthUser) {
-  localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(userData));
-}
-
-function clearStoredUser() {
-  localStorage.removeItem(USER_STORAGE_KEY);
-}
-
 const AuthStateContext = createContext<AuthState | undefined>(undefined);
 const AuthActionsContext = createContext<AuthActions | undefined>(undefined);
 
 export { AuthStateContext, AuthActionsContext };
 
+/** Proveedor de sesión: hidrata el usuario desde el perfil y expone el estado y las acciones de autenticación. */
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<IAuthUser | null>(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -70,13 +61,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     setSessionExpiredHandler(() => {
-      clearStoredUser();
+      offlineStorage.clear();
       setUser(null);
       setIsAuthenticated(false);
     });
 
     let cancelled = false;
 
+    /** Consulta el perfil de la sesión y actualiza el usuario autenticado. */
     const hydrateSession = async () => {
       try {
         const profile = await userService.getSessionProfile();
@@ -84,11 +76,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
         if (profile) {
           const authUser = toAuthUser(profile);
-          persistUser(authUser);
           setUser(authUser);
           setIsAuthenticated(true);
         } else {
-          clearStoredUser();
           setUser(null);
           setIsAuthenticated(false);
         }
@@ -107,41 +97,41 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  /** Guarda el usuario en la sesión. */
   const login = useCallback((userData: IAuthUser) => {
-    persistUser(userData);
     setUser(userData);
     setIsAuthenticated(true);
   }, []);
 
+  /** Cierra la sesión en el API y limpia el estado local y el almacenamiento offline. */
   const logout = useCallback(async () => {
     try {
       await userService.logout();
     } catch (error) {
       console.error("Error al cerrar sesión en el API:", error);
     }
-    clearStoredUser();
     offlineStorage.clear();
     setUser(null);
     setIsAuthenticated(false);
   }, []);
 
+  /** Reemplaza el usuario de la sesión sin alterar el estado de autenticación. */
   const updateUser = useCallback((userData: IAuthUser) => {
-    persistUser(userData);
     setUser(userData);
   }, []);
 
+  /** Actualiza en el usuario el estado de la suscripción consultando el API. */
   const refreshSubscription = useCallback(async () => {
     try {
       const data = await subscriptionService.getStatus();
-      setUser((prevUser) => {
-        if (!prevUser) return prevUser;
-        const updated: IAuthUser = {
-          ...prevUser,
-          subscription: { isActive: data.subscription.isActive },
-        };
-        persistUser(updated);
-        return updated;
-      });
+      setUser((prevUser) =>
+        prevUser
+          ? {
+              ...prevUser,
+              subscription: { isActive: data.subscription.isActive },
+            }
+          : prevUser,
+      );
     } catch (error) {
       console.error("Error al refrescar suscripción:", error);
     }

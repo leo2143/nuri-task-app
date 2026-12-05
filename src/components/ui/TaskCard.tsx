@@ -8,6 +8,7 @@ import { todoservice } from "../../services/todoService";
 import { useAuth, useFormatDate } from "../../hooks";
 import type { TodoPriority } from "../../interfaces";
 
+/** Etiqueta de cada prioridad de tarea. */
 const priorityLabels: Record<TodoPriority, string> = {
   high: "Alta",
   medium: "Media",
@@ -31,6 +32,7 @@ interface TaskCardProps {
   defaultExpanded?: boolean;
 }
 
+/** Tarjeta de tarea expandible con casilla de completado, datos de la tarea y acciones de edición y eliminación. */
 export function TaskCard({
   id,
   title,
@@ -68,6 +70,7 @@ export function TaskCard({
     setUserExpanded((prev) => !(prev ?? defaultExpanded));
   };
 
+  /** Elimina la tarea y avisa con `onDeleted`. */
   const handleDelete = async () => {
     if (!id) return;
     setIsDeleting(true);

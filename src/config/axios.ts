@@ -21,6 +21,7 @@ export function setSessionExpiredHandler(handler: () => void) {
   sessionExpiredHandler = handler;
 }
 
+/** Cliente Axios del API con cookies de sesión e interceptor de respuestas (401, 403 y 404). */
 const apiClient: AxiosInstance = axios.create({
   baseURL: API_BASE_URL,
   timeout: API_TIMEOUT,
@@ -34,7 +35,6 @@ apiClient.interceptors.response.use(
   (response) => response,
   (error: AxiosError) => {
     if (error.response?.status === 401) {
-      localStorage.removeItem("user");
       sessionExpiredHandler?.();
 
       const skipRedirect = (error.config as InternalAxiosRequestConfig | undefined)

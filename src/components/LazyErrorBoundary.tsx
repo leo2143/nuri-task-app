@@ -11,12 +11,14 @@ interface State {
   isChunkError: boolean;
 }
 
+/** Error boundary que muestra un mensaje con opciones de reintentar o recargar; distingue los errores de carga de módulos. */
 export default class LazyErrorBoundary extends Component<Props, State> {
   constructor(props: Props) {
     super(props);
     this.state = { hasError: false, isChunkError: false };
   }
 
+  /** Marca el error y detecta si corresponde a la carga de un módulo o chunk. */
   static getDerivedStateFromError(error: Error): State {
     const isChunkError =
       error.message.includes("Failed to fetch dynamically imported module") ||

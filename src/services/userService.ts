@@ -249,7 +249,6 @@ export const userService = {
    */
   logout: async (): Promise<void> => {
     await apiClient.post(`${API_BASE_URL}/api/users/logout`);
-    localStorage.removeItem("user");
   },
 
   // ==========================================
@@ -412,6 +411,7 @@ export const userService = {
     }
   },
 
+  /** Verifica el email con el token recibido. GET `/api/users/verify-email/:token`. */
   verifyEmail: async (
     token: string,
   ): Promise<{ message: string; user?: IAuthResponse["user"] }> => {
@@ -429,6 +429,7 @@ export const userService = {
     }
   },
 
+  /** Reenvía el email de verificación. POST `/api/users/resend-verification`. */
   resendVerification: async (email: string): Promise<{ message: string }> => {
     try {
       const response = await apiClient.post<ISuccessResponse<null>>(
@@ -442,6 +443,7 @@ export const userService = {
     }
   },
 
+  /** Establece la contraseña de una cuenta que no tiene una. PUT `/api/users/set-password`. */
   setPassword: async (newPassword: string): Promise<{ message: string }> => {
     try {
       const response = await apiClient.put<ISuccessResponse<null>>(

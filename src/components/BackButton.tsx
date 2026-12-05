@@ -7,6 +7,7 @@ interface BackButtonProps {
   label?: string;
 }
 
+/** Botón de retorno: enlaza a `to` si se indica, o vuelve a la página anterior. */
 export default function BackButton({ to, label = 'Atrás' }: BackButtonProps) {
   const navigate = useAppNavigate();
 

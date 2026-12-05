@@ -23,9 +23,11 @@ import {
   useUnsavedChanges,
 } from "../../hooks";
 import { goalService } from "../../services/goalService";
-import { validateMinLength } from "../../utils/validations";
+import { validateMaxLength, validateMinLength } from "../../utils/validations";
+import { toCalendarDateIso, toDateInputValue } from "../../utils";
 import Loading from "../../components/Loading";
 
+/** Formulario para crear o editar una meta, opcionalmente asociada a una meta padre. */
 export default function GoalForm() {
   const navigate = useAppNavigate();
   const { id } = useParams<{ id: string }>();
@@ -118,6 +120,7 @@ export default function GoalForm() {
     if (!isEditMode) return;
 
     let cancelled = false;
+    /** Trae la meta a editar y carga sus datos en el formulario. */
     const fetchGoalDetail = async () => {
       try {
         setLoading(true);
@@ -133,12 +136,10 @@ export default function GoalForm() {
           setStatus(data.status);
           setPriority(data.priority);
 
-          let formattedDate = "";
-          if (data.dueDate) {
-            const date = new Date(data.dueDate);
-            formattedDate = date.toISOString().split("T")[0];
-            setDueDate(formattedDate);
-          }
+          const formattedDate = data.dueDate
+            ? toDateInputValue(data.dueDate)
+            : "";
+          setDueDate(formattedDate);
 
           setInitialValues({
             title: data.title,
@@ -169,6 +170,7 @@ export default function GoalForm() {
     if (isEditMode || !parentGoalId) return;
 
     let cancelled = false;
+    /** Trae la meta padre a la que se asocia la nueva meta. */
     const fetchParentGoal = async () => {
       try {
         const data = await goalService.getGoalById(parentGoalId);
@@ -187,46 +189,29 @@ export default function GoalForm() {
   }, [isEditMode, parentGoalId]);
 
   // Validaciones
-  const handleTitleBlur = () => {
-    const minError = validateMinLength(title, 3, "El nombre de tu meta");
-    if (minError) {
-      setTitleError(minError);
-      return;
-    }
-    if (title.length > 50) {
-      setTitleError("El nombre no puede superar los 50 caracteres");
-      return;
-    }
-    if (!title.trim()) {
-      setTitleError("Dale un nombre a tu meta");
-      return;
-    }
-    setTitleError("");
+  const validateTitle = (value: string): string => {
+    if (!value.trim()) return "Dale un nombre a tu meta";
+    return (
+      validateMinLength(value, 3, "El nombre de tu meta") ||
+      validateMaxLength(value, 50, "El nombre") ||
+      ""
+    );
   };
 
-  const handleDescriptionBlur = () => {
-    if (description.length > 100) {
-      setDescriptionError("La descripción no puede superar los 100 caracteres");
-      return;
-    }
-    setDescriptionError("");
-  };
+  const validateDescription = (value: string): string =>
+    validateMaxLength(value, 100, "La descripción") || "";
 
-  const handleReasonBlur = () => {
-    if (reason.length > 50) {
-      setReasonError("Este campo no puede superar los 50 caracteres");
-      return;
-    }
-    setReasonError("");
-  };
+  const validateReason = (value: string): string =>
+    validateMaxLength(value, 50) || "";
 
-  const handleDueDateBlur = () => {
-    if (!dueDate) {
-      setDueDateError("Elegí una fecha para tu meta");
-      return;
-    }
-    setDueDateError("");
-  };
+  const validateDueDate = (value: string): string =>
+    value ? "" : "Elegí una fecha para tu meta";
+
+  const handleTitleBlur = () => setTitleError(validateTitle(title));
+  const handleDescriptionBlur = () =>
+    setDescriptionError(validateDescription(description));
+  const handleReasonBlur = () => setReasonError(validateReason(reason));
+  const handleDueDateBlur = () => setDueDateError(validateDueDate(dueDate));
 
   // Handlers para modales
   const handleSuccessModalClose = () => {
@@ -238,45 +223,24 @@ export default function GoalForm() {
     setIsErrorModalOpen(false);
   };
 
-  // Valida todos los campos del formulario
+  /** Valida todos los campos del formulario */
   const validateAllFields = (): boolean => {
-    setTitleError("");
-    setDescriptionError("");
-    setReasonError("");
-    setDueDateError("");
+    const errors = {
+      title: validateTitle(title),
+      description: validateDescription(description),
+      reason: validateReason(reason),
+      dueDate: validateDueDate(dueDate),
+    };
 
-    if (!title.trim()) {
-      setTitleError("Dale un nombre a tu meta");
-      return false;
-    }
-    const minError = validateMinLength(title, 3, "El nombre de tu meta");
-    if (minError) {
-      setTitleError(minError);
-      return false;
-    }
-    if (title.length > 50) {
-      setTitleError("El nombre no puede superar los 50 caracteres");
-      return false;
-    }
+    setTitleError(errors.title);
+    setDescriptionError(errors.description);
+    setReasonError(errors.reason);
+    setDueDateError(errors.dueDate);
 
-    if (description.length > 100) {
-      setDescriptionError("La descripción no puede superar los 100 caracteres");
-      return false;
-    }
-
-    if (reason.length > 50) {
-      setReasonError("Este campo no puede superar los 50 caracteres");
-      return false;
-    }
-
-    if (!dueDate) {
-      setDueDateError("Elegí una fecha para tu meta");
-      return false;
-    }
-
-    return true;
+    return Object.values(errors).every((error) => !error);
   };
 
+  /** Valida los campos y crea o actualiza la meta. */
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     clearError();
@@ -294,7 +258,7 @@ export default function GoalForm() {
           description: description.trim() || undefined,
           reason: reason.trim() || undefined,
           priority,
-          dueDate: dueDate ? `${dueDate}T12:00:00.000Z` : undefined,
+          dueDate: dueDate ? toCalendarDateIso(dueDate) : undefined,
         };
         if (goal?.status !== "completed") {
           updateData.status = status;
@@ -308,7 +272,7 @@ export default function GoalForm() {
           description: description.trim() || undefined,
           reason: reason.trim() || undefined,
           priority,
-          dueDate: dueDate ? `${dueDate}T12:00:00.000Z` : undefined,
+          dueDate: dueDate ? toCalendarDateIso(dueDate) : undefined,
           ...(parentGoalId ? { parentGoalId } : {}),
         };
         await goalService.createGoal(createData);

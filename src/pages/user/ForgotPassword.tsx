@@ -7,6 +7,7 @@ import Alert from "../../components/Alert";
 import Loading from "../../components/Loading";
 import { validateEmail } from "../../utils/validations";
 
+/** Formulario para solicitar el email de recuperación de contraseña. */
 export default function ForgotPassword() {
   // Hook para manejar errores HTTP
   const { error, errorMessage, handleError, clearError } = useHttpError();
@@ -20,6 +21,7 @@ export default function ForgotPassword() {
   // Usar el custom hook useField
   const email = useField("email");
 
+  /** Valida el email y devuelve los errores, o `null` si es válido. */
   const validar = (): { email?: string } | null => {
     const errors: { email?: string } = {};
 
@@ -33,6 +35,7 @@ export default function ForgotPassword() {
     setEmailError(validateEmail(email.value) || "");
   };
 
+  /** Valida el email y solicita el correo de recuperación. */
   const onSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
 
@@ -63,7 +66,6 @@ export default function ForgotPassword() {
         "Si el email existe en nuestro sistema, recibirás un correo con instrucciones para recuperar tu contraseña.",
       );
 
-      // En desarrollo, mostrar el token en consola
       if (response.devToken) {
         console.log("🔑 Token de desarrollo:", response.devToken);
         console.log(

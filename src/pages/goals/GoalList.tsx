@@ -7,8 +7,10 @@ import { goalService } from "../../services/goalService";
 import FilterableList from "../../components/FilterableList";
 import { goalFilterConfig } from "../../utils/goalFilterConfig";
 
+/** Cantidad de metas por página. */
 const ITEMS_PER_PAGE = 5;
 
+/** Listado paginado de metas con búsqueda y filtros; avisa cuando se agotó el cupo de metas. */
 export default function GoalList() {
   const { quota, limitReached } = useGoalLimit();
   const [searchParams] = useSearchParams();
@@ -47,6 +49,7 @@ export default function GoalList() {
     initialFilters,
   });
 
+  /** Tarjeta de una meta del listado. */
   const renderGoalItem = (goal: IGoal) => (
     <GoalCard
       key={goal._id}

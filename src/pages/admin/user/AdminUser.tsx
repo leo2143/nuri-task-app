@@ -6,6 +6,7 @@ import type { IUser, UserFilters, FilterConfig } from "../../../interfaces";
 import { userService } from "../../../services/userService";
 import FilterableList from "../../../components/FilterableList";
 
+/** Listado paginado de usuarios para administración, con búsqueda y filtros por rol, suscripción y fecha de alta. */
 export default function AdminUser() {
   const userFilterConfig: FilterConfig[] = useMemo(
     () => [
@@ -31,6 +32,7 @@ export default function AdminUser() {
     pagination: { enabled: true, limit: 5 },
   });
 
+  /** Fila de un usuario con su resumen y enlace al detalle. */
   const renderUserItem = (user: IUser) => (
     <div
       key={user._id}

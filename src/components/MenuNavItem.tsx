@@ -13,6 +13,7 @@ interface MenuNavItemProps {
   showCrown?: boolean;
 }
 
+/** Elemento de navegación con ícono, ícono al pasar el cursor, etiqueta opcional e indicador premium. */
 export default function MenuNavItem({
   to,
   icon,

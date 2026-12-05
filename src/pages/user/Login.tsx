@@ -10,6 +10,7 @@ import { Button, Input, TramaHeader } from "../../components/ui";
 import { validateEmail, validatePassword } from "../../utils/validations";
 import GoogleIcon from "../../assets/icons/google.svg";
 
+/** Formulario de inicio de sesión con email y contraseña o con Google. */
 export default function Login() {
   const navigate = useAppNavigate();
   const { login } = useAuthActions();
@@ -24,11 +25,13 @@ export default function Login() {
   const email = useField("email");
   const password = useField("password");
 
+  /** Redirige al onboarding o al inicio según si el usuario ya lo completó. */
   const handleSuccessfulLogin = (user: IAuthUser) => {
     const destination = user.onboardingCompleted ? "/" : "/onboarding";
     navigate(destination, { replace: true });
   };
 
+  /** Valida el email y la contraseña y devuelve los errores, o `null` si son válidos. */
   const validar = (): { email?: string; password?: string } | null => {
     const errors: { email?: string; password?: string } = {};
 
@@ -49,6 +52,7 @@ export default function Login() {
     setPasswordError(validatePassword(password.value) || "");
   };
 
+  /** Inicio de sesión con Google mediante código de autorización. */
   const googleLogin = useGoogleLogin({
     onSuccess: async (codeResponse) => {
       clearError();
@@ -72,6 +76,7 @@ export default function Login() {
     flow: "auth-code",
   });
 
+  /** Valida los datos e inicia sesión con email y contraseña. */
   const onSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
 

@@ -6,6 +6,7 @@ import { SUBSCRIPTION_PRICE } from "../../config/env";
 import Button from "./Button";
 import { checkGreen, flowerCutRight } from "../../assets/svg-icons";
 
+/** Beneficios que se listan del plan premium. */
 const PREMIUM_FEATURES = [
   "Submetas ilimitadas",
   "Metas ilimitadas",
@@ -18,6 +19,7 @@ interface SubscriptionPlanProps {
   featureName?: string;
 }
 
+/** Tarjeta del plan premium con sus beneficios y el botón para iniciar la suscripción. */
 export default function SubscriptionPlan({
   featureName,
 }: SubscriptionPlanProps) {
@@ -25,6 +27,7 @@ export default function SubscriptionPlan({
   const [isActivating, setIsActivating] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  /** Inicia la suscripción y redirige al pago; muestra un error si falla. */
   const handleActivate = async () => {
     try {
       setIsActivating(true);

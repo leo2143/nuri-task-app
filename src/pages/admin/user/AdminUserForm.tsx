@@ -9,7 +9,7 @@ import type {
   UpdateAdminUserDto,
   IUser,
 } from "../../../interfaces";
-import { useHttpError, useCloudinaryUpload, useUnsavedChanges, useAppNavigate } from "../../../hooks";
+import { useHttpError, useCloudinaryUpload, getImageErrorMessage, useUnsavedChanges, useAppNavigate } from "../../../hooks";
 import { userService } from "../../../services/userService";
 import { Input } from "../../../components/ui";
 import Loading from "../../../components/Loading";
@@ -17,9 +17,9 @@ import {
   validateField,
   validateEmail,
   validatePassword,
-  validateMinLength,
 } from "../../../utils/validations";
 
+/** Formulario de administración para crear o editar un usuario. */
 export default function AdminUserForm() {
   const navigate = useAppNavigate();
   const { id } = useParams<{ id: string }>();
@@ -97,6 +97,7 @@ export default function AdminUserForm() {
     if (!isEditMode) return;
 
     let cancelled = false;
+    /** Trae el usuario a editar y carga sus datos en el formulario. */
     const fetchUserDetail = async () => {
       try {
         setLoading(true);
@@ -161,7 +162,7 @@ export default function AdminUserForm() {
     }
   };
 
-  // Manejador del submit
+  /** Valida los campos y crea o actualiza el usuario. */
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     clearError();
@@ -187,11 +188,7 @@ export default function AdminUserForm() {
         hasErrors = true;
       }
     } else if (password.trim()) {
-      const passwordValidationError = validateMinLength(
-        password,
-        5,
-        "La contraseña",
-      );
+      const passwordValidationError = validatePassword(password);
       if (passwordValidationError) {
         setPasswordError(passwordValidationError);
         hasErrors = true;
@@ -243,11 +240,7 @@ export default function AdminUserForm() {
         setProfileImageUrl("");
       }
     } catch (err) {
-      handleError(err);
-      setModalMessage(
-        errorMessage ||
-        "Algo salió mal, ¿podés intentar de nuevo?",
-      );
+      setModalMessage(handleError(err));
       setIsErrorModalOpen(true);
     } finally {
       setLoading(false);
@@ -266,14 +259,15 @@ export default function AdminUserForm() {
   };
 
   // Manejadores de imagen de perfil
+  /** Sube la imagen de perfil a Cloudinary. */
   const handleImageUpload = async (file: File) => {
     try {
       const result = await upload(file);
-      if (result?.secure_url) {
-        setProfileImageUrl(result.secure_url);
-      }
+      setProfileImageUrl(result.secure_url);
     } catch (error) {
       console.error("Error uploading profile image:", error);
+      setModalMessage(getImageErrorMessage(error));
+      setIsErrorModalOpen(true);
     }
   };
 

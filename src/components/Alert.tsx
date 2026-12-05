@@ -1,5 +1,6 @@
 import { alert } from "../assets/svg-icons";
 
+/** Mensaje de alerta accesible con el texto `msg`. */
 export default function Alert({ msg }: { msg: string }) {
   return (
     <div

@@ -15,6 +15,7 @@ interface FooterBarProps {
   leadingAction?: ReactNode;
 }
 
+/** Barra inferior fija con una acción inicial y los accesos de navegación indicados en `items`. */
 export default function FooterBar({ items, leadingAction }: FooterBarProps) {
   return (
     <footer className="w-full bg-neutral fixed bottom-0 z-30">

@@ -36,6 +36,10 @@ export default {
           dark: "#1D5E52",
         },
         yellowCheap: "#F2C879",
+        streak: {
+          light: "#F4A06B",
+          DEFAULT: "#D0411F",
+        },
         blueCheap: {
           light: "#DBEAFE",
           dark: "#1e40af",
@@ -44,6 +48,10 @@ export default {
       boxShadow: {
         "brand-glow": "0 0 5px 0 #75BDC9",
         "brand-achievement": "0 4px 15px 0 #75BDC9",
+        "toast-achievement": "0 0 8px #F2C8798C, 0 8px 20px rgba(58, 37, 29, 0.12)",
+        "toast-goal": "0 0 8px #75BDC98C, 0 8px 20px rgba(58, 37, 29, 0.12)",
+        "toast-streak": "0 0 8px #F4A06B8C, 0 8px 20px rgba(58, 37, 29, 0.12)",
+        "toast-task": "0 0 8px #2F96858C, 0 8px 20px rgba(58, 37, 29, 0.12)",
       },
       fontFamily: {
         // títulos

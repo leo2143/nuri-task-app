@@ -26,6 +26,7 @@ import SideDrawer from "./SideDrawer";
 import { metricsService } from "../services/metricsService";
 import { notificationApiService } from "../services/notificationApiService";
 
+/** Barra superior de la app: racha, notificaciones sin leer y menú lateral de navegación. */
 export default function Navbar() {
   const { user, isPremium } = useAuth();
   const { lastStreak } = useToastState();

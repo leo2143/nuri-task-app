@@ -8,6 +8,7 @@ import Loading from "../../../components/Loading";
 import StateMessage from "../../../components/StateMessage";
 import { deleteBrand, editBrand } from "../../../assets/svg-icons";
 
+/** Detalle de un usuario para administración, con acciones de edición y eliminación. */
 export default function AdminUserDetail() {
   const navigate = useAppNavigate();
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
@@ -24,6 +25,7 @@ export default function AdminUserDetail() {
   const subscriptionEndDate = useFormatDate(user?.subscription?.endDate);
   const subscriptionDueDate = useFormatDate(user?.subscription?.startDate);
 
+  /** Elimina el usuario y vuelve al listado. */
   const handleDeleteUser = async () => {
     if (!user?._id) {
       return;

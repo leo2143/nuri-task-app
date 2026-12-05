@@ -8,6 +8,7 @@ import Loading from "../../../components/Loading";
 import StateMessage from "../../../components/StateMessage";
 import { deleteBrand, editBrand } from "../../../assets/svg-icons";
 
+/** Detalle de un logro para administración, con acciones de edición y eliminación. */
 export default function AdminAchievementDetail() {
   const navigate = useAppNavigate();
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
@@ -24,6 +25,7 @@ export default function AdminAchievementDetail() {
   const createdDate = useFormatDate(achievement?.createdAt);
   const updatedDate = useFormatDate(achievement?.updatedAt);
 
+  /** Elimina el logro y vuelve al listado. */
   const handleDeleteAchievement = async () => {
     if (!achievement?._id) {
       return;

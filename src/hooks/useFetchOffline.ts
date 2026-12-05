@@ -4,7 +4,6 @@ import { useHttpError } from "./useHttpError";
 import { offlineStorage } from "../utils/offlineStorage";
 import type { ISuccessResponse } from "../interfaces";
 
-// ── useFetchByIdOffline ─────────────────────────────────────────────
 
 export interface UseFetchByIdOfflineOptions<T> {
   fetchFn: (id: string) => Promise<T | null>;
@@ -13,6 +12,7 @@ export interface UseFetchByIdOfflineOptions<T> {
   autoFetch?: boolean;
 }
 
+/** Como `useFetchById`, pero guarda el resultado en `offlineStorage` y, si falla la petición, usa la copia guardada e `isOffline` en `true`. */
 export function useFetchByIdOffline<T>({
   fetchFn,
   cacheKey,
@@ -102,7 +102,6 @@ export function useFetchByIdOffline<T>({
   return { data, loading, errorMessage, isOffline, refetch: fetchData, clearError };
 }
 
-// ── useFetchListOffline ─────────────────────────────────────────────
 
 export interface UseFetchListOfflineOptions<T, F = void> {
   fetchFn: (filters?: F) => Promise<ISuccessResponse<T[]>>;
@@ -112,6 +111,7 @@ export interface UseFetchListOfflineOptions<T, F = void> {
   dependencies?: unknown[];
 }
 
+/** Como `useFetchList`, pero guarda la respuesta en `offlineStorage` y, si falla la petición, usa la copia guardada e `isOffline` en `true`. */
 export function useFetchListOffline<T, F = void>({
   fetchFn,
   cacheKey,
@@ -208,6 +208,7 @@ export interface UseFetchDataOfflineOptions<T> {
   dependencies?: unknown[];
 }
 
+/** Como `useFetchData`, pero guarda el resultado en `offlineStorage` y, si falla la petición, usa la copia guardada e `isOffline` en `true`. */
 export function useFetchDataOffline<T>({
   fetchFn,
   cacheKey,

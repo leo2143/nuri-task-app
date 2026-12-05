@@ -1,54 +1,29 @@
-import { AdvancedImage } from '@cloudinary/react';
-import { auto } from '@cloudinary/url-gen/actions/resize';
-import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
-import { cloudinary } from '../config/cloudinary';
+const UPLOAD_SEGMENT = '/image/upload/';
 
 interface CloudinaryImageProps {
-  publicId?: string;
-  imageUrl?: string;
+  imageUrl: string;
   alt: string;
   width?: number;
-  height?: number;
   className?: string;
 }
 
-export function CloudinaryImage({
-  publicId,
-  imageUrl,
-  alt,
-  width = 300,
-  height = 300,
-  className = ''
-}: CloudinaryImageProps) {
-  // Si tenemos publicId, usamos el SDK para optimizaciones
-  if (publicId) {
-    const img = cloudinary
-      .image(publicId)
-      .format('auto')
-      .quality('auto')
-      .resize(auto().gravity(autoGravity()).width(width).height(height));
-
-    return (
-      <AdvancedImage
-        cldImg={img}
-        alt={alt}
-        className={className}
-      />
-    );
+/** Agrega formato y calidad automáticos y un ancho máximo a las URLs de Cloudinary*/
+function toOptimizedUrl(url: string, width: number): string {
+  if (!url.startsWith('https://res.cloudinary.com/') || !url.includes(UPLOAD_SEGMENT)) {
+    return url;
   }
+  return url.replace(UPLOAD_SEGMENT, `${UPLOAD_SEGMENT}f_auto,q_auto,c_limit,w_${width}/`);
+}
 
-  // Si solo tenemos URL directa, usamos img normal
-  if (imageUrl) {
-    return (
-      <img
-        src={imageUrl}
-        alt={alt}
-        className={className}
-        loading="lazy"
-        referrerPolicy="no-referrer"
-      />
-    );
-  }
-
-  return null;
+/** Imagen con carga diferida que usa la URL optimizada de Cloudinary. */
+export function CloudinaryImage({ imageUrl, alt, width = 800, className = '' }: CloudinaryImageProps) {
+  return (
+    <img
+      src={toOptimizedUrl(imageUrl, width)}
+      alt={alt}
+      className={className}
+      loading="lazy"
+      referrerPolicy="no-referrer"
+    />
+  );
 }

@@ -7,18 +7,20 @@
 export type DateKind = "instant" | "calendarDate";
 
 /** Zona fija con la que el servidor interpreta y muestra los instantes */
-export const APP_TIME_ZONE = "America/Argentina/Buenos_Aires";
+const APP_TIME_ZONE = "America/Argentina/Buenos_Aires";
 
-export interface DateDisplayOptions {
+interface DateDisplayOptions {
   kind?: DateKind;
 }
 
-/**
- * Fecha flotante → instante de mediodía UTC del día de calendario guardado (primeros 10 caracteres).
- * Formatearlo en UTC muestra siempre el mismo día, en cualquier zona.
- */
-function toCalendarDateInstant(date: Date): Date {
-  return new Date(`${date.toISOString().slice(0, 10)}T12:00:00Z`);
+/** Fecha de calendario → "YYYY-MM-DD" (día UTC guardado), formato de los inputs de fecha. */
+export function toDateInputValue(date: Date | string): string {
+  return new Date(date).toISOString().slice(0, 10);
+}
+
+/** "YYYY-MM-DD" → fecha de calendario como la guarda la API (mediodía UTC). */
+export function toCalendarDateIso(ymd: string): string {
+  return `${ymd}T12:00:00.000Z`;
 }
 
 /**
@@ -34,7 +36,7 @@ export function formatMediumDate(
     return new Intl.DateTimeFormat(locale, {
       dateStyle: "medium",
       timeZone: "UTC",
-    }).format(toCalendarDateInstant(date));
+    }).format(date);
   }
 
   return new Intl.DateTimeFormat(locale, {

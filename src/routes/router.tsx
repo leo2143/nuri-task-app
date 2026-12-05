@@ -76,6 +76,7 @@ const Onboarding = lazy(() => import("../pages/onboarding/Onboarding"));
 const NotFound = lazy(() => import("../pages/status/NotFound"));
 const Forbidden = lazy(() => import("../pages/status/Forbidden"));
 
+/** Envuelve una página cargada de forma diferida con el boundary de errores y el indicador de carga. */
 const withSuspense = (
   Component: React.LazyExoticComponent<React.ComponentType>,
 ) => (
@@ -86,6 +87,7 @@ const withSuspense = (
   </LazyErrorBoundary>
 );
 
+/** Como `withSuspense`, pero muestra la página solo a usuarios premium. */
 const withPremium = (
   Component: React.LazyExoticComponent<React.ComponentType>,
   featureName: string,
@@ -99,6 +101,7 @@ const withPremium = (
   </LazyErrorBoundary>
 );
 
+/** Definición de las rutas de la app: públicas, protegidas, de administración y de error. */
 export const router = createBrowserRouter([
   {
     errorElement: <RootErrorBoundary />,

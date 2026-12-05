@@ -11,6 +11,16 @@ interface ProgressBarProps {
   variant?: "default" | "inline";
 }
 
+/** Clases de alto de la barra según el tamaño. */
+const HEIGHT_CLASSES = {
+  sm: "h-2",
+  md: "h-3",
+  lg: "h-4",
+  xl: "h-5",
+  "2xl": "h-7",
+};
+
+/** Barra de progreso accesible; limita el valor entre 0 y 100. */
 export default function ProgressBar({
   progress,
   label = "Progreso",
@@ -25,20 +35,21 @@ export default function ProgressBar({
 }: ProgressBarProps) {
   const safeProgress = Math.min(Math.max(progress || 0, 0), 100);
 
-  const heightClasses = {
-    sm: "h-2",
-    md: "h-3",
-    lg: "h-4",
-    xl: "h-5",
-    "2xl": "h-7",
-  };
+  const heightClass = HEIGHT_CLASSES[height];
+  const ariaProps = {
+    role: "progressbar",
+    "aria-valuenow": safeProgress,
+    "aria-valuemin": 0,
+    "aria-valuemax": 100,
+    "aria-label": label,
+  } as const;
 
   if (variant === "inline") {
     return (
       <div className={className}>
-        <div className={`relative w-full ${bgColor} rounded-full ${heightClasses[height]}`}>
+        <div {...ariaProps} className={`relative w-full ${bgColor} rounded-full ${heightClass}`}>
           <div
-            className={`${color} ${heightClasses[height]} rounded-full transition-all duration-300 flex items-center justify-center`}
+            className={`${color} ${heightClass} rounded-full transition-all duration-300 flex items-center justify-center`}
             style={{ width: `${safeProgress}%` }}
           >
             {showPercentage && safeProgress > 0 && (
@@ -66,9 +77,9 @@ export default function ProgressBar({
           )}
         </div>
       )}
-      <div className={`w-full ${bgColor} rounded-full ${heightClasses[height]}`}>
+      <div {...ariaProps} className={`w-full ${bgColor} rounded-full ${heightClass}`}>
         <div
-          className={`${color} ${heightClasses[height]} rounded-full transition-all duration-300`}
+          className={`${color} ${heightClass} rounded-full transition-all duration-300`}
           style={{ width: `${safeProgress}%` }}
         />
       </div>

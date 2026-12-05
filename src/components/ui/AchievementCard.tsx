@@ -71,6 +71,7 @@ export default function AchievementCard({ achievement }: AchievementCardProps) {
         <div className="w-full px-2">
           <ProgressBar
             variant="inline"
+            label="Progreso del logro"
             progress={progressPercent}
             showPercentage={false}
             height="sm"

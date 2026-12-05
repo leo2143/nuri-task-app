@@ -6,6 +6,7 @@ import { metricsService } from "../../services/metricsService";
 import Loading from "../../components/Loading";
 import StateMessage from "../../components/StateMessage";
 
+/** Panel de administración con las estadísticas generales y accesos a usuarios y logros. */
 export default function AdminDashboard() {
   const {
     data: stats,

@@ -12,6 +12,7 @@ export interface InputProps extends Omit<ComponentProps<"input">, "size"> {
   hideLabel?: boolean;
 }
 
+/** Asigna el nodo a una ref de tipo función o de objeto. */
 function assignRef<T>(ref: Ref<T> | undefined, node: T | null) {
   if (!ref) return;
   if (typeof ref === "function") {
@@ -21,6 +22,7 @@ function assignRef<T>(ref: Ref<T> | undefined, node: T | null) {
   ref.current = node;
 }
 
+/** Campo de texto con etiqueta, mensaje de error y texto de ayuda; abre el selector al hacer clic en los de tipo fecha. */
 export default function Input({
   id: externalId,
   name,
@@ -50,12 +52,13 @@ export default function Input({
     assignRef(ref, node);
   };
 
+  /** Abre el selector de fecha nativo del campo. */
   const handleDateClick = () => {
     if (!isDate || disabled) return;
     try {
       inputRef.current?.showPicker?.();
     } catch {
-      // El picker nativo ya está abierto o el browser no lo soporta
+      //
     }
   };
 

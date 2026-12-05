@@ -49,7 +49,6 @@ const glowMap = {
   resume: "shadow-[inset_0_8px_24px_rgba(47,150,133,0.2)]",
 } as const;
 
-/** Vertical rhythm shared by every variant (Figma alert dialogs). */
 const spacing = {
   card: "pt-[68px] pb-7",
   title: "mt-4",
@@ -57,6 +56,7 @@ const spacing = {
   actions: "mt-[41px]",
 } as const;
 
+/** Modal de confirmación con ilustración y estilo según la variante, basado en `dialog`. */
 export default function ConfirmModal({
   isOpen,
   onClose,

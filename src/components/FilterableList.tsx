@@ -30,6 +30,7 @@ interface FilterableListProps<T> {
   loadingMoreText?: string;
 }
 
+/** Listado con búsqueda, filtros opcionales, estados de carga, error y vacío, y botón de cargar más. */
 export default function FilterableList<T extends { _id?: string }>({
   data,
   loading,

@@ -25,6 +25,7 @@ const items: FooterNavItem[] = [
   },
 ];
 
+/** Barra de navegación inferior de la app con el selector de acciones de creación. */
 export default function Footer() {
   return (
     <FooterBar

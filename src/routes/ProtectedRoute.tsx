@@ -2,6 +2,7 @@ import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../hooks";
 import Loading from "../components/Loading";
 
+/** Ruta que exige sesión iniciada, email verificado y onboarding completado. */
 export default function ProtectedRoute() {
   const { user, isAuthenticated, isLoading } = useAuth();
   const location = useLocation();

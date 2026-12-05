@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Button, ButtonLink, InfoCard, Input, ToggleSwitch } from "../../components/ui";
+import { Button, ButtonLink, ConfirmModal, InfoCard, Input, ToggleSwitch } from "../../components/ui";
 import { ImageUploadSlot } from "../../components/ImageUploadSlot";
-import { useAppNavigate, useAuthActions, useFetchData, useFormatDate, useCloudinaryUpload, useNotifications } from "../../hooks";
+import { useAppNavigate, useAuthActions, useFetchData, useFormatDate, useCloudinaryUpload, getImageErrorMessage, useNotifications } from "../../hooks";
 import { userService } from "../../services/userService";
 import { subscriptionService } from "../../services/subscriptionService";
 import type { IUserProfile } from "../../interfaces";
@@ -9,6 +9,7 @@ import Loading from "../../components/Loading";
 import StateMessage from "../../components/StateMessage";
 import { validatePassword, validateConfirmPassword } from "../../utils/validations";
 
+/** Perfil del usuario con su imagen, suscripción, notificaciones push y cierre de sesión. */
 export default function UserProfile() {
   const navigate = useAppNavigate();
   const { logout, refreshSubscription } = useAuthActions();
@@ -16,6 +17,7 @@ export default function UserProfile() {
   const { isSupported, permission, isSubscribed, isLoading: pushLoading, subscribe, unsubscribe } = useNotifications();
   const [isUpdating, setIsUpdating] = useState(false);
   const [isCancelling, setIsCancelling] = useState(false);
+  const [imageError, setImageError] = useState("");
 
   const { data: user, loading, errorMessage, refetch } = useFetchData<IUserProfile>({
     fetchFn: userService.getProfile,
@@ -28,6 +30,7 @@ export default function UserProfile() {
     navigate("/login");
   };
 
+  /** Cancela la suscripción y actualiza el perfil. */
   const handleCancelSubscription = async () => {
     try {
       setIsCancelling(true);
@@ -41,21 +44,23 @@ export default function UserProfile() {
     }
   };
 
+  /** Sube la imagen a Cloudinary y la guarda como imagen de perfil. */
   const handleImageUpload = async (file: File) => {
+    setImageError("");
     try {
       setIsUpdating(true);
       const result = await upload(file);
-      if (result?.secure_url) {
-        await userService.updateProfileImage(result.secure_url);
-        await refetch();
-      }
+      await userService.updateProfileImage(result.secure_url);
+      await refetch();
     } catch (error) {
       console.error("Error uploading profile image:", error);
+      setImageError(getImageErrorMessage(error));
     } finally {
       setIsUpdating(false);
     }
   };
 
+  /** Elimina la imagen de perfil. */
   const handleImageRemove = async () => {
     try {
       setIsUpdating(true);
@@ -85,6 +90,16 @@ export default function UserProfile() {
 
   return (
     <section className="flex flex-col gap-5">
+      <ConfirmModal
+        isOpen={!!imageError}
+        onClose={() => setImageError("")}
+        onConfirm={() => setImageError("")}
+        title="¡Ups!"
+        message={imageError}
+        confirmText="Cerrar"
+        variant="danger"
+      />
+
       <div className="flex flex-col gap-8">
         <div className="flex gap-5 items-center justify-between">
           <h2 className="font-heading">Tus Datos</h2>
@@ -198,6 +213,7 @@ export default function UserProfile() {
   );
 }
 
+/** Formulario para agregar una contraseña a una cuenta que no tiene una. */
 function SetPasswordSection({ onSuccess }: { onSuccess: () => void }) {
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -207,6 +223,7 @@ function SetPasswordSection({ onSuccess }: { onSuccess: () => void }) {
   const [successMessage, setSuccessMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
 
+  /** Valida las contraseñas y las establece en la cuenta. */
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setPasswordError("");

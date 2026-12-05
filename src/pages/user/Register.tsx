@@ -1,28 +1,37 @@
 import { useState } from "react";
+import type { AxiosError } from "axios";
 import { Link } from "react-router-dom";
 import { userService } from "../../services/userService";
 import type { ICreateUser } from "../../interfaces/IUser";
 import Alert from "../../components/Alert";
 import Loading from "../../components/Loading";
-import { useAppNavigate, useAuthActions, useField, useHttpError } from "../../hooks";
-import { Button, Input, TramaHeader } from "../../components/ui";
 import {
-  isConflictResponse,
-  isBadRequestResponse,
-  isValidationErrorResponse,
-} from "../../utils/typeGuards";
+  useAppNavigate,
+  useAuthActions,
+  useField,
+  useHttpError,
+} from "../../hooks";
+import { Button, Input, TramaHeader } from "../../components/ui";
+import { isConflictResponse } from "../../utils/typeGuards";
 import {
   validateField,
   validateEmail,
   validatePassword,
   validateConfirmPassword,
 } from "../../utils/validations";
+/** Formulario de registro de usuario. */
 export default function Register() {
   const navigate = useAppNavigate();
   const { login: authLogin } = useAuthActions();
 
-  const { error, errorMessage, clearError, setError, setErrorMessage } =
-    useHttpError();
+  const {
+    error,
+    errorMessage,
+    clearError,
+    handleError,
+    setError,
+    setErrorMessage,
+  } = useHttpError();
 
   const [loading, setLoading] = useState(false);
 
@@ -37,6 +46,7 @@ export default function Register() {
   const password = useField("password");
   const confirmPassword = useField("password");
 
+  /** Valida los campos y devuelve los errores, o `null` si son válidos. */
   const validar = (): {
     name?: string;
     email?: string;
@@ -87,10 +97,11 @@ export default function Register() {
     );
   };
 
+  /** Valida los datos, crea la cuenta e inicia sesión; informa si el email ya está registrado. */
   const onSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
 
-    // 1. VALIDAR formulario
+    // VALIDAR formulario
     const errorValidacion = validar();
     if (errorValidacion) {
       setNameError(errorValidacion.name || "");
@@ -107,11 +118,11 @@ export default function Register() {
     setConfirmPasswordError("");
     clearError();
 
-    // 2. ACTIVAR loading
+    // ACTIVAR loading
     setLoading(true);
 
     try {
-      // 3. Preparar datos del usuario
+      // Preparar datos del usuario
       const userData: ICreateUser = {
         name: name.value,
         email: email.value,
@@ -126,50 +137,19 @@ export default function Register() {
       });
       authLogin(authResponse.user);
       navigate(emailSent ? "/" : "/verify-email-pending", { replace: true });
-    } catch (error: unknown) {
-      // 7. MANEJAR errores con type guards
-      console.error("Error en registro:", error);
-
-      let mensajeError = "No pudimos crear tu cuenta, intentá de nuevo";
-
-      if (error && typeof error === "object" && "response" in error) {
-        const axiosError = error as { response?: { data?: unknown } };
-        const errorData = axiosError.response?.data;
-
-        if (isConflictResponse(errorData)) {
-          const field = errorData.meta?.conflict.field;
-          if (field === "email") {
-            mensajeError =
-              "Este email ya tiene una cuenta. ¿Querés iniciar sesión?";
-          } else {
-            mensajeError = errorData.message || "Este registro ya existe";
-          }
-        } else if (isValidationErrorResponse(errorData)) {
-          const errors = errorData.meta?.errors;
-          if (errors) {
-            const firstError = Object.values(errors)[0];
-            mensajeError =
-              firstError?.[0] ||
-              errorData.message ||
-              "Revisá los datos ingresados";
-          } else {
-            mensajeError = errorData.message || "Revisá los datos ingresados";
-          }
-        } else if (isBadRequestResponse(errorData)) {
-          mensajeError = errorData.message || "Revisá la información ingresada";
-        } else if (
-          errorData &&
-          typeof errorData === "object" &&
-          "message" in errorData
-        ) {
-          mensajeError = (errorData as { message: string }).message;
-        }
+    
+    } catch (err: unknown) {
+      console.error("Error en registro:", err);
+      const data = (err as AxiosError | undefined)?.response?.data;
+      if (isConflictResponse(data) && data.meta?.conflict.field === "email") {
+        setError(true);
+        setErrorMessage(
+          "Este email ya tiene una cuenta. ¿Querés iniciar sesión?",
+        );
+      } else {
+        handleError(err);
       }
-
-      setError(true);
-      setErrorMessage(mensajeError);
     } finally {
-      // 8. SIEMPRE desactivar loading
       setLoading(false);
     }
   };

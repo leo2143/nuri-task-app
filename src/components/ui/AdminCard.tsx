@@ -16,6 +16,7 @@ interface AdminCardProps {
   hasHover?: boolean;
 }
 
+/** Tarjeta del panel de administración; es un enlace si se indica `to`. */
 export default function AdminCard({
   to,
   bgColor,

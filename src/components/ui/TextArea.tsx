@@ -12,6 +12,7 @@ export interface TextAreaProps extends ComponentProps<"textarea"> {
   resize?: boolean;
 }
 
+/** Área de texto con etiqueta, mensaje de error y texto de ayuda. */
 export default function TextArea({
   id: externalId,
   name,

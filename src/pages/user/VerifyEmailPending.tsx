@@ -5,6 +5,7 @@ import { useAuth } from "../../hooks";
 import { userService } from "../../services/userService";
 import { nuriManitoJuntas } from "../../assets/ilustrations";
 
+/** Pantalla que pide verificar el email, con reenvío del correo con espera entre envíos. */
 export default function VerifyEmailPending() {
   const { user, logout } = useAuth();
   const [cooldown, setCooldown] = useState(0);
@@ -17,6 +18,7 @@ export default function VerifyEmailPending() {
     hasSentInitial.current = true;
 
     let cancelled = false;
+    /** Envía el correo de verificación al abrir la pantalla. */
     const sendInitial = async () => {
       setSending(true);
       try {
@@ -41,6 +43,7 @@ export default function VerifyEmailPending() {
     return () => clearTimeout(timer);
   }, [cooldown]);
 
+  /** Reenvía el correo de verificación si terminó la espera. */
   const handleResend = useCallback(async () => {
     if (!user?.email || cooldown > 0) return;
     setSending(true);

@@ -13,6 +13,7 @@ interface GoalCardProps {
   className?: string;
 }
 
+/** Tarjeta de meta con título, estado, descripción y progreso; enlaza al detalle de la meta. */
 export function GoalCard({
   id,
   title,
@@ -36,6 +37,7 @@ export function GoalCard({
         {progress !== undefined && (
           <ProgressBar
             progress={progress}
+            label="Progreso de la meta"
             variant="inline"
             height="lg"
             color="bg-brand"

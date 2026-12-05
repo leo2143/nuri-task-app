@@ -1,5 +1,6 @@
 import StatusPage from "./StatusPage";
 
+/** Página de error 403, acceso no permitido. */
 export default function Forbidden() {
   return (
     <StatusPage

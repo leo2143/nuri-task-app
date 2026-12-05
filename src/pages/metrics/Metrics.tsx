@@ -7,6 +7,7 @@ import { metricsService } from "../../services/metricsService";
 import Loading from "../../components/Loading";
 import StateMessage from "../../components/StateMessage";
 
+/** Pantalla de métricas del usuario con datos guardados para uso sin conexión. */
 export default function Metrics() {
   const {
     data: stats,
@@ -35,7 +36,7 @@ export default function Metrics() {
           value={stats?.currentStreak || 0}
           icon={nuriFireCut}
           iconAlt="nuri con fuego"
-          textColor="text-[#D0411F]"
+          textColor="text-streak"
         />
 
         <StreakCard

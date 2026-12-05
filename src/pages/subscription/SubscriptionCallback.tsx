@@ -4,9 +4,12 @@ import { ButtonLink } from "../../components/ui";
 import Loading from "../../components/Loading";
 import { nuriLentes } from "../../assets/ilustrations";
 
+/** Cantidad máxima de consultas del estado de la suscripción. */
 const MAX_RETRIES = 10;
+/** Espera, en milisegundos, entre consultas del estado de la suscripción. */
 const RETRY_DELAY_MS = 5000;
 
+/** Pantalla de retorno del pago: consulta el estado de la suscripción hasta que se activa o se agotan los reintentos. */
 export default function SubscriptionCallback() {
   const { refreshSubscription, isPremium } = useAuth();
   const navigate = useAppNavigate();

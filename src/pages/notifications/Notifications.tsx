@@ -6,6 +6,7 @@ import { notificationApiService } from "../../services/notificationApiService";
 import { formatRelativeTime } from "../../utils";
 import type { INotification, NotificationType } from "../../interfaces";
 
+/** Ícono de cada tipo de notificación. */
 const TYPE_ICONS: Record<NotificationType, string> = {
   due_task: "/notifications/due-task.svg",
   streak_risk: "/notifications/nuri-fire.svg",
@@ -28,6 +29,7 @@ const TYPE_ICONS: Record<NotificationType, string> = {
   achievements_premium_summary: "/notifications/crown.svg",
 };
 
+/** Ícono correspondiente al tipo de notificación. */
 function NotificationIcon({ type }: { type: NotificationType }) {
   return (
     <img
@@ -39,6 +41,7 @@ function NotificationIcon({ type }: { type: NotificationType }) {
   );
 }
 
+/** Listado paginado de notificaciones del usuario, con marcado como leídas y navegación a su destino. */
 export default function Notifications() {
   const navigate = useAppNavigate();
   const [notifications, setNotifications] = useState<INotification[]>([]);
@@ -48,6 +51,7 @@ export default function Notifications() {
   const [nextCursor, setNextCursor] = useState<string | null>(null);
   const [loadingMore, setLoadingMore] = useState(false);
 
+  /** Trae una página de notificaciones; con `cursor` las agrega a las ya cargadas. */
   const fetchNotifications = useCallback(async (cursor?: string) => {
     try {
       const response = await notificationApiService.getNotifications(cursor);
@@ -73,6 +77,7 @@ export default function Notifications() {
     fetchNotifications(nextCursor);
   };
 
+  /** Marca todas las notificaciones como leídas. */
   const handleMarkAllAsRead = async () => {
     try {
       await notificationApiService.markAllAsRead();
@@ -82,6 +87,7 @@ export default function Notifications() {
     }
   };
 
+  /** Marca la notificación como leída y navega a su URL. */
   const handleNotificationClick = async (notif: INotification) => {
     if (!notif.read) {
       try {
@@ -90,7 +96,7 @@ export default function Notifications() {
           prev.map((n) => (n._id === notif._id ? { ...n, read: true } : n)),
         );
       } catch {
-        // El inbox sigue navegando aunque el mark falle.
+        // 
       }
     }
     navigate(notif.url);

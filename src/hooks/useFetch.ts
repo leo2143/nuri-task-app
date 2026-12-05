@@ -35,7 +35,7 @@ export interface UseFetchListResult<T> {
   isEmpty: boolean;
 }
 
-// Trae un solo elemento por ID
+/** Trae un solo elemento por ID */
 export function useFetchById<T>({
   fetchFn,
   id: providedId,
@@ -112,7 +112,7 @@ export function useFetchById<T>({
   };
 }
 
-// Trae una lista de elementos
+/** Trae una lista de elementos */
 export function useFetchList<T, F = void>({
   fetchFn,
   filters,
@@ -148,7 +148,6 @@ export function useFetchList<T, F = void>({
           setLoading(true);
           clearError();
         }
-        // `filters` no va en deps: useFilterableList lo recrea cada render.
         const result = await fetchFn(filters);
         if (cancelled) return;
         setResponse(result);
@@ -193,6 +192,7 @@ export interface UseFetchDataResult<T> {
   clearError: () => void;
 }
 
+/** Hook que trae un recurso único sin parámetros; `refetch` actualiza en segundo plano sin vaciar los datos actuales. */
 export function useFetchData<T>({
   fetchFn,
   autoFetch = true,
@@ -202,9 +202,9 @@ export function useFetchData<T>({
   const [loading, setLoading] = useState(true);
   const { errorMessage, handleError, clearError } = useHttpError();
 
+  // Refresca en segundo plano: los datos actuales siguen en pantalla hasta que llegan los nuevos
   const fetchData = async () => {
     try {
-      setLoading(true);
       clearError();
       const result = await fetchFn();
       setData(result);

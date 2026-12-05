@@ -35,6 +35,7 @@ import {
 } from "../../utils/goalFilterConfig";
 import { lapiz, calendar, trash, addButtonBrand } from "../../assets/svg-icons";
 
+/** Pestañas del detalle de la meta. */
 type TabType = "tasks" | "subgoals";
 
 /** Agrega un punto final si el texto no termina en puntuación. */
@@ -57,6 +58,7 @@ function buildReopenMessage(parentTitle: string | null) {
   return `Tu meta vuelve a estar activa, vas a poder sumar tareas y submetas.${cascade}`;
 }
 
+/** Detalle de una meta con su progreso, tareas y submetas, y acciones de pausar, cerrar, reabrir, editar y eliminar. */
 export default function GoalDetail() {
   const navigate = useAppNavigate();
   const { notifyCompletion } = useToastActions();
@@ -155,6 +157,7 @@ export default function GoalDetail() {
     if (activeTab !== "tasks" || !goalId) return;
 
     let cancelled = false;
+    /** Trae las tareas de la meta. */
     const fetchTasks = async () => {
       setLoadingTasks(true);
       try {
@@ -183,6 +186,7 @@ export default function GoalDetail() {
     if (activeTab !== "subgoals" || !goalId) return;
 
     let cancelled = false;
+    /** Trae las submetas de la meta. */
     const fetchSubGoals = async () => {
       setLoadingSubGoals(true);
       try {
@@ -216,6 +220,7 @@ export default function GoalDetail() {
     [tasks],
   );
 
+  /** Completa la tarea pendiente de confirmar, actualiza la meta y muestra los toasts de los eventos generados. */
   const handleConfirmTaskComplete = useCallback(async () => {
     if (!taskToConfirm?._id) return;
     setIsConfirming(true);
@@ -336,6 +341,7 @@ export default function GoalDetail() {
     [],
   );
 
+  /** Cambia el estado de la meta y muestra los toasts de los eventos generados. */
   const handleStatusChange = async (
     newStatus: "active" | "paused" | "completed",
   ) => {
@@ -356,6 +362,7 @@ export default function GoalDetail() {
     }
   };
 
+  /** Marca la meta como completada. */
   const handleConfirmCloseGoal = async () => {
     if (!goal?._id) return;
     setIsClosingGoal(true);
@@ -406,6 +413,7 @@ export default function GoalDetail() {
     }
   };
 
+  /** Reabre la meta completada y recarga sus datos. */
   const handleConfirmReopen = async () => {
     if (!goal?._id) return;
     setIsReopening(true);
@@ -428,6 +436,7 @@ export default function GoalDetail() {
 
   const showCloseCta = canCloseGoal(goal);
 
+  /** Elimina la meta y vuelve al listado. */
   const handleDeleteGoal = async () => {
     if (!goal?._id) return;
 
@@ -442,6 +451,7 @@ export default function GoalDetail() {
     }
   };
 
+  /** Etiqueta en español de la prioridad. */
   const getPriorityLabel = (priority: string) => {
     switch (priority) {
       case "high":
@@ -594,6 +604,7 @@ export default function GoalDetail() {
           <div className=" -mx-2.5">
             <ProgressBar
               progress={goal.progress}
+              label="Progreso de la meta"
               variant="inline"
               height="xl"
               color="bg-brand"

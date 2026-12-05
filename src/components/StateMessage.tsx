@@ -7,6 +7,7 @@ interface StateMessageProps {
   variant: StateVariant;
 }
 
+/** Título, mensaje e imagen de cada variante del estado. */
 const variantConfig = {
   notFound: {
     title: (itemName: string) => `No encontramos ${itemName}`,
@@ -30,6 +31,7 @@ const variantConfig = {
   },
 };
 
+/** Mensaje ilustrado para los estados de recurso no encontrado, error, lista vacía y sin conexión. */
 export default function StateMessage({ itemName, variant }: StateMessageProps) {
   const config = variantConfig[variant];
 

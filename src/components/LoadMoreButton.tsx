@@ -9,6 +9,7 @@ interface LoadMoreButtonProps {
   buttonText?: string;
 }
 
+/** Botón de cargar más que se reemplaza por el indicador de carga mientras se piden datos; no se muestra si `hasMore` es `false`. */
 export default function LoadMoreButton({
   isLoading,
   hasMore,

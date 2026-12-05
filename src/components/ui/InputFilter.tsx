@@ -12,6 +12,7 @@ export interface InputFilterProps
   trailingAction?: ReactNode;
 }
 
+/** Campo de búsqueda con botón opcional de filtros e indicador de filtros activos. */
 export default function InputFilter({
   id: externalId,
   name,

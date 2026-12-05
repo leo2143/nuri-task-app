@@ -10,6 +10,7 @@ const sizeClasses = {
   xl: "w-12 h-12 border-4",
 };
 
+/** Indicador de carga circular. */
 export default function Spinner({ size = "md", className = "" }: SpinnerProps) {
   return (
     <div

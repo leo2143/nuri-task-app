@@ -1,6 +1,7 @@
 import { ButtonLink } from "../../components/ui";
 import { nuriCorazon } from "../../assets/ilustrations";
 
+/** Pantalla de confirmación de la suscripción activada. */
 export default function SubscriptionSuccess() {
   return (
     <section className="flex flex-col items-center justify-center gap-6 text-center">

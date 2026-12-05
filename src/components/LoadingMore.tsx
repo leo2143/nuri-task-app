@@ -4,6 +4,7 @@ interface LoadingMoreProps {
   message?: string;
 }
 
+/** Indicador de carga para cuando se piden más elementos de una lista. */
 export default function LoadingMore({
   message = "Cargando más...",
 }: LoadingMoreProps) {
