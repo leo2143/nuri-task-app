@@ -74,57 +74,6 @@ export const goalService = {
   },
 
   /**
-   * Obtener todas las metas activas
-   * GET /api/goals/active
-   * @requires Bearer Token
-   */
-  getActiveGoals: async (): Promise<IGoal[]> => {
-    try {
-      const response = await apiClient.get<ISuccessResponse<IGoal[]>>(
-        `${API_BASE_URL}/api/goals/active`,
-      );
-      return response.data.data || [];
-    } catch (error) {
-      console.error("Error fetching active goals:", error);
-      throw error;
-    }
-  },
-
-  /**
-   * Obtener todas las metas pausadas
-   * GET /api/goals/paused
-   * @requires Bearer Token
-   */
-  getPausedGoals: async (): Promise<IGoal[]> => {
-    try {
-      const response = await apiClient.get<ISuccessResponse<IGoal[]>>(
-        `${API_BASE_URL}/api/goals/paused`,
-      );
-      return response.data.data || [];
-    } catch (error) {
-      console.error("Error fetching paused goals:", error);
-      throw error;
-    }
-  },
-
-  /**
-   * Obtener todas las metas completadas
-   * GET /api/goals/completed
-   * @requires Bearer Token
-   */
-  getCompletedGoals: async (): Promise<IGoal[]> => {
-    try {
-      const response = await apiClient.get<ISuccessResponse<IGoal[]>>(
-        `${API_BASE_URL}/api/goals/completed`,
-      );
-      return response.data.data || [];
-    } catch (error) {
-      console.error("Error fetching completed goals:", error);
-      throw error;
-    }
-  },
-
-  /**
    * Obtener una meta por ID
    * GET /api/goals/:id
    * @requires Bearer Token

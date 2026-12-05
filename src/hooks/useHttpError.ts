@@ -2,17 +2,6 @@ import type { AxiosError } from "axios";
 import { useState, useCallback } from "react";
 
 /**
- * Verifica si un error es un 404 (recurso no encontrado)
- */
-export function isNotFoundError(err: unknown): boolean {
-  if (err && typeof err === "object" && "response" in err) {
-    const axiosError = err as AxiosError;
-    return axiosError.response?.status === 404;
-  }
-  return false;
-}
-
-/**
  * Verifica si un error es un 409 (conflicto con el estado actual del recurso)
  */
 export function isConflictError(err: unknown): boolean {

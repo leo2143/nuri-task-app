@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { useClassNames } from "../../hooks";
+import { cn } from "../../utils";
 import { add, lapiz } from "../../assets/svg-icons/index";
 
 // Mapa de íconos disponibles - agregar nuevos íconos aquí
@@ -69,7 +69,7 @@ export default function ButtonLink({
   const widthStyle = fullWidth ? "w-full" : "";
   const widthImageStyle = fullWidth ? "absolute left-6" : "";
 
-  const linkClasses = useClassNames(
+  const linkClasses = cn(
     baseStyles,
     variantStyles[variant],
     sizeStyles[size],

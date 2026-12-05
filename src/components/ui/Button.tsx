@@ -1,5 +1,5 @@
 import React from "react";
-import { useClassNames } from "../../hooks";
+import { cn } from "../../utils";
 import { add, lapiz, trash } from "../../assets/svg-icons/index";
 
 // Mapa de íconos disponibles - agregar nuevos íconos aquí
@@ -122,7 +122,7 @@ export default function Button({
   const widthStyle = fullWidth ? "w-full" : "";
   const widthImageStyle = fullWidth ? "absolute left-6" : "";
 
-  const buttonClasses = useClassNames(
+  const buttonClasses = cn(
     baseStyles,
     variantStyles[variant],
     sizeStyles[size],

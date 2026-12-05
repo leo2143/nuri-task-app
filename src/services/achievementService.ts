@@ -61,26 +61,6 @@ export const achievementService = {
   },
 
   /**
-   * Obtiene logros filtrados por tipo
-   * GET /api/achievements/type/:type
-   * @requires validarAdminToken
-   * @param type - Tipo de logro ('task', 'goal', 'metric', 'streak')
-   */
-  getAchievementsByType: async (
-    type: "task" | "goal" | "metric" | "streak",
-  ): Promise<IAchievement[]> => {
-    try {
-      const response = await apiClient.get<ISuccessResponse<IAchievement[]>>(
-        `${API_BASE_URL}/api/achievements/type/${type}`,
-      );
-      return response.data.data || [];
-    } catch (error) {
-      console.error(`Error fetching achievements by type ${type}:`, error);
-      throw error;
-    }
-  },
-
-  /**
    * Obtiene los eventos disponibles y las condiciones que admite cada uno
    * GET /api/achievements/catalog
    * @requires validarAdminToken

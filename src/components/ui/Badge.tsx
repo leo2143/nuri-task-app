@@ -1,5 +1,5 @@
 import React from "react";
-import { useClassNames } from "../../hooks";
+import { cn } from "../../utils";
 
 type Priority = "high" | "medium" | "low";
 type BadgeVariant = "priority" | "status" | "default";
@@ -56,7 +56,7 @@ export default function Badge({
   const baseStyles =
     "px-3 py-1 rounded-full text-xs font-medium border inline-flex items-center gap-1";
 
-  const badgeClasses = useClassNames(baseStyles, getVariantStyles(), className);
+  const badgeClasses = cn(baseStyles, getVariantStyles(), className);
 
   const content =
     children ||

@@ -1,4 +1,4 @@
-import { useClassNames } from "../../hooks";
+import { cn } from "../../utils";
 import { nuriConNenu } from "../../assets/ilustrations";
 
 type TramaHeaderVariant = "default" | "white";
@@ -17,7 +17,7 @@ export default function TramaHeader({
   className = "",
 }: TramaHeaderProps) {
   const isWhite = variant === "white";
-  const headerClasses = useClassNames(
+  const headerClasses = cn(
     isWhite ? "trama-white-bg" : "trama-black-bg",
     "relative flex items-center justify-center pt-40",
     isWhite ? "overflow-x-visible" : "overflow-x-hidden",
