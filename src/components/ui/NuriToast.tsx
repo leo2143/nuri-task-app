@@ -31,53 +31,49 @@ const TAP_MAX_MOVE_PX = 8;
 const VARIANTS: Record<ToastKind, ToastVariant> = {
   achievement: {
     eyebrow: "LOGRO DESBLOQUEADO",
-    cardClass:
-      "border-[#F2C879] shadow-[0_0_8px_#F2C8798C,0_8px_20px_rgba(58,37,29,0.12)]",
+    cardClass: "border-yellowCheap shadow-toast-achievement",
     bubbleClass: "bg-[#FCECC9]",
-    ringClass: "border-[#F2C879]",
-    badgeClass: "border-[#F2C879]",
+    ringClass: "border-yellowCheap",
+    badgeClass: "border-yellowCheap",
     eyebrowClass: "text-[#905734]",
-    trackClass: "bg-[#F2C87940]",
+    trackClass: "bg-yellowCheap/25",
     progressClass: "bg-[#905734]",
     image: nuriToastLogro,
     badgeIcon: badgeLogro,
   },
   goal: {
     eyebrow: "META CUMPLIDA",
-    cardClass:
-      "border-[#75BDC9] shadow-[0_0_8px_#75BDC98C,0_8px_20px_rgba(58,37,29,0.12)]",
+    cardClass: "border-brand shadow-toast-goal",
     bubbleClass: "bg-[#DCF0F3]",
-    ringClass: "border-[#75BDC9]",
-    badgeClass: "border-[#75BDC9]",
-    eyebrowClass: "text-[#257D6F]",
-    trackClass: "bg-[#75BDC940]",
-    progressClass: "bg-[#257D6F]",
+    ringClass: "border-brand",
+    badgeClass: "border-brand",
+    eyebrowClass: "text-primary-dark",
+    trackClass: "bg-brand/25",
+    progressClass: "bg-primary-dark",
     image: nuriToastMeta,
     badgeIcon: badgeMeta,
   },
   streak: {
     eyebrow: "RACHA EN MARCHA",
-    cardClass:
-      "border-[#F4A06B] shadow-[0_0_8px_#F4A06B8C,0_8px_20px_rgba(58,37,29,0.12)]",
+    cardClass: "border-streak-light shadow-toast-streak",
     bubbleClass: "bg-[#FDE8DC]",
-    ringClass: "border-[#F4A06B]",
-    badgeClass: "border-[#F4A06B]",
-    eyebrowClass: "text-[#D0411F]",
-    trackClass: "bg-[#F4A06B40]",
-    progressClass: "bg-[#D0411F]",
+    ringClass: "border-streak-light",
+    badgeClass: "border-streak-light",
+    eyebrowClass: "text-streak",
+    trackClass: "bg-streak-light/25",
+    progressClass: "bg-streak",
     image: nuriToastRacha,
     badgeIcon: badgeRacha,
   },
   task: {
     eyebrow: "TAREA COMPLETADA",
-    cardClass:
-      "border-[#BEE6DB] shadow-[0_0_8px_#2F96858C,0_8px_20px_rgba(58,37,29,0.12)]",
+    cardClass: "border-greenCheap-light shadow-toast-task",
     bubbleClass: "bg-[#E3F4EE]",
-    ringClass: "border-[#2F9685]",
-    badgeClass: "border-[#2F9685]",
-    eyebrowClass: "text-[#1D5E52]",
-    trackClass: "bg-[#2F968540]",
-    progressClass: "bg-[#1D5E52]",
+    ringClass: "border-primary",
+    badgeClass: "border-primary",
+    eyebrowClass: "text-greenCheap-dark",
+    trackClass: "bg-primary/25",
+    progressClass: "bg-greenCheap-dark",
     image: nuriToastTarea,
     badgeIcon: badgeTarea,
   },
@@ -190,7 +186,7 @@ export default function NuriToast({
           >
             {variant.eyebrow}
           </span>
-          <span className="text-[17px] font-extrabold leading-tight text-[#3A251D] break-words">
+          <span className="text-[17px] font-extrabold leading-tight text-tertiary break-words">
             {toast.title}
           </span>
           <span className="text-[13px] font-semibold leading-[18px] text-[#6B564C]">

@@ -35,7 +35,7 @@ export default function Metrics() {
           value={stats?.currentStreak || 0}
           icon={nuriFireCut}
           iconAlt="nuri con fuego"
-          textColor="text-[#D0411F]"
+          textColor="text-streak"
         />
 
         <StreakCard
