@@ -10,6 +10,7 @@ export interface ActionOption {
   path: string;
 }
 
+/** Acciones de creación por defecto: meta y tarea. */
 const defaultOptions: ActionOption[] = [
   {
     id: "goal",
@@ -30,6 +31,7 @@ interface ActionSelectProps {
   options?: ActionOption[];
 }
 
+/** Menú desplegable de acciones de navegación que se abre desde el elemento hijo y se cierra al hacer clic fuera. */
 export default function ActionSelect({ children, options = defaultOptions }: ActionSelectProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(false);

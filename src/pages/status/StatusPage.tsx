@@ -7,6 +7,7 @@ interface StatusPageProps {
   homeLabel?: string;
 }
 
+/** Página de estado con código, título, mensaje y enlace al inicio. */
 export default function StatusPage({
   code,
   title,

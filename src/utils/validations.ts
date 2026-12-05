@@ -56,6 +56,7 @@ export const validateMaxLength = (
   return null;
 };
 
+/** Indica si el email cumple el formato esperado. */
 const isValidEmail = (email: string): boolean => {
   return EMAIL_REGEX.test(email.trim());
 };

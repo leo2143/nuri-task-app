@@ -12,6 +12,7 @@ export interface UseFetchByIdOfflineOptions<T> {
   autoFetch?: boolean;
 }
 
+/** Como `useFetchById`, pero guarda el resultado en `offlineStorage` y, si falla la petición, usa la copia guardada e `isOffline` en `true`. */
 export function useFetchByIdOffline<T>({
   fetchFn,
   cacheKey,
@@ -110,6 +111,7 @@ export interface UseFetchListOfflineOptions<T, F = void> {
   dependencies?: unknown[];
 }
 
+/** Como `useFetchList`, pero guarda la respuesta en `offlineStorage` y, si falla la petición, usa la copia guardada e `isOffline` en `true`. */
 export function useFetchListOffline<T, F = void>({
   fetchFn,
   cacheKey,
@@ -206,6 +208,7 @@ export interface UseFetchDataOfflineOptions<T> {
   dependencies?: unknown[];
 }
 
+/** Como `useFetchData`, pero guarda el resultado en `offlineStorage` y, si falla la petición, usa la copia guardada e `isOffline` en `true`. */
 export function useFetchDataOffline<T>({
   fetchFn,
   cacheKey,

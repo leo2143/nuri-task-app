@@ -8,6 +8,7 @@ import { isConflictError } from "../../hooks/useHttpError";
 import { goalService } from "../../services/goalService";
 import { arrowsUpDown } from "../../assets/svg-icons";
 
+/** Formulario para asociar una meta existente como submeta de otra. */
 export default function GoalSubGoalForm() {
   const navigate = useAppNavigate();
   const { id } = useParams<{ id: string }>();
@@ -51,6 +52,7 @@ export default function GoalSubGoalForm() {
 
   useEffect(() => {
     let cancelled = false;
+    /** Trae la meta padre y el catálogo de metas que se pueden asociar. */
     const fetchData = async () => {
       try {
         setLoading(true);
@@ -103,6 +105,7 @@ export default function GoalSubGoalForm() {
     setIsConflictModal(false);
   };
 
+  /** Asocia la meta elegida como submeta; ante un conflicto muestra el motivo del servidor. */
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 

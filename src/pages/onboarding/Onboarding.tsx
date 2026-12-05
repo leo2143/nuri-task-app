@@ -13,6 +13,7 @@ import nenuDeco from "../../assets/ilustrations/onboarding/nenu-deco.svg";
 import flowerIcon from "../../assets/ilustrations/onboarding/flower-icon.svg";
 import plantDecoration from "../../assets/ilustrations/onboarding/plant-decoration.svg";
 
+/** Funcionalidades que se presentan en el onboarding. */
 const FEATURES = [
   {
     title: "Nuri",
@@ -49,6 +50,7 @@ const FEATURES = [
   },
 ] as const;
 
+/** Indicador de puntos con el paso actual resaltado. */
 function StepIndicator({ total, current }: { total: number; current: number }) {
   return (
     <div className="flex items-center justify-center gap-2">
@@ -64,6 +66,7 @@ function StepIndicator({ total, current }: { total: number; current: number }) {
   );
 }
 
+/** Paso 1 del onboarding: bienvenida de Nuri. */
 function Step1() {
   return (
     <div className="h-full bg-secondary overflow-y-auto">
@@ -90,6 +93,7 @@ function Step1() {
   );
 }
 
+/** Paso 2 del onboarding: funcionalidades de la app. */
 function Step2() {
   return (
     <div className="h-full bg-neutral overflow-y-auto">
@@ -130,6 +134,7 @@ function Step2() {
   );
 }
 
+/** Paso 3 del onboarding: cierre antes de comenzar. */
 function Step3() {
   return (
     <div className="flex flex-col items-center h-full bg-neutral overflow-hidden">
@@ -173,6 +178,7 @@ function Step3() {
 
 const STEPS = [Step1, Step2, Step3] as const;
 
+/** Recorrido de bienvenida en tres pasos; al terminar marca el onboarding como completado y va al inicio. */
 export default function Onboarding() {
   const [step, setStep] = useState(0);
   const [loading, setLoading] = useState(false);
@@ -182,6 +188,7 @@ export default function Onboarding() {
   const isLastStep = step === STEPS.length - 1;
   const CurrentStep = STEPS[step];
 
+  /** Avanza al siguiente paso; en el último completa el onboarding y navega al inicio. */
   const handleNext = async () => {
     if (isLastStep) {
       setLoading(true);

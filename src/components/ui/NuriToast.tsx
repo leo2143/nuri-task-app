@@ -25,9 +25,12 @@ interface ToastVariant {
   badgeIcon: string;
 }
 
+/** Desplazamiento vertical mínimo, en píxeles, para descartar el toast deslizándolo hacia arriba. */
 const SWIPE_DISMISS_PX = 40;
+/** Movimiento máximo, en píxeles, para considerar un toque en vez de un arrastre. */
 const TAP_MAX_MOVE_PX = 8;
 
+/** Textos, clases e imágenes de cada tipo de toast. */
 const VARIANTS: Record<ToastKind, ToastVariant> = {
   achievement: {
     eyebrow: "LOGRO DESBLOQUEADO",
@@ -86,6 +89,7 @@ interface NuriToastProps {
   onDismiss: () => void;
 }
 
+/** Toast de logro, meta, racha o tarea con barra de progreso; se cierra con un toque o deslizando hacia arriba. */
 export default function NuriToast({
   toast,
   version,
@@ -98,6 +102,7 @@ export default function NuriToast({
   const cardRef = useRef<HTMLDivElement>(null);
   const gesture = useRef<{ startY: number; moved: number } | null>(null);
 
+  /** Inicia la animación de salida una sola vez. */
   const requestExit = () => {
     if (leaving) return;
     setLeaving(true);
@@ -120,6 +125,7 @@ export default function NuriToast({
     }
   };
 
+  /** Termina el gesto y cierra el toast si fue un toque o un deslizamiento hacia arriba suficiente. */
   const finishGesture = (
     event: PointerEvent<HTMLDivElement>,
     cancelled: boolean,

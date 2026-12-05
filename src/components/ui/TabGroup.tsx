@@ -10,6 +10,7 @@ interface TabGroupProps {
   className?: string;
 }
 
+/** Grupo de pestañas que resalta la activa. */
 export default function TabGroup({
   tabs,
   activeTab,

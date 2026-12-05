@@ -5,6 +5,7 @@ interface ToggleSwitchProps {
   ariaLabel: string;
 }
 
+/** Interruptor accesible de dos estados. */
 export default function ToggleSwitch({
   checked,
   onChange,

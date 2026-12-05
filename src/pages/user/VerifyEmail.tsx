@@ -6,8 +6,10 @@ import { useAppNavigate, useAuthActions } from "../../hooks";
 import { userService } from "../../services/userService";
 import { nuriAlegre, nuriTriste } from "../../assets/ilustrations";
 
+/** Estados de la verificación del email. */
 type VerifyState = "loading" | "success" | "error";
 
+/** Verifica el email con el token de la URL y muestra el resultado. */
 export default function VerifyEmail() {
   const [searchParams] = useSearchParams();
   const navigate = useAppNavigate();

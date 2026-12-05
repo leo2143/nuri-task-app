@@ -11,6 +11,7 @@ interface ProgressBarProps {
   variant?: "default" | "inline";
 }
 
+/** Clases de alto de la barra según el tamaño. */
 const HEIGHT_CLASSES = {
   sm: "h-2",
   md: "h-3",
@@ -19,6 +20,7 @@ const HEIGHT_CLASSES = {
   "2xl": "h-7",
 };
 
+/** Barra de progreso accesible; limita el valor entre 0 y 100. */
 export default function ProgressBar({
   progress,
   label = "Progreso",

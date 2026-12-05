@@ -17,6 +17,7 @@ interface UseUnsavedChangesReturn {
   markAsSaved: () => void;
 }
 
+/** Compara dos valores de forma estructural (objetos, arreglos y primitivos). */
 function deepEqual(obj1: unknown, obj2: unknown): boolean {
   if (obj1 === obj2) return true;
 
@@ -47,6 +48,7 @@ function deepEqual(obj1: unknown, obj2: unknown): boolean {
   );
 }
 
+/** Hook que detecta cambios sin guardar en un formulario y bloquea la navegación hasta confirmarla o cancelarla. */
 export function useUnsavedChanges({
   initialValues,
   currentValues,
@@ -66,6 +68,7 @@ export function useUnsavedChanges({
 
   const isBlocked = blocker.state === "blocked";
 
+  /** Elimina la imagen pendiente de Cloudinary, si la hay, y deja continuar la navegación. */
   const handleConfirmNavigation = useCallback(async () => {
     if (pendingImageUrl) {
       try {
@@ -81,6 +84,7 @@ export function useUnsavedChanges({
     blocker.reset?.();
   }, [blocker]);
 
+  /** Marca el formulario como guardado para que deje de bloquear la navegación. */
   const markAsSaved = useCallback(() => {
     setIsSaved(true);
   }, []);

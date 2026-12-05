@@ -35,7 +35,7 @@ export interface UseFetchListResult<T> {
   isEmpty: boolean;
 }
 
-// Trae un solo elemento por ID
+/** Trae un solo elemento por ID */
 export function useFetchById<T>({
   fetchFn,
   id: providedId,
@@ -112,7 +112,7 @@ export function useFetchById<T>({
   };
 }
 
-// Trae una lista de elementos
+/** Trae una lista de elementos */
 export function useFetchList<T, F = void>({
   fetchFn,
   filters,
@@ -192,6 +192,7 @@ export interface UseFetchDataResult<T> {
   clearError: () => void;
 }
 
+/** Hook que trae un recurso único sin parámetros; `refetch` actualiza en segundo plano sin vaciar los datos actuales. */
 export function useFetchData<T>({
   fetchFn,
   autoFetch = true,

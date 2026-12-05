@@ -15,6 +15,7 @@ import { todoservice } from "../services/todoService";
 import { useAuth, useNotifications, useToastActions } from "../hooks";
 import type { IGoal, ITodo } from "../interfaces";
 
+/** Pantalla de inicio con saludo, aviso para activar notificaciones push y pestañas de metas y tareas recientes. */
 export default function Home() {
   const { user } = useAuth();
   const { notifyCompletion } = useToastActions();
@@ -31,11 +32,13 @@ export default function Home() {
     permission !== "denied" &&
     !pushBannerDismissed;
 
+  /** Oculta el aviso de notificaciones push durante la sesión. */
   const handleDismissPushBanner = () => {
     setPushBannerDismissed(true);
     sessionStorage.setItem("nuri_push_banner_dismissed", "true");
   };
 
+  /** Suscribe al usuario a las notificaciones push y oculta el aviso. */
   const handleEnablePush = async () => {
     await subscribe();
     setPushBannerDismissed(true);
@@ -131,6 +134,7 @@ export default function Home() {
     [recentTasks],
   );
 
+  /** Completa la tarea pendiente de confirmar y muestra los toasts de los eventos generados. */
   const handleConfirmComplete = useCallback(async () => {
     if (!taskToConfirm?._id) return;
     setIsConfirming(true);
@@ -150,9 +154,11 @@ export default function Home() {
     }
   }, [taskToConfirm, notifyCompletion]);
 
+  /** Estado de completado de la tarea, priorizando el cambio local. */
   const getTaskCompleted = (task: ITodo): boolean =>
     localTaskStates[task._id!] ?? task.completed;
 
+  /** Indica si la tarea está bloqueada, priorizando el cambio local. */
   const getTaskLocked = (task: ITodo): boolean =>
     lockedTasks[task._id!] ?? task.isLocked ?? false;
 

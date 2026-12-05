@@ -6,6 +6,7 @@ interface StreakCardProps {
   textColor?: string;
 }
 
+/** Tarjeta con el valor de una racha, su etiqueta e ícono. */
 export function StreakCard({
   label,
   value,

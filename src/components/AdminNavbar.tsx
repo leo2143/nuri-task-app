@@ -14,6 +14,7 @@ import MenuNavItem from "./MenuNavItem";
 import BackButton from "./BackButton";
 import SideDrawer from "./SideDrawer";
 
+/** Barra superior del panel de administración con menú lateral y botón de retorno. */
 export default function AdminNavbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 

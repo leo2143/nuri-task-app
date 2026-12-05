@@ -23,6 +23,7 @@ const statusConfig: Record<StatusType, { label: string; className: string }> = {
   },
 };
 
+/** Etiqueta con el estado de una meta (activa, pausada o completada). */
 export function StatusBadge({
   status,
   className = "",

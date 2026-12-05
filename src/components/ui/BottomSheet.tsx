@@ -9,6 +9,7 @@ interface BottomSheetProps {
   children: ReactNode;
 }
 
+/** Panel inferior modal con animación, basado en `dialog`. */
 export default function BottomSheet({
   isOpen,
   onClose,

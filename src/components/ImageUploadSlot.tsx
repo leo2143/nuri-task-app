@@ -16,6 +16,7 @@ interface ImageUploadSlotProps {
   labelledBy?: string;
 }
 
+/** Espacio de imagen con selección de archivo, reemplazo y eliminación con confirmación; admite la variante `avatar`. */
 export function ImageUploadSlot({
   imageUrl,
   imageAlt = "Imagen del moodboard",

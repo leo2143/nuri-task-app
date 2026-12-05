@@ -45,6 +45,7 @@ export function matchesGoalDateFilters(
   return true;
 }
 
+/** Normaliza una fecha a `YYYY-MM-DD`, o `null` si no es válida. */
 function toDateKey(value: Date | string | null | undefined): string | null {
   if (!value) return null;
   if (typeof value === "string") {

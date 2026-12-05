@@ -9,6 +9,7 @@ interface SideDrawerProps {
   ariaLabel?: string;
 }
 
+/** Panel lateral con fondo oscurecido y animación de entrada y salida; bloquea el scroll del documento mientras está abierto. */
 export default function SideDrawer({
   isOpen,
   onClose,

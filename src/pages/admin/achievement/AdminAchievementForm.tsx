@@ -25,6 +25,7 @@ import { achievementService } from "../../../services/achievementService";
 import Loading from "../../../components/Loading";
 import { validateField } from "../../../utils/validations";
 
+/** Opciones del tipo de logro. */
 const ACHIEVEMENT_TYPE_OPTIONS = [
   { id: "task", title: "Tarea" },
   { id: "goal", title: "Meta" },
@@ -41,11 +42,13 @@ const ACHIEVEMENT_TRIGGER_LABELS: Record<string, string> = {
   "task:goal-changed": "Mover una tarea a otra meta",
 };
 
+/** Opciones del nivel de acceso del logro. */
 const ACHIEVEMENT_TIER_OPTIONS = [
   { id: "basic", title: "Basic — visible para todos" },
   { id: "premium", title: "Premium — solo suscriptores" },
 ];
 
+/** Formulario de administración para crear o editar un logro, con su evento disparador y condiciones. */
 export default function AdminAchievementForm() {
   const navigate = useAppNavigate();
   const { id } = useParams<{ id: string }>();
@@ -161,6 +164,7 @@ export default function AdminAchievementForm() {
   // Cargar el catálogo de eventos y condiciones
   useEffect(() => {
     let cancelled = false;
+    /** Trae el catálogo de eventos y condiciones disponibles. */
     const fetchCatalog = async () => {
       try {
         const data = await achievementService.getCatalog();
@@ -185,6 +189,7 @@ export default function AdminAchievementForm() {
     if (!isEditMode) return;
 
     let cancelled = false;
+    /** Trae el logro a editar y carga sus datos en el formulario. */
     const fetchAchievementDetail = async () => {
       try {
         setLoading(true);
@@ -270,6 +275,7 @@ export default function AdminAchievementForm() {
     maxDurationHours !== initialValues.maxDurationHours;
 
   // Manejador del submit
+  /** Valida los campos y guarda el logro; si el cambio reinicia el progreso de usuarios en curso, pide confirmación antes. */
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     // Sin catálogo no se sabe qué condiciones admite el evento y se guardaría `conditions` vacío
@@ -306,7 +312,7 @@ export default function AdminAchievementForm() {
     await saveAchievement();
   };
 
-  // Condiciones a enviar: solo las que admite el evento elegido
+  /** Condiciones a enviar: solo las que admite el evento elegido */
   const buildConditions = (): IAchievementConditions => {
     const conditions: IAchievementConditions = {};
     if (allowsTimeWindow && (timeStart || timeEnd)) {
@@ -323,6 +329,7 @@ export default function AdminAchievementForm() {
     return conditions;
   };
 
+  /** Crea o actualiza el logro con los datos del formulario. */
   const saveAchievement = async () => {
     try {
       setLoading(true);
@@ -403,6 +410,7 @@ export default function AdminAchievementForm() {
   };
 
   // Manejadores de imagen del logro
+  /** Sube la imagen del logro a Cloudinary. */
   const handleImageUpload = async (file: File) => {
     try {
       const result = await upload(file);

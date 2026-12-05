@@ -19,6 +19,7 @@ import {
   validatePassword,
   validateConfirmPassword,
 } from "../../utils/validations";
+/** Formulario de registro de usuario. */
 export default function Register() {
   const navigate = useAppNavigate();
   const { login: authLogin } = useAuthActions();
@@ -45,6 +46,7 @@ export default function Register() {
   const password = useField("password");
   const confirmPassword = useField("password");
 
+  /** Valida los campos y devuelve los errores, o `null` si son válidos. */
   const validar = (): {
     name?: string;
     email?: string;
@@ -95,6 +97,7 @@ export default function Register() {
     );
   };
 
+  /** Valida los datos, crea la cuenta e inicia sesión; informa si el email ya está registrado. */
   const onSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
 

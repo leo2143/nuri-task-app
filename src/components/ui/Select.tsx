@@ -22,6 +22,7 @@ export interface SelectProps
   hideLabel?: boolean;
 }
 
+/** Lista desplegable personalizada con etiqueta, error y texto de ayuda; se cierra con clic fuera o con Escape. */
 export default function Select({
   id: externalId,
   name,
@@ -72,6 +73,7 @@ export default function Select({
     };
   }, []);
 
+  /** Notifica la opción elegida con un evento de cambio sintético y cierra la lista. */
   const handleOptionClick = (optionId: string) => {
     const syntheticEvent = {
       target: { value: optionId, name },

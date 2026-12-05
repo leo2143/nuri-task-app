@@ -1,5 +1,6 @@
 import StatusPage from "./StatusPage";
 
+/** Página de error 500, error inesperado. */
 export default function ServerError() {
   return (
     <StatusPage

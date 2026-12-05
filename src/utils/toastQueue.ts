@@ -52,6 +52,7 @@ const GOAL_MESSAGES = [
   "Esto merece un chapuzón de festejo",
 ];
 
+/** Elige un mensaje al azar de la lista. */
 function pickMessage(messages: string[]): string {
   return messages[Math.floor(Math.random() * messages.length)];
 }
@@ -65,6 +66,7 @@ const STREAK_MESSAGES = [
   "Hoy también nadamos juntos",
 ];
 
+/** Elige el mensaje de racha según los días, de forma determinista. */
 function streakMessageFor(days: number): string {
   return STREAK_MESSAGES[Math.abs(days) % STREAK_MESSAGES.length];
 }
@@ -76,6 +78,7 @@ export const initialToastQueueState: ToastQueueState = {
   recentTask: null,
 };
 
+/** Convierte los eventos de completación en toasts (logros, meta, racha o tarea). */
 export function eventsToToasts(
   events: ICompletionEvents,
   createId: () => string,
@@ -123,6 +126,7 @@ export function eventsToToasts(
   return toasts;
 }
 
+/** Convierte un toast de tarea en uno agrupado de `count` tareas. */
 function groupTask(target: ToastItem, count: number): ToastItem {
   return {
     ...target,
@@ -135,10 +139,12 @@ function groupTask(target: ToastItem, count: number): ToastItem {
   };
 }
 
+/** Suma una tarea más a un toast de tarea. */
 function mergeTask(target: ToastItem): ToastItem {
   return groupTask(target, (target.count ?? 1) + 1);
 }
 
+/** Ordena los toasts por prioridad de tipo, conservando el orden de llegada entre iguales. */
 function sortByPriority(items: ToastItem[]): ToastItem[] {
   return items
     .map((item, index) => ({ item, index }))
@@ -150,6 +156,7 @@ function sortByPriority(items: ToastItem[]): ToastItem[] {
     .map(({ item }) => item);
 }
 
+/** Encola toasts nuevos: agrupa tareas, ordena por prioridad, muestra el primero si no hay uno visible y limita los pendientes. */
 export function enqueueToasts(
   state: ToastQueueState,
   incoming: ToastItem[],
@@ -199,6 +206,7 @@ export function enqueueToasts(
   };
 }
 
+/** Marca el toast visible como saliendo. */
 export function markVisibleToastLeaving(
   state: ToastQueueState,
 ): ToastQueueState {
@@ -206,6 +214,7 @@ export function markVisibleToastLeaving(
   return { ...state, visibleLeaving: true };
 }
 
+/** Quita el toast visible y pasa al siguiente pendiente. */
 export function dismissVisibleToast(
   state: ToastQueueState,
   now: number,

@@ -12,6 +12,7 @@ interface BadgeProps {
   children?: React.ReactNode;
 }
 
+/** Etiqueta con estilo según la variante; en `priority` muestra el nivel de prioridad. */
 export default function Badge({
   variant = "default",
   priority,

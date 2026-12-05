@@ -12,6 +12,7 @@ const sizeClasses = {
   lg: "w-32 h-32",
 };
 
+/** Imagen circular del usuario, con ícono por defecto si no hay imagen. */
 export function Avatar({ imageUrl, name, size = "md" }: AvatarProps) {
   const sizeClass = sizeClasses[size];
 

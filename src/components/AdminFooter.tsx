@@ -21,6 +21,7 @@ const adminActions: ActionOption[] = [
   { id: "create-achievement", title: "Crear logro", icon: medal, path: "/admin/achievements/new" },
 ];
 
+/** Barra de navegación inferior del panel de administración, con acceso rápido para crear usuarios y logros. */
 export default function AdminFooter() {
   return (
     <FooterBar

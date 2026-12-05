@@ -11,6 +11,7 @@ import {
 } from "../../utils/validations";
 import { nuriAlegreOjos, nuriError } from "../../assets/ilustrations";
 
+/** Formulario para establecer una contraseña nueva con el token recibido por email. */
 export default function ResetPassword() {
   const [searchParams] = useSearchParams();
   const navigate = useAppNavigate();
@@ -37,6 +38,7 @@ export default function ResetPassword() {
     if (success) return;
 
     let cancelled = false;
+    /** Verifica que el token del enlace sea válido. */
     const verifyToken = async () => {
       if (!token) {
         if (!cancelled) {
@@ -78,6 +80,7 @@ export default function ResetPassword() {
     };
   }, [token, handleError, success]);
 
+  /** Valida la contraseña nueva y su confirmación, y devuelve los errores, o `null` si son válidas. */
   const validar = (): {
     newPassword?: string;
     confirmPassword?: string;
@@ -110,6 +113,7 @@ export default function ResetPassword() {
     );
   };
 
+  /** Valida los datos, restablece la contraseña y redirige al inicio de sesión. */
   const onSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
 

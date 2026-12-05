@@ -6,6 +6,7 @@ import { offlineStorage } from '../../utils/offlineStorage';
 import StateMessage from '../../components/StateMessage';
 import { ConfirmModal, Spinner } from '../../components/ui';
 
+/** Pantalla del moodboard del usuario con su tablero de imágenes. */
 export default function Moodboard() {
   const [images, setImages] = useState<IMoodboardImage[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -16,6 +17,7 @@ export default function Moodboard() {
     void loadMoodboard();
   }, []);
 
+  /** Carga el moodboard y lo guarda para uso sin conexión; si falla usa la copia guardada. */
   const loadMoodboard = async (showLoading = true) => {
     try {
       if (showLoading) setIsLoading(true);
@@ -38,6 +40,7 @@ export default function Moodboard() {
     }
   };
 
+  /** Agrega una imagen al moodboard y recarga el tablero. */
   const handleImageAdd = async (image: IMoodboardImage) => {
     try {
       await moodboardService.addImage({
@@ -52,6 +55,7 @@ export default function Moodboard() {
     }
   };
 
+  /** Reemplaza una imagen del moodboard y recarga el tablero. */
   const handleImageEdit = async (imageId: string, newImage: IMoodboardImage) => {
     try {
       await moodboardService.updateImage(imageId, {
@@ -66,6 +70,7 @@ export default function Moodboard() {
     }
   };
 
+  /** Elimina una imagen del moodboard y recarga el tablero. */
   const handleImageRemove = async (imageId: string) => {
     try {
       await moodboardService.deleteImage(imageId);

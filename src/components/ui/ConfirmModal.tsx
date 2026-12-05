@@ -56,6 +56,7 @@ const spacing = {
   actions: "mt-[41px]",
 } as const;
 
+/** Modal de confirmación con ilustración y estilo según la variante, basado en `dialog`. */
 export default function ConfirmModal({
   isOpen,
   onClose,

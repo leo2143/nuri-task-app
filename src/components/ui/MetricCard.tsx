@@ -6,6 +6,7 @@ interface MetricCardProps {
   iconAlt?: string;
 }
 
+/** Tarjeta con una métrica numérica, su etiqueta e ícono. */
 export function MetricCard({ label, value, icon, iconAlt = "icono de métrica", textColor = "text-tertiary" }: MetricCardProps) {
   return (
     <div className="w-full bg-white p-4 gap-4 rounded-lg flex justify-between items-center shadow-lg shadow-tertiary-dark/25">

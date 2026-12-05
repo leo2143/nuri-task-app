@@ -13,6 +13,7 @@ interface GoalCardProps {
   className?: string;
 }
 
+/** Tarjeta de meta con título, estado, descripción y progreso; enlaza al detalle de la meta. */
 export function GoalCard({
   id,
   title,

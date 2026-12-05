@@ -36,6 +36,7 @@ export interface UseFilterableListResult<T> {
   hasMore: boolean;
 }
 
+/** Hook que gestiona un listado con búsqueda con debounce, filtros activos y paginación por cursor. */
 export function useFilterableList<T, F>({
   fetchFn,
   buildFilters,
@@ -99,6 +100,7 @@ export function useFilterableList<T, F>({
     }
   }, [loading, isFirstLoad]);
 
+  /** Pide la página siguiente con el cursor actual y la agrega a los datos acumulados. */
   const loadMore = useCallback(async () => {
     if (!pagination?.enabled || !nextCursor || loadingMore) return;
 

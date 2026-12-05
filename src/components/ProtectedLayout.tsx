@@ -4,6 +4,7 @@ import Footer from "./Footer";
 import OfflineBanner from "./OfflineBanner";
 import { ToastHost } from "./ui";
 
+/** Layout de las rutas autenticadas con barra superior, inferior, avisos y toasts. */
 export default function ProtectedLayout() {
   return (
     <div className="min-h-screen flex flex-col bg-neutral">

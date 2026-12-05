@@ -50,6 +50,7 @@ type ToastReducerAction =
   | { type: "dismiss"; now: number }
   | { type: "reset" };
 
+/** Reducer de la cola de toasts y de la última racha notificada. */
 function toastReducer(
   state: InternalState,
   action: ToastReducerAction,
@@ -81,6 +82,7 @@ const ToastActionsContext = createContext<ToastActions | undefined>(undefined);
 
 export { ToastStateContext, ToastActionsContext };
 
+/** Proveedor de la cola de toasts de logros; se reinicia al cambiar de usuario. */
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(toastReducer, initialInternalState);
   const idCounter = useRef(0);
@@ -92,6 +94,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     dispatch({ type: "reset" });
   }
 
+  /** Convierte los eventos de una completación en toasts y los encola. */
   const notifyCompletion = useCallback(
     (events: ICompletionEvents | null | undefined) => {
       if (!events) return;
@@ -111,10 +114,12 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     [],
   );
 
+  /** Marca el toast visible como saliendo. */
   const startExit = useCallback(() => {
     dispatch({ type: "startExit" });
   }, []);
 
+  /** Cierra el toast visible y muestra el siguiente de la cola. */
   const dismiss = useCallback(() => {
     dispatch({ type: "dismiss", now: Date.now() });
   }, []);

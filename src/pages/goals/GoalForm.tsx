@@ -27,6 +27,7 @@ import { validateMaxLength, validateMinLength } from "../../utils/validations";
 import { toCalendarDateIso, toDateInputValue } from "../../utils";
 import Loading from "../../components/Loading";
 
+/** Formulario para crear o editar una meta, opcionalmente asociada a una meta padre. */
 export default function GoalForm() {
   const navigate = useAppNavigate();
   const { id } = useParams<{ id: string }>();
@@ -119,6 +120,7 @@ export default function GoalForm() {
     if (!isEditMode) return;
 
     let cancelled = false;
+    /** Trae la meta a editar y carga sus datos en el formulario. */
     const fetchGoalDetail = async () => {
       try {
         setLoading(true);
@@ -168,6 +170,7 @@ export default function GoalForm() {
     if (isEditMode || !parentGoalId) return;
 
     let cancelled = false;
+    /** Trae la meta padre a la que se asocia la nueva meta. */
     const fetchParentGoal = async () => {
       try {
         const data = await goalService.getGoalById(parentGoalId);
@@ -220,7 +223,7 @@ export default function GoalForm() {
     setIsErrorModalOpen(false);
   };
 
-  // Valida todos los campos del formulario
+  /** Valida todos los campos del formulario */
   const validateAllFields = (): boolean => {
     const errors = {
       title: validateTitle(title),
@@ -237,6 +240,7 @@ export default function GoalForm() {
     return Object.values(errors).every((error) => !error);
   };
 
+  /** Valida los campos y crea o actualiza la meta. */
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     clearError();

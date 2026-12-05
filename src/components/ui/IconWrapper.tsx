@@ -4,6 +4,7 @@ interface IconWrapperProps {
   className?: string;
 }
 
+/** Contenedor de tamaño fijo para un ícono. */
 export default function IconWrapper({
   src,
   alt,

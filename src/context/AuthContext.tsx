@@ -53,6 +53,7 @@ const AuthActionsContext = createContext<AuthActions | undefined>(undefined);
 
 export { AuthStateContext, AuthActionsContext };
 
+/** Proveedor de sesión: hidrata el usuario desde el perfil y expone el estado y las acciones de autenticación. */
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<IAuthUser | null>(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -67,6 +68,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     let cancelled = false;
 
+    /** Consulta el perfil de la sesión y actualiza el usuario autenticado. */
     const hydrateSession = async () => {
       try {
         const profile = await userService.getSessionProfile();
@@ -95,11 +97,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  /** Guarda el usuario en la sesión. */
   const login = useCallback((userData: IAuthUser) => {
     setUser(userData);
     setIsAuthenticated(true);
   }, []);
 
+  /** Cierra la sesión en el API y limpia el estado local y el almacenamiento offline. */
   const logout = useCallback(async () => {
     try {
       await userService.logout();
@@ -111,10 +115,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setIsAuthenticated(false);
   }, []);
 
+  /** Reemplaza el usuario de la sesión sin alterar el estado de autenticación. */
   const updateUser = useCallback((userData: IAuthUser) => {
     setUser(userData);
   }, []);
 
+  /** Actualiza en el usuario el estado de la suscripción consultando el API. */
   const refreshSubscription = useCallback(async () => {
     try {
       const data = await subscriptionService.getStatus();

@@ -23,6 +23,7 @@ import { goalService } from "../../services/goalService";
 import { validateMinLength, validateMaxLength } from "../../utils/validations";
 import { toCalendarDateIso, toDateInputValue } from "../../utils";
 
+/** Formulario para crear o editar una tarea, opcionalmente asociada a una meta. */
 export default function TaskForm() {
   const navigate = useAppNavigate();
   const { id } = useParams<{ id: string }>();
@@ -118,6 +119,7 @@ export default function TaskForm() {
   useEffect(() => {
     let cancelled = false;
 
+    /** Trae las metas no completadas disponibles para asociar a la tarea. */
     const fetchGoalCatalog = async () => {
       if (preselectedGoalId) return;
 
@@ -148,6 +150,7 @@ export default function TaskForm() {
       };
     }
 
+    /** Trae la tarea a editar y carga sus datos en el formulario; redirige si ya está completada o bloqueada. */
     const fetchTaskDetail = async () => {
       try {
         setLoading(true);
@@ -217,6 +220,7 @@ export default function TaskForm() {
     if (isEditMode || !preselectedGoalId) return;
 
     let cancelled = false;
+    /** Trae la meta preseleccionada a la que se asocia la tarea. */
     const fetchAssociatedGoal = async () => {
       try {
         const data = await goalService.getGoalById(preselectedGoalId);
@@ -265,6 +269,7 @@ export default function TaskForm() {
   };
 
   // Manejador del submit
+  /** Valida los campos y crea o actualiza la tarea. */
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     clearError();

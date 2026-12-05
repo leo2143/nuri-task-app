@@ -5,8 +5,10 @@ import { useFetchListOffline } from "../../hooks";
 import type { IUserAchievement } from "../../interfaces";
 import { userAchievementService } from "../../services/userAchievementService";
 
+/** Orden de los logros por nivel: primero los básicos y luego los premium. */
 const TIER_ORDER: Record<string, number> = { basic: 0, premium: 1 };
 
+/** Listado de logros del usuario ordenados por nivel y título. */
 export default function AchievementList() {
   const { response, loading, errorMessage, isEmpty } =
     useFetchListOffline<IUserAchievement>({

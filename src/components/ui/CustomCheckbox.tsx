@@ -12,6 +12,7 @@ interface CustomCheckboxProps {
 }
 
 
+/** Casilla de verificación accesible con estilo propio; `locked` la deja marcada y deshabilitada. */
 export default function CustomCheckbox({
   id,
   checked,

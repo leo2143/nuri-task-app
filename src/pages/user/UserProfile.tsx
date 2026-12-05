@@ -9,6 +9,7 @@ import Loading from "../../components/Loading";
 import StateMessage from "../../components/StateMessage";
 import { validatePassword, validateConfirmPassword } from "../../utils/validations";
 
+/** Perfil del usuario con su imagen, suscripción, notificaciones push y cierre de sesión. */
 export default function UserProfile() {
   const navigate = useAppNavigate();
   const { logout, refreshSubscription } = useAuthActions();
@@ -29,6 +30,7 @@ export default function UserProfile() {
     navigate("/login");
   };
 
+  /** Cancela la suscripción y actualiza el perfil. */
   const handleCancelSubscription = async () => {
     try {
       setIsCancelling(true);
@@ -42,6 +44,7 @@ export default function UserProfile() {
     }
   };
 
+  /** Sube la imagen a Cloudinary y la guarda como imagen de perfil. */
   const handleImageUpload = async (file: File) => {
     setImageError("");
     try {
@@ -57,6 +60,7 @@ export default function UserProfile() {
     }
   };
 
+  /** Elimina la imagen de perfil. */
   const handleImageRemove = async () => {
     try {
       setIsUpdating(true);
@@ -209,6 +213,7 @@ export default function UserProfile() {
   );
 }
 
+/** Formulario para agregar una contraseña a una cuenta que no tiene una. */
 function SetPasswordSection({ onSuccess }: { onSuccess: () => void }) {
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -218,6 +223,7 @@ function SetPasswordSection({ onSuccess }: { onSuccess: () => void }) {
   const [successMessage, setSuccessMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
 
+  /** Valida las contraseñas y las establece en la cuenta. */
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setPasswordError("");

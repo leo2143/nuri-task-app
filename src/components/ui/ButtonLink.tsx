@@ -3,6 +3,7 @@ import { useClassNames } from "../../hooks";
 import { add, lapiz } from "../../assets/svg-icons/index";
 
 // Mapa de íconos disponibles - agregar nuevos íconos aquí
+/** Íconos disponibles para el enlace. */
 const iconMap = {
   add,
   lapiz,
@@ -21,6 +22,7 @@ interface ButtonLinkProps {
   icon?: IconName;
 }
 
+/** Enlace de navegación con el aspecto de `Button`. */
 export default function ButtonLink({
   to,
   variant = "primary",

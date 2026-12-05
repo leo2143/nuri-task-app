@@ -3,6 +3,7 @@ import { ImageUploadSlot } from './ImageUploadSlot';
 import { useCloudinaryUpload, getImageErrorMessage } from '../hooks/useCloudinaryUpload';
 import type { IMoodboardImage } from '../interfaces';
 
+/** Posiciones del tablero y columnas que ocupa cada una en la grilla de 6 columnas. */
 const GRID_LAYOUT = [
   { position: 1, colSpan: 3 },
   { position: 2, colSpan: 3 },
@@ -25,6 +26,7 @@ interface VisualBoardProps {
   onUploadError: (message: string) => void;
 }
 
+/** Tablero de imágenes del moodboard con espacios por posición para agregar, reemplazar y eliminar. */
 export function VisualBoard({ images, onImageAdd, onImageEdit, onImageRemove, onUploadError }: VisualBoardProps) {
   const { upload } = useCloudinaryUpload();
   const [uploadingPosition, setUploadingPosition] = useState<number | null>(null);
@@ -35,6 +37,7 @@ export function VisualBoard({ images, onImageAdd, onImageEdit, onImageRemove, on
     return images.find(img => img.imagePositionNumber === position);
   };
 
+  /** Sube la imagen a Cloudinary y la agrega en la posición indicada. */
   const handleImageSelect = async (file: File, position: number) => {
     setUploadingPosition(position);
     try {
@@ -51,6 +54,7 @@ export function VisualBoard({ images, onImageAdd, onImageEdit, onImageRemove, on
     }
   };
 
+  /** Sube la imagen nueva a Cloudinary y reemplaza la existente. */
   const handleImageEdit = async (file: File, position: number, imageId: string) => {
     setEditingPosition(position);
     try {
@@ -67,6 +71,7 @@ export function VisualBoard({ images, onImageAdd, onImageEdit, onImageRemove, on
     }
   };
 
+  /** Elimina la imagen indicada. */
   const handleImageRemove = async (imageId: string) => {
     setDeletingImageId(imageId);
     if (onImageRemove) {

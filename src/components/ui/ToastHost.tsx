@@ -1,6 +1,7 @@
 import { useToastActions, useToastState } from "../../hooks";
 import NuriToast from "./NuriToast";
 
+/** Contenedor que muestra el toast actual de la cola. */
 export default function ToastHost() {
   const { current, version } = useToastState();
   const { dismiss, startExit } = useToastActions();
