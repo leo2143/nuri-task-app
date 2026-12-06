@@ -89,6 +89,7 @@ export interface IUserProfile {
     isActive: boolean;
     startDate: string | null;
     endDate: string | null;
+    welcomePending?: boolean;
   };
   profileImageUrl: string | null;
   googleId?: string;
@@ -110,6 +111,7 @@ export interface IAuthUser {
   profileImageUrl?: string;
   subscription?: {
     isActive: boolean;
+    welcomePending?: boolean;
   };
   onboardingCompleted?: boolean;
   emailVerified?: boolean;

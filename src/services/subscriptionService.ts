@@ -7,6 +7,7 @@ interface ISubscriptionData {
     isActive: boolean;
     startDate: string | null;
     endDate: string | null;
+    welcomePending?: boolean;
   };
 }
 
@@ -38,5 +39,12 @@ export const subscriptionService = {
       `${API_BASE_URL}/api/subscription/status`
     );
     return response.data.data!;
+  },
+
+  /** Marca la bienvenida Premium como vista. PUT `/api/subscription/welcome-seen`. */
+  acknowledgeWelcome: async (): Promise<void> => {
+    await apiClient.put<ISuccessResponse<null>>(
+      `${API_BASE_URL}/api/subscription/welcome-seen`
+    );
   },
 };
