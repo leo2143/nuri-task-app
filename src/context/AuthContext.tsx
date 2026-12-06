@@ -4,6 +4,7 @@ import {
   useCallback,
   useMemo,
   useEffect,
+  useRef,
 } from "react";
 import type { ReactNode } from "react";
 import type { IAuthUser, IUserProfile } from "../interfaces";
@@ -24,6 +25,7 @@ export interface AuthActions {
   logout: () => Promise<void>;
   updateUser: (user: IAuthUser) => void;
   refreshSubscription: () => Promise<void>;
+  markWelcomeSeen: () => boolean;
 }
 
 export type AuthContextType = AuthState & AuthActions;
@@ -40,11 +42,23 @@ function toAuthUser(profile: IUserProfile): IAuthUser {
     googleId: profile.googleId,
     profileImageUrl: profile.profileImageUrl ?? undefined,
     subscription: profile.subscription
-      ? { isActive: profile.subscription.isActive }
+      ? {
+          isActive: profile.subscription.isActive,
+          welcomePending: profile.subscription.welcomePending,
+        }
       : undefined,
     onboardingCompleted: profile.onboardingCompleted,
     emailVerified: profile.emailVerified,
     hasPassword: profile.hasPassword,
+  };
+}
+
+/** Fuerza welcomePending en false cuando la bienvenida ya se atendió en la sesión. */
+function withWelcomeGate(user: IAuthUser, handled: boolean): IAuthUser {
+  if (!handled || !user.subscription?.welcomePending) return user;
+  return {
+    ...user,
+    subscription: { ...user.subscription, welcomePending: false },
   };
 }
 
@@ -58,10 +72,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<IAuthUser | null>(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const welcomeHandledRef = useRef(false);
+  const userRef = useRef<IAuthUser | null>(null);
+
+  useEffect(() => {
+    userRef.current = user;
+  }, [user]);
 
   useEffect(() => {
     setSessionExpiredHandler(() => {
       offlineStorage.clear();
+      welcomeHandledRef.current = false;
       setUser(null);
       setIsAuthenticated(false);
     });
@@ -75,7 +96,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (cancelled) return;
 
         if (profile) {
-          const authUser = toAuthUser(profile);
+          const authUser = withWelcomeGate(
+            toAuthUser(profile),
+            welcomeHandledRef.current,
+          );
           setUser(authUser);
           setIsAuthenticated(true);
         } else {
@@ -99,7 +123,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   /** Guarda el usuario en la sesión. */
   const login = useCallback((userData: IAuthUser) => {
-    setUser(userData);
+    setUser(withWelcomeGate(userData, welcomeHandledRef.current));
     setIsAuthenticated(true);
   }, []);
 
@@ -111,13 +135,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       console.error("Error al cerrar sesión en el API:", error);
     }
     offlineStorage.clear();
+    welcomeHandledRef.current = false;
     setUser(null);
     setIsAuthenticated(false);
   }, []);
 
   /** Reemplaza el usuario de la sesión sin alterar el estado de autenticación. */
   const updateUser = useCallback((userData: IAuthUser) => {
-    setUser(userData);
+    setUser(withWelcomeGate(userData, welcomeHandledRef.current));
   }, []);
 
   /** Actualiza en el usuario el estado de la suscripción consultando el API. */
@@ -128,7 +153,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         prevUser
           ? {
               ...prevUser,
-              subscription: { isActive: data.subscription.isActive },
+              subscription: {
+                isActive: data.subscription.isActive,
+                welcomePending:
+                  !welcomeHandledRef.current &&
+                  !!data.subscription.welcomePending,
+              },
             }
           : prevUser,
       );
@@ -136,6 +166,36 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       console.error("Error al refrescar suscripción:", error);
     }
   }, []);
+
+  /** Marca la bienvenida Premium como atendida en la sesión; devuelve false si ya lo estaba. */
+  const markWelcomeSeen = useCallback(() => {
+    if (welcomeHandledRef.current) return false;
+    welcomeHandledRef.current = true;
+    setUser((prevUser) =>
+      prevUser ? withWelcomeGate(prevUser, true) : prevUser,
+    );
+    return true;
+  }, []);
+
+  // Refresca la suscripción al volver a la pestaña para detectar un pago confirmado
+  useEffect(() => {
+    const handleVisibility = () => {
+      const current = userRef.current;
+      if (
+        document.visibilityState !== "visible" ||
+        !current ||
+        current.isAdmin ||
+        current.subscription?.isActive
+      ) {
+        return;
+      }
+      void refreshSubscription();
+    };
+
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () =>
+      document.removeEventListener("visibilitychange", handleVisibility);
+  }, [refreshSubscription]);
 
   const isPremium = !!user?.isAdmin || !!user?.subscription?.isActive;
 
@@ -155,8 +215,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       logout,
       updateUser,
       refreshSubscription,
+      markWelcomeSeen,
     }),
-    [login, logout, updateUser, refreshSubscription],
+    [login, logout, updateUser, refreshSubscription, markWelcomeSeen],
   );
 
   return (
