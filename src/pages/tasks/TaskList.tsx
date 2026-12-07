@@ -1,7 +1,13 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import { ButtonLink, TaskCard, ConfirmModal } from "../../components/ui";
-import type { ITodo, ITodoFilters, FilterConfig, FilterValues, TodoPriority } from "../../interfaces";
+import type {
+  ITodo,
+  ITodoFilters,
+  FilterConfig,
+  FilterValues,
+  TodoPriority,
+} from "../../interfaces";
 import { useFilterableList, useToastActions } from "../../hooks";
 import { todoservice } from "../../services/todoService";
 import FilterableList from "../../components/FilterableList";
@@ -47,7 +53,7 @@ export default function TaskList() {
       { key: "dueDateFrom", label: "Fecha desde", type: "date" },
       { key: "dueDateTo", label: "Fecha hasta", type: "date" },
     ],
-    []
+    [],
   );
 
   const { notifyCompletion } = useToastActions();
@@ -179,6 +185,7 @@ export default function TaskList() {
       title={task.title}
       description={task.description}
       goalTitle={task.goalTitle}
+      isReadOnly={task.goalStatus === "completed"}
       dueDate={task.dueDate}
       priority={task.priority}
       completed={getTaskCompleted(task)}
@@ -204,12 +211,7 @@ export default function TaskList() {
         )}
 
         {!isCompletedView && (
-          <ButtonLink
-            to="/tasks/new"
-            variant="primary"
-            fullWidth
-            icon="add"
-          >
+          <ButtonLink to="/tasks/new" variant="primary" fullWidth icon="add">
             Agregar Nueva Tarea
           </ButtonLink>
         )}

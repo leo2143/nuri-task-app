@@ -1,3 +1,5 @@
+import type { GoalStatus } from "./IGoal";
+
 /**
  * Niveles de prioridad para las tareas
  */
@@ -17,6 +19,8 @@ export interface ITodo {
   userId: string;
   GoalId?: string | null;
   goalTitle?: string | null;
+  /** Estado de la meta asociada; si está completada la tarea es de solo lectura */
+  goalStatus?: GoalStatus | null;
   priority: TodoPriority;
   dueDate?: Date | string | null;
   createdAt?: Date | string;

@@ -287,6 +287,7 @@ export default function Home() {
                     title={task.title}
                     description={task.description}
                     goalTitle={task.goalTitle}
+                    isReadOnly={task.goalStatus === "completed"}
                     dueDate={task.dueDate}
                     priority={task.priority}
                     completed={getTaskCompleted(task)}
