@@ -551,7 +551,7 @@ export default function AdminAchievementForm() {
                   />
                 </div>
                 <p className="text-xs text-gray-500">
-                  Hora local de cada usuario. El fin no se incluye.
+                  Hora argentina. El fin no se incluye.
                 </p>
               </div>
             )}
