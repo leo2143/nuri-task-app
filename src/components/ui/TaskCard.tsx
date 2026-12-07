@@ -5,7 +5,7 @@ import Button from "./Button";
 import ConfirmModal from "./ConfirmModal";
 import { lapizBlue, calendarPrimary, trashBlue } from "../../assets/svg-icons";
 import { todoservice } from "../../services/todoService";
-import { useAuth, useFormatDate } from "../../hooks";
+import { useFormatDate } from "../../hooks";
 import type { TodoPriority } from "../../interfaces";
 
 /** Etiqueta de cada prioridad de tarea. */
@@ -52,13 +52,12 @@ export function TaskCard({
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const articleRef = useRef<HTMLElement>(null);
-  const { user } = useAuth();
   const formattedDueDate = useFormatDate(dueDate, {
     kind: "calendarDate",
   });
   const isDone = completed || isLocked;
   const canEdit = Boolean(id) && !isDone;
-  const canDelete = Boolean(id) && (!isDone || Boolean(user?.isAdmin));
+  const canDelete = Boolean(id) && !isReadOnly;
   const isExpanded = userExpanded ?? defaultExpanded;
 
   useEffect(() => {
