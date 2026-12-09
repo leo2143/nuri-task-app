@@ -8,6 +8,8 @@ export interface FooterNavItem {
   iconHover: string;
   label: string;
   iconClass?: string;
+  /** Solo marca activa la ruta exacta (para rutas raíz como `/`). */
+  end?: boolean;
 }
 
 interface FooterBarProps {
@@ -38,6 +40,8 @@ export default function FooterBar({ items, leadingAction }: FooterBarProps) {
             whitelabel={false}
             iconClass={item.iconClass}
             label={item.label}
+            end={item.end}
+            highlightActive
           />
         ))}
       </div>

@@ -28,7 +28,7 @@ export default function AdminDashboard() {
       <div className="flex gap-6">
         <AdminCard
           to="/admin/users"
-          bgColor="bg-secondary"
+          bgColor="bg-primary"
           textColor="text-neutral"
           padding="p-10"
           shadow="shadow-brand-glow"

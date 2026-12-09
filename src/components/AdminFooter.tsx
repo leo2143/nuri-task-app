@@ -11,7 +11,7 @@ import FooterBar, { type FooterNavItem } from "./FooterBar";
 import ActionSelect, { type ActionOption } from "./ui/ActionSelect";
 
 const items: FooterNavItem[] = [
-  { to: "/admin", icon: home, iconHover: homeBrown, label: "Inicio" },
+  { to: "/admin", icon: home, iconHover: homeBrown, label: "Inicio", end: true },
   { to: "/admin/users", icon: profile, iconHover: profileBrown, label: "Perfil" },
   { to: "/admin/achievements", icon: medal, iconHover: medalBrown, label: "Logros", iconClass: "scale-125" },
 ];

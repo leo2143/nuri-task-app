@@ -1,12 +1,12 @@
 import { ButtonLink } from "../../components/ui";
-import { nuriCorazon } from "../../assets/ilustrations";
+import nuriTaskIcon from "../../assets/ilustrations/nuri-task-icon.svg";
 
 /** Pantalla de confirmación de la suscripción activada. */
 export default function SubscriptionSuccess() {
   return (
     <section className="flex flex-col items-center justify-center gap-6 text-center">
       <img
-        src={nuriCorazon}
+        src={nuriTaskIcon}
         alt="Nuri celebrando"
         className="w-40 h-40"
       />

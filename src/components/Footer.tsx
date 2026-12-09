@@ -13,7 +13,7 @@ import ActionSelect from "./ui/ActionSelect";
 import FooterBar, { type FooterNavItem } from "./FooterBar";
 
 const items: FooterNavItem[] = [
-  { to: "/", icon: home, iconHover: homeBrown, label: "Inicio" },
+  { to: "/", icon: home, iconHover: homeBrown, label: "Inicio", end: true },
   { to: "/goals", icon: star, iconHover: starBrown, label: "Metas" },
   { to: "/metrics", icon: metrics, iconHover: metricBrown, label: "Métricas" },
   {
