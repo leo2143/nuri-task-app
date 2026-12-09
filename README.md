@@ -1,367 +1,162 @@
-# 🌸 Nuri Task App
+# Nuri Task App
 
-## 💚 La Visión
+Aplicación web (PWA) de Nuri Task, pensada para construir hábitos y cumplir metas de una forma emocionalmente acompañada, sin presión y sin culpas.
 
-**Nuri Task** no es una app más de listas. Es una aplicación creada para ayudarte a construir hábitos y cumplir tus metas de una forma **emocionalmente acompañada, sin presión y sin culpas**.
+## La visión
 
-### ¿Qué hace diferente a Nuri?
+**Nuri Task** no es una app más de listas. El verdadero problema detrás de abandonar una meta no suele ser la falta de disciplina, sino la falta de motivación emocional. Por eso **Nuri**, un pequeño compañero, te guía con calidez en cada paso.
 
-Descubrimos que el verdadero problema no es la falta de disciplina, sino la **falta de motivación emocional**. Por eso **Nuri** —tu pequeño compañero— está diseñado para guiarte con calidez en cada paso.
+- **Acompañarte, no exigirte:** la idea no es que hagas más cosas, sino que te sientas mejor haciéndolas.
+- **Hábitos sostenibles:** crear metas, dividirlas en tareas pequeñas, marcar avances y recibir apoyo.
+- **Un proceso amable:** sin juicios por fallar, con mensajes cálidos y celebración de los progresos.
 
-**El propósito de Nuri es:**
+## Enfoque mobile-first
 
-🌱 **Acompañarte, no exigirte**
-La idea no es que hagas más cosas, sino que te sientas mejor haciéndolas.
+La experiencia está diseñada principalmente para smartphones. La interfaz es funcional en escritorio, pero algunas pantallas pueden no estar optimizadas para pantallas grandes. Para la mejor experiencia, usá el modo de vista móvil de las herramientas de desarrollo del navegador o accedé desde un dispositivo móvil.
 
-🎯 **Ayudarte a crear hábitos sostenibles**
-Crear metas, dividirlas en pequeñas tareas manejables, marcar tus avances y recibir apoyo emocional.
+## Funcionalidades
 
-💚 **Hacer el proceso amable y disfrutable**
-Un espacio donde no te sientes solo, donde no se te juzga por fallar, y donde cada acción tiene un sentido.
+### Cuenta y acceso
 
-✨ **Darte una experiencia más humana**
-Celebramos tus progresos y te acompañamos en el camino, con mensajes cálidos y motivadores.
+- Registro e inicio de sesión con email y contraseña.
+- Inicio de sesión con Google (`@react-oauth/google`).
+- Verificación de email (pantallas de verificación y de verificación pendiente).
+- Recuperación y restablecimiento de contraseña.
+- Opción para agregar una contraseña a una cuenta que no tiene una.
+- Sesión mediante cookies (el cliente Axios usa `withCredentials`); ante un 401 se limpia la sesión y se redirige al login.
+- Rutas públicas, protegidas y de administración, con redirecciones automáticas.
+- Onboarding de bienvenida que presenta las funcionalidades principales.
 
----
+### Metas y tareas
 
-## 📖 Estado Actual del Proyecto
+- Metas: crear, listar, ver detalle, editar y eliminar, con jerarquía de submetas.
+- Pausar y reanudar metas, y control del cupo de metas del usuario según el servidor.
+- Tareas: crear, listar, ver detalle, editar, eliminar y marcar como completadas, con vinculación opcional a una meta.
+- Listados paginados con carga incremental, búsqueda por texto y filtros en un bottom sheet reutilizable (chips, fechas y toggles) que se combinan en una sola petición al backend.
+- Aviso al salir de un formulario con cambios sin guardar.
 
-> **Nota:** Este proyecto está en **etapa inicial de desarrollo**. La visión completa de Nuri (con acompañamiento emocional, mensajes motivadores y experiencia personalizada) aún no está completamente implementada. Actualmente cuenta con las funcionalidades base técnicas.
+### Motivación y progreso
 
-### ¿Qué está implementado ahora?
+- Logros del usuario, ordenados por nivel (básicos y premium).
+- Métricas con racha actual, mejor racha y progreso de logros (función premium).
+- Moodboard / visual board con imágenes del usuario, subidas a Cloudinary (función premium).
+- Mensajes y notificaciones con la estética de Nuri (toasts de logros y metas completadas).
 
-El proyecto actualmente es una aplicación web fullstack (MERN Stack) con:
+### Notificaciones
 
-- ✅ **Sistema de autenticación** completo con JWT (registro, login, recuperación de contraseña)
-- ✅ **Gestión de tareas (Todos)** - CRUD completo con prioridades, fechas de vencimiento y estados
-- ✅ **Gestión de metas (Goals)** - CRUD completo con seguimiento de progreso y estados
-- ✅ **Jerarquía de metas** - Relación entre metas principales y submetas
-- ✅ **Vinculación tareas-metas** - Conectar acciones diarias con objetivos mayores
-- ✅ **API REST completa** - Backend con validación de datos y endpoints documentados
+- Listado paginado de notificaciones, con marcado como leídas y navegación a su destino.
+- Notificaciones push mediante Web Push (clave VAPID) y service worker propio.
 
-### 🚀 Hacia dónde vamos
+### Suscripción premium
 
-La visión completa de Nuri incluirá:
+- Pantalla de planes y flujo de pago con MercadoPago (redirección, retorno y verificación del pago).
+- Las pantallas premium (Moodboard y Métricas) se muestran detrás de un `PremiumGate`.
 
-- Mensajes motivadores y acompañamiento emocional personalizado
-- Sistema de logros que celebra tu progreso
-- Moodboards visuales de inspiración
-- Interfaz diseñada para generar bienestar, no presión
-- Experiencia que prioriza cómo te sientes, no solo qué haces
+### Administración
 
----
+- Panel con estadísticas generales.
+- Gestión de usuarios y de logros (listado con filtros, detalle, alta y edición).
 
-## 📱 Enfoque Mobile-First
+### PWA y uso sin conexión
 
-> **Importante:** Este proyecto está **diseñado principalmente para dispositivos móviles**. La experiencia principal y el flujo de interacción están optimizados para smartphones.
+- Instalable como aplicación (`vite-plugin-pwa`, estrategia `injectManifest` con `src/sw.ts`).
+- Precaché de los recursos estáticos y caché en ejecución: API con `NetworkFirst` (50 entradas, 24 horas) e imágenes de Cloudinary con `CacheFirst` (100 entradas, 30 días).
+- Datos de logros, métricas y moodboard guardados localmente para consultarlos sin conexión, con banner de estado offline.
 
-Si bien se ha trabajado para que la interfaz sea **funcional en desktop** para la entrega, el diseño, las interacciones y la experiencia de usuario están pensados específicamente para uso móvil. Algunas características pueden no estar completamente optimizadas para pantallas grandes.
+## Tecnologías
 
-**Recomendación:** Para la mejor experiencia, utiliza el modo de vista móvil en las herramientas de desarrollo del navegador o accede desde un dispositivo móvil.
+| Tecnología | Versión | Uso |
+| --- | --- | --- |
+| React / React DOM | ^19.1.1 | Interfaz |
+| TypeScript | ~5.8.3 | Tipado estático |
+| Vite | ^7.1.7 | Build y servidor de desarrollo |
+| React Router DOM | ^6.30.1 | Enrutamiento (`createBrowserRouter`, carga diferida con `React.lazy`) |
+| Tailwind CSS | ^3.4.17 | Estilos |
+| Axios | ^1.12.2 | Cliente HTTP con interceptores |
+| @react-oauth/google | ^0.13.5 | Login con Google |
+| vite-plugin-pwa | ^1.2.0 | PWA y service worker |
+| ESLint | ^9.36.0 | Linting (con `typescript-eslint`) |
+| Prettier | 3.6.2 | Formato de código |
 
-## 🚀 Tecnologías Utilizadas
+El estado global se maneja con Context API (`AuthContext`, `ToastContext`). Las imágenes del moodboard y del perfil se suben a Cloudinary y los pagos se procesan con MercadoPago a través del backend.
 
-### Frontend
+## Requisitos previos
 
-- **React 19** - Última versión con mejoras de rendimiento
-- **TypeScript** - Type safety y mejor DX
-- **Vite** - Build tool ultra rápido
-- **React Router DOM v6** - Enrutamiento del lado del cliente
-- **Tailwind CSS** - Utility-first CSS framework
-- **Axios** - Cliente HTTP con interceptores
-- **Context API** - State management global
+- **Node.js** `^20.19.0` o `>=22.12.0` (requerido por Vite 7).
+- **npm**.
+- El **backend** de Nuri (`nuri-task-api`) corriendo. Por defecto, en desarrollo la app apunta a `http://localhost:3000`.
 
-### Backend (API REST)
-
-- **Node.js** - Entorno de ejecución
-- **Express** - Framework web
-- **MongoDB** - Base de datos NoSQL
-- **JWT** - Autenticación basada en tokens
-- **Bcrypt** - Encriptación de contraseñas
-
-## 📋 Requisitos Previos
-
-Antes de comenzar, asegúrate de tener instalado:
-
-- **Node.js** (v18 o superior)
-- **npm** o **yarn**
-- **Backend API** corriendo en `http://localhost:8888` (o configurar otra URL)
-
-## 📦 Instalación y Ejecución
-
-### 1. Instalar dependencias
+## Instalación y ejecución
 
 ```bash
 npm install
-```
-
-### 2. Configurar variables de entorno
-
-Crea un archivo `.env` en la raíz del proyecto:
-
-```env
-VITE_API_BASE_URL=
-VITE_API_TIMEOUT=10000
-```
-
-**Nota:** El `VITE_API_BASE_URL` vacío usa el proxy configurado en `vite.config.ts` que apunta a `http://localhost:8888`.
-
-### 3. Iniciar el servidor de desarrollo
-
-```bash
 npm run dev
 ```
 
-La aplicación estará disponible en `http://localhost:5173`
+La aplicación queda disponible en `http://localhost:5173`.
 
-### 4. Comandos adicionales
+### Variables de entorno
 
-```bash
-# Build para producción
-npm run build
+Creá un archivo `.env` en la raíz del proyecto. Todas son opcionales y tienen un valor por defecto en el código.
 
-# Preview del build de producción
-npm run preview
+| Variable | Descripción | Valor por defecto |
+| --- | --- | --- |
+| `VITE_API_BASE_URL` | URL base del backend. Vacía en producción: las peticiones son relativas (`/api/...`) y las resuelve el rewrite de `vercel.json`. | En desarrollo `http://localhost:3000`; en producción vacía |
+| `VITE_API_TIMEOUT` | Timeout de las peticiones, en milisegundos. | `10000` |
+| `VITE_GOOGLE_CLIENT_ID` | Client ID de Google OAuth para el login con Google. | Vacío |
+| `VITE_CLOUDINARY_CLOUD_NAME` | Cloud name de Cloudinary usado para subir imágenes. | Valor definido en `src/config/cloudinary.ts` |
+| `VITE_CLOUDINARY_UPLOAD_PRESET` | Upload preset de Cloudinary para las subidas sin firma. | Valor definido en `src/config/cloudinary.ts` |
+| `VITE_VAPID_PUBLIC_KEY` | Clave pública VAPID para suscribirse a las notificaciones push. | Valor definido en `src/config/env.ts` |
+| `VITE_SUBSCRIPTION_PRICE` | Precio de la suscripción mostrado en la interfaz (debe coincidir con el monto configurado en el backend). | `15` |
 
-# Linting
-npm run lint
+## Scripts
 
-# Type checking
-npx tsc --noEmit
-```
+| Comando | Descripción |
+| --- | --- |
+| `npm run dev` | Servidor de desarrollo de Vite. |
+| `npm run build` | Chequeo de tipos con `tsc -b` y build de producción con Vite. |
+| `npm run preview` | Sirve localmente el build de producción. |
+| `npm run lint` | Ejecuta ESLint sobre el proyecto. |
+| `npm run format` | Formatea el código con Prettier. |
 
-## 🔧 Configuración del Backend
-
-El frontend está configurado para conectarse a un backend en `http://localhost:8888`.
-
-**Importante:** Asegúrate de que el backend esté corriendo antes de iniciar el frontend.
-
-Para cambiar la URL del backend:
-
-- **Desarrollo:** Modifica `vite.config.ts` (proxy)
-- **Producción:** Configura `VITE_API_BASE_URL` en las variables de entorno
-
-## 📁 Estructura del Proyecto
+## Estructura del proyecto
 
 ```
 src/
-├── components/       # Componentes reutilizables
-│   ├── Alert.tsx
-│   ├── Footer.tsx
-│   ├── Layout.tsx
-│   ├── Loading.tsx
-│   └── Navbar.tsx
-├── config/          # Configuración de axios y env
-│   ├── axios.ts
-│   └── env.ts
-├── context/         # React Context para state global
-│   └── AuthContext.tsx
-├── interfaces/      # TypeScript interfaces
-├── pages/           # Componentes de páginas
-│   ├── Home.tsx
-│   ├── tasks/
-│   └── user/
-├── routes/          # Configuración de React Router
-│   └── router.tsx
-├── services/        # Servicios API
-│   └── userService.ts
-└── main.tsx         # Entry point
+├── assets/          # Ilustraciones de Nuri e íconos SVG
+├── components/      # Componentes compartidos, layouts y route guards visuales
+│   └── ui/          # Componentes de interfaz reutilizables (botones, inputs, tarjetas, bottom sheets, toasts)
+├── config/          # Cliente Axios, variables de entorno y Cloudinary
+├── context/         # AuthContext y ToastContext
+├── hooks/           # Hooks (auth, fetch con y sin conexión, listas filtrables, notificaciones, subidas)
+├── interfaces/      # Tipos e interfaces de TypeScript
+├── pages/           # Pantallas
+│   ├── achievements/  ├── admin/        ├── goals/
+│   ├── metrics/       ├── moodboards/   ├── notifications/
+│   ├── onboarding/    ├── status/       ├── subscription/
+│   └── tasks/         └── user/         (más Home.tsx)
+├── routes/          # Router y guards (ProtectedRoute, PublicRoute, AdminRoute)
+├── services/        # Servicios que consumen la API
+├── utils/           # Utilidades (almacenamiento offline, fechas, validaciones, etc.)
+├── index.css        # Estilos globales y Tailwind
+├── main.tsx         # Punto de entrada
+└── sw.ts            # Service worker (precaché, caché en ejecución y push)
 ```
 
-## 🎨 Funcionalidades Implementadas
+## Despliegue
 
-### Autenticación y Usuarios
+La app se despliega en Vercel. `vercel.json` define:
 
-- ✅ **Registro de usuarios** con validación de datos
-- ✅ **Login** con JWT y persistencia de sesión
-- ✅ **Recuperación de contraseña** (forgot password con token)
-- ✅ **Reset de contraseña** con validación de token
-- ✅ **Rutas protegidas** con redirección automática
+- Un rewrite de `/api/:path*` hacia `https://nuri-task-api.vercel.app/api/:path*`, de modo que el frontend y la API comparten dominio.
+- Un rewrite de cualquier otra ruta hacia `/index.html` (SPA).
+- Cabeceras de seguridad (`X-Content-Type-Options`, `X-Frame-Options`, `X-XSS-Protection`) y caché inmutable para `/static/*`.
 
-### Gestión de Tareas (Todos)
+Aplicación desplegada: https://nuri-task-app.vercel.app/login
 
-- ✅ **Crear tareas** con título, descripción, prioridad y fecha de vencimiento
-- ✅ **Listar tareas** del usuario autenticado
-- ✅ **Ver detalles** de cada tarea
-- ✅ **Editar tareas** existentes
-- ✅ **Eliminar tareas**
-- ✅ **Marcar como completada/incompleta** (checkbox interactivo)
-- ✅ **Vincular tareas a metas** (relación opcional)
+## Verificación
 
-### Gestión de Metas (Goals)
+El proyecto no incluye tests automatizados. La verificación se hace con ESLint (`npm run lint`), Prettier (`npm run format`) y el chequeo de tipos de `tsc -b`, que forma parte de `npm run build`.
 
-- ✅ **Crear metas** con objetivos SMART (específicos, medibles, alcanzables)
-- ✅ **Listar metas** con estados (activo, pausado, completado)
-- ✅ **Ver detalles** de cada meta
-- ✅ **Editar metas** existentes
-- ✅ **Eliminar metas**
-- ✅ **Jerarquía de submetas** - Asociar metas como submetas de otras
-- ✅ **Catálogo de metas** para selección en formularios
+## Autores
 
-## 🚧 TODO - Próximas Funcionalidades
-
-### Optimización y Rendimiento
-
-- [x] **Lazy Loading** - Code splitting implementado con `React.lazy()` y `Suspense`
-- [ ] **Paginación** - Añadir paginación para listas de tareas y metas
-
-### Nuevas Funcionalidades
-
-- [ ] **Logros (Achievements)** - Sistema de logros y recompensas
-- [ ] **Moodboards** - Tableros visuales de inspiración
-- [ ] **Panel de Admin** - Gestión de usuarios y contenido
-- [ ] **Gestión de Usuarios** - Perfil, configuración
-
-### Mejoras de UX/UI
-
-- [ ] **Mejoras en el diseño** - Refinamiento visual y animaciones
-- [x] **Filtros avanzados** - Bottom sheet de filtros reutilizable con chips, fechas y toggles
-- [ ] **Notificaciones** - Sistema de notificaciones en tiempo real
-- [ ] **Tema oscuro** - Soporte para dark mode
-
-## 🔍 Sistema de Filtros Avanzados
-
-### Descripcion General
-
-Se implemento un sistema de filtros reutilizable que permite a los usuarios refinar las listas de datos (tareas, metas, usuarios, logros) mediante un **bottom sheet** que se despliega desde la parte inferior de la pantalla al tocar el boton de filtro en la barra de busqueda.
-
-Los filtros funcionan **en conjunto con la busqueda por texto**: si el usuario tiene filtros activos y escribe en la barra de busqueda, ambos criterios se combinan en una sola peticion al backend.
-
-### Arquitectura y Decisiones de Diseno
-
-#### Componentes creados
-
-| Componente | Ubicacion | Responsabilidad |
-|---|---|---|
-| `BottomSheet` | `components/ui/BottomSheet.tsx` | Componente generico de panel deslizable desde abajo. Reutilizable para cualquier contenido (no solo filtros). Incluye overlay oscuro, animacion CSS, cierre con Escape, bloqueo de scroll del body. |
-| `FilterBottomSheet` | `components/ui/FilterBottomSheet.tsx` | Componente especializado que renderiza filtros dentro de un `BottomSheet`. Soporta tres tipos de filtro: chips (seleccion unica), date (selector de fecha) y toggle (booleano). Maneja un estado interno temporal (draft) que solo se aplica al tocar "Aplicar". |
-
-#### Componentes modificados
-
-| Componente | Cambios | Razon |
-|---|---|---|
-| `InputFilter` | Se agrego `onFilterPress` y `activeFilterCount` como props. El boton de filtro ahora ejecuta el callback y muestra un badge con la cantidad de filtros activos. | Para conectar el boton existente (que no tenia funcionalidad) con el nuevo bottom sheet, y dar feedback visual al usuario sobre filtros aplicados. |
-| `FilterableList` | Se agregaron props `filterConfig`, `activeFilters` y `onFiltersChange`. Maneja internamente el estado de apertura del bottom sheet. | Para centralizar la logica de filtros en el componente de lista reutilizable, evitando duplicar codigo en cada vista. |
-| `useFilterableList` | Se agrego estado `activeFilters` y `setActiveFilters`. La firma de `buildFilters` ahora recibe un tercer parametro `activeFilters`. Los filtros activos se incluyen como dependencia del fetch para refetch automatico. | Para que los filtros del bottom sheet se integren con el mismo flujo de datos que ya manejaba la busqueda por texto y la paginacion. |
-
-#### Interfaces creadas
-
-- **`FilterConfig`** (`interfaces/IFilter.ts`): Union type que define la configuracion de cada filtro. Puede ser `ChipFilterConfig` (opciones seleccionables), `DateFilterConfig` (selector de fecha) o `ToggleFilterConfig` (booleano on/off).
-- **`FilterValues`** (`interfaces/IFilter.ts`): `Record<string, string | boolean | undefined>` que representa los valores de filtros activos.
-
-#### Por que un bottom sheet y no un dropdown o sidebar
-
-Se eligio un bottom sheet porque:
-1. La app es **mobile-first** y el bottom sheet es el patron nativo mas natural en moviles.
-2. Permite mostrar multiples secciones de filtros con scroll sin ocupar espacio permanente en la interfaz.
-3. Es consistente con el patron de interaccion de la imagen de referencia proporcionada.
-
-#### Por que filtros configurables por vista
-
-Cada vista define su propio array de `FilterConfig[]` porque:
-1. Los filtros varian por entidad (tareas tienen prioridad, metas tienen estado, usuarios tienen rol admin, etc.).
-2. El backend ya soporta diferentes query params por endpoint.
-3. Mantiene la flexibilidad: agregar o quitar filtros en una vista solo requiere modificar el array de configuracion, sin tocar los componentes compartidos.
-
-#### Por que estado draft en el bottom sheet
-
-El `FilterBottomSheet` mantiene un estado temporal (`draft`) que se sincroniza con los filtros activos al abrir y solo se aplica al tocar "Aplicar". Esto evita peticiones intermedias al backend mientras el usuario esta seleccionando filtros. La sincronizacion del draft se realiza mediante un `useEffect` que detecta el cambio de `isOpen` a `true`, en lugar de hacerlo durante el render, para evitar warnings de React por llamar `setState` durante la fase de render de otro componente.
-
-#### Manejo de estado vacio y mensajes de resultados
-
-Cuando se aplican filtros (con o sin texto de busqueda) y no se encuentran resultados, la interfaz muestra:
-1. Un mensaje contextual que indica la cantidad de resultados junto con los criterios aplicados (ej: "Mostrando 0 resultados para 'texto' con 2 filtros").
-2. El componente `StateMessage` con variante `notFoundList` para comunicar visualmente que no hay datos.
-
-Esto se logra limpiando los datos acumulados (`accumulatedData`) en `useFilterableList` cuando la respuesta de la API es vacia o falla, en lugar de mantener los datos de la consulta anterior. De esta forma, `isEmpty` se evalua correctamente como `true` y el estado vacio se renderiza. Previamente, los datos viejos persistian despues de un cambio de filtros sin resultados, causando que la lista siguiera mostrando datos obsoletos en vez del mensaje de "no encontrado".
-
-### Filtros implementados por vista
-
-| Vista | Filtros disponibles | Query params enviados al backend |
-|---|---|---|
-| **Tareas** (`TaskList`) | Prioridad (baja/media/alta), Fecha desde, Fecha hasta | `priority`, `dueDateFrom`, `dueDateTo` |
-| **Metas** (`GoalList`) | Estado (activa/pausada/completada), Prioridad (baja/media/alta), Fecha desde, Fecha hasta | `status`, `priority`, `dueDateFrom`, `dueDateTo` |
-| **Admin Usuarios** (`AdminUser`) | Administrador (toggle), Suscrito (toggle), Creado desde, Creado hasta | `isAdmin`, `isSubscribed`, `createdFrom`, `createdTo` |
-| **Admin Logros** (`AdminAchievement`) | Tipo (tarea/meta/metrica/racha), Activo (toggle) | `type`, `isActive` |
-
-### Interfaces de filtros actualizadas
-
-Se agregaron campos `dueDateFrom` y `dueDateTo` a `ITodoFilters` e `IGoalFilters` para alinear las interfaces del frontend con los query params que el backend ya soportaba pero no se estaban utilizando. Los servicios `todoService` y `goalService` tambien fueron actualizados para enviar estos parametros.
-
----
-
-## 🔌 API Endpoints
-
-Endpoints del backend consumidos por las vistas del frontend.
-
-### 👤 Autenticación y Usuarios
-
-| Método | Endpoint                               | Descripción                          | Usado en             |
-| ------ | -------------------------------------- | ------------------------------------ | -------------------- |
-| `POST` | `/api/users/login`                     | Iniciar sesión                       | `Login.tsx`          |
-| `POST` | `/api/users`                           | Registrar nuevo usuario              | `Register.tsx`       |
-| `POST` | `/api/users/forgot-password`           | Solicitar recuperación de contraseña | `ForgotPassword.tsx` |
-| `GET`  | `/api/users/verify-reset-token/:token` | Verificar token de recuperación      | `ResetPassword.tsx`  |
-| `POST` | `/api/users/reset-password`            | Resetear contraseña con token        | `ResetPassword.tsx`  |
-
----
-
-### ✅ Tareas (Todos)
-
-Requieren autenticación con JWT.
-
-| Método   | Endpoint               | Descripción                   | Usado en                                   |
-| -------- | ---------------------- | ----------------------------- | ------------------------------------------ |
-| `GET`    | `/api/todos`           | Listar tareas del usuario     | `TaskList.tsx`                             |
-| `GET`    | `/api/todos/:id`       | Obtener detalles de una tarea | `TaskDetail.tsx`, `taskForm.tsx` (edición) |
-| `POST`   | `/api/todos`           | Crear nueva tarea             | `taskForm.tsx`                             |
-| `PUT`    | `/api/todos/:id`       | Actualizar tarea              | `taskForm.tsx`                             |
-| `PATCH`  | `/api/todos/:id/state` | Cambiar estado completado     | `TaskList.tsx` (checkbox)                  |
-| `DELETE` | `/api/todos/:id`       | Eliminar tarea                | `TaskDetail.tsx`                           |
-
----
-
-### 🎯 Metas (Goals)
-
-Requieren autenticación con JWT.
-
-| Método   | Endpoint                  | Descripción                      | Usado en                                   |
-| -------- | ------------------------- | -------------------------------- | ------------------------------------------ |
-| `GET`    | `/api/goals`              | Listar metas del usuario         | `GoalList.tsx`                             |
-| `GET`    | `/api/goals/catalogs`     | Catálogo de metas (id + title)   | `taskForm.tsx`, `GoalSubGoalForm.tsx`      |
-| `GET`    | `/api/goals/:id`          | Obtener detalles de una meta     | `GoalDetail.tsx`, `GoalForm.tsx` (edición) |
-| `POST`   | `/api/goals`              | Crear nueva meta                 | `GoalForm.tsx`                             |
-| `PATCH`  | `/api/goals/:id`          | Actualizar meta                  | `GoalForm.tsx`                             |
-| `PATCH`  | `/api/goals/:id/subgoals` | Asociar submeta a una meta padre | `GoalSubGoalForm.tsx`                      |
-| `DELETE` | `/api/goals/:id`          | Eliminar meta                    | `GoalDetail.tsx`                           |
-
-### 🔐 Autenticación
-
-Los endpoints protegidos requieren un token JWT:
-
-```http
-Authorization: Bearer <token>
-```
-
-El token se obtiene en el login y se añade automáticamente a las peticiones mediante interceptores de Axios (`src/config/axios.ts`).
-
----
-
-el proyecto tambien se encuentra ya desplegado y funcional en vercel
-https://nuri-task-app.vercel.app/login
-https://nuri-task-api.vercel.app
-
----
-
-## 📚 Referencias y Documentación
-
-Recursos utilizados durante el desarrollo del proyecto:
-
-### Optimización y Rendimiento
-
-- **React Lazy Loading** - [https://react.dev/reference/react/lazy](https://react.dev/reference/react/lazy)
-  - Documentación oficial de React para implementar code splitting con `lazy()` y `Suspense`
-
-## 👨‍💻 Autor
-
-Orellana leonardo y Figueredo Sofia.
+Orellana Leonardo y Figueredo Sofia.
