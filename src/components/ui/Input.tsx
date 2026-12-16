@@ -1,4 +1,4 @@
-import { useId, useRef } from "react";
+import { useId, useRef, useState } from "react";
 import type { ComponentProps, Ref } from "react";
 import { calendar, chevronDown } from "../../assets/svg-icons";
 
@@ -45,6 +45,8 @@ export default function Input({
   const id = externalId ?? autoId;
   const inputRef = useRef<HTMLInputElement>(null);
   const isDate = type === "date";
+  const isPassword = type === "password";
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const hasError = !!error;
 
   const setRefs = (node: HTMLInputElement | null) => {
@@ -109,11 +111,19 @@ export default function Input({
     ? "pl-11 pr-10 cursor-pointer [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-0 [&::-webkit-calendar-picker-indicator]:h-full [&::-webkit-calendar-picker-indicator]:w-full [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-0"
     : "";
 
+  // Oculta el ojo nativo de Edge para no duplicar el botón propio
+  const passwordFieldStyles = isPassword ? "pr-12 [&::-ms-reveal]:hidden" : "";
+
+  const passwordToggleStyles = darkMode
+    ? "text-white/70 hover:text-white"
+    : "text-brand hover:text-tertiary";
+
   const inputClasses = [
     sharedInputStyles,
     darkMode ? darkModeStyles : lightModeStyles,
     stateStyles,
     dateFieldStyles,
+    passwordFieldStyles,
     className,
   ]
     .join(" ")
@@ -154,7 +164,7 @@ export default function Input({
             ref={setRefs}
             id={id}
             name={name}
-            type={type}
+            type={isPassword && isPasswordVisible ? "text" : type}
             value={value}
             disabled={disabled}
             required={required}
@@ -170,6 +180,33 @@ export default function Input({
               onClick?.(event);
             }}
           />
+
+          {isPassword && (
+            <button
+              type="button"
+              onClick={() => setIsPasswordVisible((visible) => !visible)}
+              disabled={disabled}
+              aria-label={isPasswordVisible ? "Ocultar contraseña" : "Mostrar contraseña"}
+              aria-pressed={isPasswordVisible}
+              aria-controls={id}
+              className={`absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:cursor-not-allowed disabled:opacity-60 ${passwordToggleStyles}`}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                className="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                <circle cx="12" cy="12" r="3" />
+                {isPasswordVisible && <path d="M4 4l16 16" />}
+              </svg>
+            </button>
+          )}
 
           {isDate && (
             <img
