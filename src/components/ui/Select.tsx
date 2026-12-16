@@ -144,12 +144,12 @@ export default function Select({
     <>
       <div className={`space-y-2 ${className}`} ref={containerRef}>
         <label
-          htmlFor={id}
+          htmlFor={`${id}-trigger`}
           id={`${id}-label`}
           className={hideLabel ? "sr-only" : labelStyles}
         >
           {label}
-          {required && <span className="ml-1">*</span>}
+          {required && <span className="ml-1">(obligatorio)</span>}
         </label>
 
         <select
@@ -160,7 +160,7 @@ export default function Select({
           onChange={onChange}
           disabled={disabled}
           required={required}
-          className="sr-only"
+          className="sr-only pointer-events-none"
           aria-hidden="true"
           tabIndex={-1}
           {...rest}
@@ -175,6 +175,7 @@ export default function Select({
 
         <div className="relative">
           <button
+            id={`${id}-trigger`}
             type="button"
             onClick={() => !disabled && setIsOpen(!isOpen)}
             disabled={disabled}
@@ -219,14 +220,17 @@ export default function Select({
               aria-labelledby={`${id}-label`}
               className={dropdownStyles}
             >
-              <li
-                role="option"
-                aria-selected={!value}
-                onClick={() => handleOptionClick("")}
-                className={optionStyles(!value)}
-              >
-                {placeholder}
-              </li>
+              {/* Un campo obligatorio no se puede volver a dejar vacío */}
+              {!required && (
+                <li
+                  role="option"
+                  aria-selected={!value}
+                  onClick={() => handleOptionClick("")}
+                  className={optionStyles(!value)}
+                >
+                  {placeholder}
+                </li>
+              )}
 
               {options.map((option) => (
                 <li

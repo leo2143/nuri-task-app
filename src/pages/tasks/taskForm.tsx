@@ -368,7 +368,7 @@ export default function TaskForm() {
         <TextArea
           id="description"
           name="description"
-          label="Contame un poco más (Opcional)"
+          label="Contame un poco más"
           rows={4}
           placeholder="Describe los detalles de la tarea"
           value={description}
@@ -383,7 +383,7 @@ export default function TaskForm() {
           <Select
             id="goalId"
             name="goalId"
-            label="Meta relacionada (Opcional)"
+            label="Meta relacionada"
             value={goalId}
             onChange={(e) => setGoalId(e.target.value)}
             options={goalOptions}
@@ -405,6 +405,7 @@ export default function TaskForm() {
             { id: "high", title: "Alta" },
           ]}
           placeholder="Selecciona prioridad"
+          required
           disabled={loading}
           withDivider
         />

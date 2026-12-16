@@ -353,9 +353,7 @@ export default function AdminUserForm() {
           required={!isEditMode}
           disabled={loading}
           error={passwordError}
-          helperText={
-            isEditMode ? "Opcional en modo edición" : "Mínimo 6 caracteres"
-          }
+          helperText={isEditMode ? undefined : "Mínimo 6 caracteres"}
         />
 
         <div className="flex items-center gap-3">
@@ -405,9 +403,6 @@ export default function AdminUserForm() {
             isUploading={isImageUploading}
             className="w-24 h-24 rounded-full mx-auto"
           />
-          <p className="text-xs text-gray-500 text-center">
-            Opcional: Imagen de perfil del usuario
-          </p>
         </div>
 
         {/* Botones */}

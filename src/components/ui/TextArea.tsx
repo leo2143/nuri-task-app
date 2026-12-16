@@ -96,7 +96,7 @@ export default function TextArea({
       <div className="space-y-2">
         <label htmlFor={id} className={hideLabel ? "sr-only" : labelStyles}>
           {label}
-          {required && <span className="ml-1">*</span>}
+          {required && <span className="ml-1">(obligatorio)</span>}
         </label>
 
         <textarea

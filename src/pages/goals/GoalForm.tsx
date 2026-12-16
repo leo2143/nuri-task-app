@@ -386,6 +386,7 @@ export default function GoalForm() {
               value={status === "completed" ? "active" : status}
               onChange={(e) => setStatus(e.target.value as GoalStatus)}
               options={statusOptions}
+              required
               disabled={loading}
             />
           )}
@@ -397,6 +398,7 @@ export default function GoalForm() {
             value={priority}
             onChange={(e) => setPriority(e.target.value as GoalPriority)}
             options={priorityOptions}
+            required
             disabled={loading}
             className={!isEditMode || goal?.status === "completed" ? "col-span-2" : ""}
           />
