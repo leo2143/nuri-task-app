@@ -17,7 +17,7 @@ import {
   checkBlue,
   profile,
   profileBrown,
-  heartBlue,
+  heartBrown,
   heart,
 } from "../assets/svg-icons";
 import MenuNavItem from "./MenuNavItem";
@@ -177,7 +177,7 @@ export default function Navbar() {
         />
         <MenuNavItem
           to="/moodboard"
-          icon={heartBlue}
+          icon={heartBrown}
           iconHover={heart}
           label="Moodboard"
           showCrown={!isPremium}

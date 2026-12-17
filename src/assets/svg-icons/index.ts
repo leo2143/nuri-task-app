@@ -10,7 +10,7 @@ export { default as filter } from "./filter.svg";
 export { default as checkBlue } from "./check-blue.svg";
 export { default as checkBrown } from "./check-brown.svg";
 export { default as heart } from "./heart.svg";
-export { default as heartBlue } from "./heart-blue.svg";
+export { default as heartBrown } from "./heart-brown.svg";
 export { default as star } from "./star.svg";
 export { default as starBrown } from "./star-brown.svg";
 export { default as medal } from "./medal.svg";
