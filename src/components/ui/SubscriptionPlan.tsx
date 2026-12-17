@@ -109,7 +109,7 @@ export default function SubscriptionPlan({
                 onClick={handleActivate}
                 disabled={isActivating}
               >
-                {isActivating ? "Redirigiendo a MercadoPago..." : "Obtener"}
+                {isActivating ? "Redirigiendo a Mercado Pago..." : "Obtener"}
               </Button>
               {error && (
                 <p className="text-red-400 text-xs text-center font-body">

@@ -67,7 +67,7 @@ export default function AdminDashboard() {
           className: "absolute -left-3 -top-2 w-[50px]",
         }}
       >
-        Usuarios Utilizando la aplicación: {stats?.totalUsers || 0}
+        Usuarios utilizando la aplicación: {stats?.totalUsers || 0}
       </AdminCard>
 
       <AdminCard

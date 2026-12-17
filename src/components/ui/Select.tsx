@@ -149,7 +149,12 @@ export default function Select({
           className={hideLabel ? "sr-only" : labelStyles}
         >
           {label}
-          {required && <span className="ml-1">(obligatorio)</span>}
+          {required && (
+            <span aria-hidden="true" className="ml-0.5">
+              *
+            </span>
+          )}
+          {required && <span className="sr-only"> (requerido)</span>}
         </label>
 
         <select

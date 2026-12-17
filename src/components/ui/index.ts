@@ -27,3 +27,4 @@ export { default as BottomSheet } from "./BottomSheet";
 export { default as FilterBottomSheet } from "./FilterBottomSheet";
 export { default as NuriToast } from "./NuriToast";
 export { default as ToastHost } from "./ToastHost";
+export { default as RequiredFieldsNote } from "./RequiredFieldsNote";

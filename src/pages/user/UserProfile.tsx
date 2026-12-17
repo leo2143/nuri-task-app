@@ -180,10 +180,10 @@ export default function UserProfile() {
           ) : showPremiumUpsell ? (
             <article className="w-full bg-brand/15 rounded-xl p-6 text-center">
               <h3 className="text-lg font-heading font-semibold text-tertiary mb-2">
-                ¡Desbloquea todo el potencial!
+                ¡Desbloqueá todo el potencial!
               </h3>
               <p className="text-gray-700 text-sm mb-4">
-                Suscríbete para acceder a funciones premium y llevar tu
+                Suscribite para acceder a funciones premium y llevar tu
                 productividad al siguiente nivel.
               </p>
               <ButtonLink to="/subscription" variant="primary">

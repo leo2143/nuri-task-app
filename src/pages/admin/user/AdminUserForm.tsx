@@ -11,7 +11,7 @@ import type {
 } from "../../../interfaces";
 import { useHttpError, useCloudinaryUpload, getImageErrorMessage, useUnsavedChanges, useAppNavigate } from "../../../hooks";
 import { userService } from "../../../services/userService";
-import { Input } from "../../../components/ui";
+import { Input, RequiredFieldsNote } from "../../../components/ui";
 import Loading from "../../../components/Loading";
 import {
   validateField,
@@ -37,8 +37,8 @@ export default function AdminUserForm() {
 
   const pageTitle = isEditMode ? "Editar Usuario" : "Crear Nuevo Usuario";
   const pageDescription = isEditMode
-    ? "Modifica los campos que desees actualizar"
-    : "Completa los campos para agregar un nuevo usuario";
+    ? "Modificá los campos que desees actualizar"
+    : "Completá los campos para agregar un nuevo usuario";
   const submitButtonText = isEditMode ? "Guardar Cambios" : "Crear Usuario";
   const loadingButtonText = isEditMode ? "Guardando..." : "Creando...";
 
@@ -300,6 +300,8 @@ export default function AdminUserForm() {
         method="post"
         noValidate
       >
+        <RequiredFieldsNote />
+
         {/* Nombre */}
         <Input
           type="text"
@@ -313,7 +315,6 @@ export default function AdminUserForm() {
           required
           disabled={loading}
           error={nameError}
-          helperText="Campo obligatorio"
         />
 
         {/* Email */}
@@ -329,7 +330,6 @@ export default function AdminUserForm() {
           required
           disabled={loading}
           error={emailError}
-          helperText="Campo obligatorio"
         />
 
         {/* Contraseña */}

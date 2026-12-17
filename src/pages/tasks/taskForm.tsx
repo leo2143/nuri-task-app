@@ -17,7 +17,7 @@ import {
   useUnsavedChanges,
 } from "../../hooks";
 import { todoservice } from "../../services/todoService";
-import { Input, Select, TextArea } from "../../components/ui";
+import { Input, RequiredFieldsNote, Select, TextArea } from "../../components/ui";
 import Loading from "../../components/Loading";
 import { goalService } from "../../services/goalService";
 import { validateMinLength, validateMaxLength } from "../../utils/validations";
@@ -49,7 +49,7 @@ export default function TaskForm() {
   const pageTitle = isEditMode
     ? "Editar Tarea"
     : preselectedGoalId
-      ? "Crea una tarea asociada"
+      ? "Creá una tarea asociada"
       : "Crear Nueva Tarea";
   const submitButtonText = isEditMode ? "Guardar Cambios" : "Guardar";
   const loadingButtonText = isEditMode ? "Guardando..." : "Creando...";
@@ -350,11 +350,13 @@ export default function TaskForm() {
           </>
         )}
 
+        <RequiredFieldsNote />
+
         <Input
           type="text"
           id="title"
           name="title"
-          label="¿Qué tenes que hacer?"
+          label="¿Qué tenés que hacer?"
           placeholder="Ej: Completar informe mensual"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
@@ -370,7 +372,7 @@ export default function TaskForm() {
           name="description"
           label="Contame un poco más"
           rows={4}
-          placeholder="Describe los detalles de la tarea"
+          placeholder="Describí los detalles de la tarea"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           onBlur={handleDescriptionBlur}

@@ -24,16 +24,16 @@ const FEATURES = [
     imgClass: "w-[110px] -mb-9",
   },
   {
-    title: "Crea metas claras",
+    title: "Creá metas claras",
     description:
-      "Definí objetivos simples, medibles y realistas para construir el camino hacia lo que quieres.",
+      "Definí objetivos simples, medibles y realistas para construir el camino hacia lo que querés.",
     image: cardGoals,
     bg: "bg-brand",
     textColor: "text-tertiary",
     imgClass: "w-[93px] h-[88px] object-contain",
   },
   {
-    title: "Organiza tareas",
+    title: "Organizá tareas",
     description: "Dividí tus metas en pasos pequeños.",
     image: cardTasks,
     bg: "bg-[#EDCBB1]",
@@ -42,7 +42,7 @@ const FEATURES = [
   },
   {
     title: "Diseñá tu Visual Board",
-    description: "Visualiza tus metas.",
+    description: "Visualizá tus metas.",
     image: cardBoard,
     bg: "bg-secondary-dark",
     textColor: "text-white",

@@ -11,7 +11,7 @@ import {
   useField,
   useHttpError,
 } from "../../hooks";
-import { Button, Input, TramaHeader } from "../../components/ui";
+import { Button, Input, RequiredFieldsNote, TramaHeader } from "../../components/ui";
 import { isConflictResponse } from "../../utils/typeGuards";
 import {
   validateField,
@@ -166,17 +166,18 @@ export default function Register() {
             Crear Cuenta
           </h1>
           <p className="text-neutral font-bold text-sm">
-            Ingresa tus datos para registrarte
+            Ingresá tus datos para registrarte
           </p>
         </div>
 
         <form onSubmit={onSubmit} className="space-y-4" method="post">
+          <RequiredFieldsNote darkMode />
           <Input
             {...name}
             id="name"
             name="name"
             label="Nombre Completo"
-            placeholder="Jose Duarte"
+            placeholder="José Duarte"
             required
             autoComplete="name"
             disabled={loading}
@@ -251,12 +252,12 @@ export default function Register() {
 
           <div className="text-center mt-4">
             <p className="text-neutral font-bold text-sm">
-              ¿Ya tienes una cuenta?{" "}
+              ¿Ya tenés una cuenta?{" "}
               <Link
                 to="/login"
                 className="text-primary text-sm font-bold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary/50 rounded px-1"
               >
-                Inicia sesión aquí
+                Iniciá sesión aquí
               </Link>
             </p>
           </div>

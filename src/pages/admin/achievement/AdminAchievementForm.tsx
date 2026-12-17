@@ -6,6 +6,7 @@ import {
   ConfirmModal,
   CustomCheckbox,
   Input,
+  RequiredFieldsNote,
   Select,
   TextArea,
 } from "../../../components/ui";
@@ -67,8 +68,8 @@ export default function AdminAchievementForm() {
 
   const pageTitle = isEditMode ? "Editar Logro" : "Crear Nuevo Logro";
   const pageDescription = isEditMode
-    ? "Modifica los campos que desees actualizar"
-    : "Completa los campos para agregar un nuevo logro";
+    ? "Modificá los campos que desees actualizar"
+    : "Completá los campos para agregar un nuevo logro";
   const submitButtonText = isEditMode ? "Guardar Cambios" : "Crear Logro";
   const loadingButtonText = isEditMode ? "Guardando..." : "Creando...";
 
@@ -455,6 +456,8 @@ export default function AdminAchievementForm() {
         method="post"
         noValidate
       >
+        <RequiredFieldsNote />
+
         {/* Título */}
         <Input
           type="text"
@@ -468,7 +471,6 @@ export default function AdminAchievementForm() {
           required
           disabled={loading}
           error={titleError}
-          helperText="Campo obligatorio"
         />
 
         <TextArea
@@ -476,7 +478,7 @@ export default function AdminAchievementForm() {
           name="description"
           label="Descripción"
           rows={4}
-          placeholder="Describe el logro..."
+          placeholder="Describí el logro..."
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           onBlur={handleDescriptionBlur}
@@ -613,7 +615,11 @@ export default function AdminAchievementForm() {
         {/* Achievement Image */}
         <div className="space-y-2">
           <p id="admin-achievement-image" className="block text-sm font-medium text-tertiary">
-            Icono/Imagen del Logro<span className="ml-1">(obligatorio)</span>
+            Icono/Imagen del Logro
+            <span aria-hidden="true" className="ml-0.5">
+              *
+            </span>
+            <span className="sr-only"> (requerido)</span>
           </p>
           <ImageUploadSlot
             imageUrl={imageUrl || undefined}

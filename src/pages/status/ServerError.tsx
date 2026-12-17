@@ -6,7 +6,7 @@ export default function ServerError() {
     <StatusPage
       code="500"
       title="Ocurrió un error inesperado"
-      message="¡Ups! Algo salió mal. Esperá un toque y volvé a intentar."
+      message="¡Ups! Algo salió mal. Esperá un momento y volvé a intentar."
     />
   );
 }

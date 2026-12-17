@@ -86,7 +86,7 @@ export function VisualBoard({ images, onImageAdd, onImageEdit, onImageRemove, on
         Visual Board
       </h2>
       <p className="font-medium text-base text-tertiary/70 mb-6">
-        Agrega imágenes para inspirarte a alcanzar tus Metas.
+        Agregá imágenes para inspirarte a alcanzar tus Metas.
       </p>
 
       <div className="grid grid-cols-6 bg-white rounded-xl overflow-hidden shadow-sm">

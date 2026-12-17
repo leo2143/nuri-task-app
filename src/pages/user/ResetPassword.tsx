@@ -2,7 +2,13 @@ import { useState, useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { userService } from "../../services/userService";
 import { useAppNavigate, useField, useHttpError } from "../../hooks";
-import { Button, ButtonLink, Input, TramaHeader } from "../../components/ui";
+import {
+  Button,
+  ButtonLink,
+  Input,
+  RequiredFieldsNote,
+  TramaHeader,
+} from "../../components/ui";
 import Alert from "../../components/Alert";
 import Loading from "../../components/Loading";
 import {
@@ -233,6 +239,7 @@ export default function ResetPassword() {
             </div>
 
             <form onSubmit={onSubmit} className="space-y-5" method="post">
+              <RequiredFieldsNote darkMode />
               <Input
                 {...newPassword}
                 id="newPassword"
