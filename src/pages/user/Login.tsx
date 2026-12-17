@@ -6,7 +6,7 @@ import type { IAuthUser, ILoginUser } from "../../interfaces/IUser";
 import Alert from "../../components/Alert";
 import Loading from "../../components/Loading";
 import { useAppNavigate, useField, useHttpError, useAuthActions } from "../../hooks";
-import { Button, Input, RequiredFieldsNote, TramaHeader } from "../../components/ui";
+import { Button, Input, TramaHeader } from "../../components/ui";
 import { validateEmail, validatePassword } from "../../utils/validations";
 import GoogleIcon from "../../assets/icons/google.svg";
 
@@ -126,7 +126,6 @@ export default function Login() {
         </div>
 
         <form onSubmit={onSubmit} className="space-y-5 w-full" noValidate>
-          <RequiredFieldsNote darkMode />
           <Input
             {...email}
             id="email"

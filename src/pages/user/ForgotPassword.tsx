@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { userService } from "../../services/userService";
 import { useField, useHttpError } from "../../hooks";
-import { Button, Input, RequiredFieldsNote, TramaHeader } from "../../components/ui";
+import { Button, Input, TramaHeader } from "../../components/ui";
 import Alert from "../../components/Alert";
 import Loading from "../../components/Loading";
 import { validateEmail } from "../../utils/validations";
@@ -99,7 +99,6 @@ export default function ForgotPassword() {
 
         {!success ? (
           <form onSubmit={onSubmit} className="space-y-5" method="post">
-            <RequiredFieldsNote darkMode />
             <Input
               {...email}
               id="email"

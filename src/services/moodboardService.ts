@@ -8,7 +8,7 @@ import type {
 import { API_BASE_URL } from "../config/env";
 
 /**
- * Servicio para operaciones relacionadas con el Moodboard (Visual Board)
+ * Servicio para operaciones relacionadas con el Moodboard
  * Todas las rutas requieren token de autenticación (Bearer Token)
  */
 export const moodboardService = {

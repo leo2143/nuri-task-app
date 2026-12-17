@@ -81,7 +81,7 @@ export default function ButtonLink({
   return (
     <Link to={to} viewTransition className={linkClasses} aria-label={ariaLabel}>
       {icon && (
-        <img src={iconMap[icon]} alt={icon} className={linkImageClasses} />
+        <img src={iconMap[icon]} alt="" className={linkImageClasses} />
       )}
       {children}
     </Link>

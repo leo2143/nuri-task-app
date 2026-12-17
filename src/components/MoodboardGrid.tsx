@@ -18,7 +18,13 @@ const GRID_LAYOUT = [
   { position: 11, colSpan: 3 },
 ];
 
-interface VisualBoardProps {
+/**
+ * Arma el texto alternativo a partir de la posición del espacio. No se usa el nombre
+ * del archivo: no describe la imagen y puede exponer datos privados.
+ */
+const getMoodboardImageAlt = (position: number) => `Imagen ${position} del moodboard`;
+
+interface MoodboardGridProps {
   images: IMoodboardImage[];
   onImageAdd: (image: IMoodboardImage) => Promise<void>;
   onImageEdit?: (imageId: string, image: IMoodboardImage) => Promise<void>;
@@ -27,7 +33,7 @@ interface VisualBoardProps {
 }
 
 /** Tablero de imágenes del moodboard con espacios por posición para agregar, reemplazar y eliminar. */
-export function VisualBoard({ images, onImageAdd, onImageEdit, onImageRemove, onUploadError }: VisualBoardProps) {
+export function MoodboardGrid({ images, onImageAdd, onImageEdit, onImageRemove, onUploadError }: MoodboardGridProps) {
   const { upload } = useCloudinaryUpload();
   const [uploadingPosition, setUploadingPosition] = useState<number | null>(null);
   const [editingPosition, setEditingPosition] = useState<number | null>(null);
@@ -44,7 +50,7 @@ export function VisualBoard({ images, onImageAdd, onImageEdit, onImageRemove, on
       const result = await upload(file);
       await onImageAdd({
         imageUrl: result.secure_url,
-        imageAlt: file.name,
+        imageAlt: getMoodboardImageAlt(position),
         imagePositionNumber: position,
       });
     } catch (err) {
@@ -61,7 +67,7 @@ export function VisualBoard({ images, onImageAdd, onImageEdit, onImageRemove, on
       const result = await upload(file);
       await onImageEdit?.(imageId, {
         imageUrl: result.secure_url,
-        imageAlt: file.name,
+        imageAlt: getMoodboardImageAlt(position),
         imagePositionNumber: position,
       });
     } catch (err) {
@@ -81,9 +87,9 @@ export function VisualBoard({ images, onImageAdd, onImageEdit, onImageRemove, on
   };
 
   return (
-    <section aria-labelledby="visual-board-title">
-      <h2 id="visual-board-title" className="text-xl font-bold text-tertiary mb-2">
-        Visual Board
+    <section aria-labelledby="moodboard-title">
+      <h2 id="moodboard-title" className="text-xl font-bold text-tertiary mb-2">
+        Moodboard
       </h2>
       <p className="font-medium text-base text-tertiary/70 mb-6">
         Agregá imágenes para inspirarte a alcanzar tus Metas.
@@ -100,7 +106,7 @@ export function VisualBoard({ images, onImageAdd, onImageEdit, onImageRemove, on
             <ImageUploadSlot
               key={slot.position}
               imageUrl={image?.imageUrl}
-              imageAlt={image?.imageAlt}
+              imageAlt={getMoodboardImageAlt(slot.position)}
               onImageSelect={(file) => handleImageSelect(file, slot.position)}
               onImageEdit={
                 image?._id && onImageEdit

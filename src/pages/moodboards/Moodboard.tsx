@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { VisualBoard } from '../../components/VisualBoard';
+import { MoodboardGrid } from '../../components/MoodboardGrid';
 import type { IMoodboardImage } from '../../interfaces';
 import { moodboardService } from '../../services/moodboardService';
 import { offlineStorage } from '../../utils/offlineStorage';
@@ -107,7 +107,7 @@ export default function Moodboard() {
           <p className="mt-4 text-tertiary/70">Cargando moodboard...</p>
         </div>
       ) : (
-        <VisualBoard
+        <MoodboardGrid
           images={images}
           onImageAdd={handleImageAdd}
           onImageEdit={handleImageEdit}

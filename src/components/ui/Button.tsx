@@ -168,7 +168,7 @@ export default function Button({
       ) : (
         <>
           {icon && (
-            <img src={iconMap[icon]} alt={icon} className={linkImageClasses} />
+            <img src={iconMap[icon]} alt="" className={linkImageClasses} />
           )}
           {children}
         </>

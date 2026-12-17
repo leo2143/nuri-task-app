@@ -129,6 +129,11 @@ export default function GoalForm() {
         const data = await goalService.getGoalById(id!);
 
         if (cancelled) return;
+        // Una meta completada no se edita: se reabre desde su detalle
+        if (data?.status === "completed") {
+          navigate(`/goals/${id}`, { replace: true });
+          return;
+        }
         if (data) {
           setGoal(data);
           setTitle(data.title);
@@ -261,9 +266,7 @@ export default function GoalForm() {
           priority,
           dueDate: dueDate ? toCalendarDateIso(dueDate) : undefined,
         };
-        if (goal?.status !== "completed") {
-          updateData.status = status;
-        }
+        updateData.status = status;
         await goalService.updateGoal(id!, updateData);
         setModalMessage("¡Meta actualizada exitosamente!");
       } else {
@@ -381,7 +384,7 @@ export default function GoalForm() {
 
         {/* Estado (pausa/reanudar) y Prioridad. Completar no vive acá. */}
         <div className="grid grid-cols-2 gap-4">
-          {isEditMode && goal?.status !== "completed" && (
+          {isEditMode && (
             <Select
               id="status"
               name="status"
@@ -403,7 +406,7 @@ export default function GoalForm() {
             options={priorityOptions}
             required
             disabled={loading}
-            className={!isEditMode || goal?.status === "completed" ? "col-span-2" : ""}
+            className={!isEditMode ? "col-span-2" : ""}
           />
         </div>
         <div className="border-brand rounded-lg border" aria-hidden="true" />
