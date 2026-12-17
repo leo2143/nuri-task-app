@@ -28,8 +28,8 @@ export default function AdminCard({
   hasHover = true,
 }: AdminCardProps) {
   const cardClasses = `
-    relative overflow-hidden w-full ${bgColor} ${padding} ${shadow} rounded-lg text-center ${textColor}
-    shadow-lg shadow-tertiary-dark/25
+    relative flex flex-col items-center justify-center gap-1 overflow-hidden min-w-0 flex-1 ${bgColor} ${padding}
+    ${shadow ?? "shadow-lg shadow-tertiary-dark/25"} rounded-lg text-center text-sm font-bold ${textColor}
     ${hasHover ? "hover:scale-110 transition-all ease-linear" : ""}
   `.trim();
 

@@ -24,14 +24,14 @@ export default function AdminDashboard() {
     return <StateMessage itemName="las estadísticas" variant="error" />;
   }
   return (
-    <div className="flex flex-col gap-3 justify-center">
+    <div className="flex flex-col gap-4 justify-center">
       <div className="flex gap-6">
         <AdminCard
           to="/admin/users"
           bgColor="bg-primary"
           textColor="text-neutral"
           padding="p-10"
-          shadow="shadow-brand-glow"
+          shadow="shadow-brand-glow-lift"
           icon={{
             src: flower,
             alt: "flor decorativa",
@@ -46,7 +46,7 @@ export default function AdminDashboard() {
           bgColor="bg-secondary"
           textColor="text-neutral"
           padding="p-10"
-          shadow="shadow-brand-glow"
+          shadow="shadow-brand-glow-lift"
           icon={{
             src: flower,
             alt: "nenúfar decorativo",
