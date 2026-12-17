@@ -39,7 +39,7 @@ La experiencia está diseñada principalmente para smartphones. La interfaz es f
 
 - Logros del usuario, ordenados por nivel (básicos y premium).
 - Métricas con racha actual, mejor racha y progreso de logros (función premium).
-- Moodboard / visual board con imágenes del usuario, subidas a Cloudinary (función premium).
+- Moodboard con imágenes del usuario, subidas a Cloudinary (función premium).
 - Mensajes y notificaciones con la estética de Nuri (toasts de logros y metas completadas).
 
 ### Notificaciones

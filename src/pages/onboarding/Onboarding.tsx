@@ -41,7 +41,7 @@ const FEATURES = [
     imgClass: "w-[81px] h-[81px] object-contain",
   },
   {
-    title: "Diseñá tu Visual Board",
+    title: "Diseñá tu Moodboard",
     description: "Visualizá tus metas.",
     image: cardBoard,
     bg: "bg-secondary-dark",

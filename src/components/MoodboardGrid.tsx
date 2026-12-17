@@ -18,7 +18,7 @@ const GRID_LAYOUT = [
   { position: 11, colSpan: 3 },
 ];
 
-interface VisualBoardProps {
+interface MoodboardGridProps {
   images: IMoodboardImage[];
   onImageAdd: (image: IMoodboardImage) => Promise<void>;
   onImageEdit?: (imageId: string, image: IMoodboardImage) => Promise<void>;
@@ -27,7 +27,7 @@ interface VisualBoardProps {
 }
 
 /** Tablero de imágenes del moodboard con espacios por posición para agregar, reemplazar y eliminar. */
-export function VisualBoard({ images, onImageAdd, onImageEdit, onImageRemove, onUploadError }: VisualBoardProps) {
+export function MoodboardGrid({ images, onImageAdd, onImageEdit, onImageRemove, onUploadError }: MoodboardGridProps) {
   const { upload } = useCloudinaryUpload();
   const [uploadingPosition, setUploadingPosition] = useState<number | null>(null);
   const [editingPosition, setEditingPosition] = useState<number | null>(null);
@@ -81,9 +81,9 @@ export function VisualBoard({ images, onImageAdd, onImageEdit, onImageRemove, on
   };
 
   return (
-    <section aria-labelledby="visual-board-title">
-      <h2 id="visual-board-title" className="text-xl font-bold text-tertiary mb-2">
-        Visual Board
+    <section aria-labelledby="moodboard-title">
+      <h2 id="moodboard-title" className="text-xl font-bold text-tertiary mb-2">
+        Moodboard
       </h2>
       <p className="font-medium text-base text-tertiary/70 mb-6">
         Agregá imágenes para inspirarte a alcanzar tus Metas.
