@@ -33,7 +33,7 @@ export default function MenuNavItem({
   const hoverStyle = whitHover
     ? " hover:bg-brand hover:text-neutral transition-colors duration-200"
     : "";
-  const labelStyle = whitelabel ? "block" : "hidden";
+  const labelStyle = whitelabel ? "block" : "sr-only";
   return (
     <NavLink to={to} end={end} viewTransition>
       {({ isActive }) => {
@@ -44,12 +44,12 @@ export default function MenuNavItem({
           >
             <IconWrapper
               src={icon}
-              alt={label || "label del ícono"}
+              alt=""
               className={`${showActive ? "hidden" : "group-hover:hidden"} transition-all ${iconClass}`}
             />
             <IconWrapper
               src={iconHover}
-              alt={label || "label del ícono"}
+              alt=""
               className={`${showActive ? "block" : "hidden group-hover:block"} transition-all ${iconClass}`}
             />
             <span className={labelStyle}>{label}</span>
