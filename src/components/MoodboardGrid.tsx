@@ -18,6 +18,12 @@ const GRID_LAYOUT = [
   { position: 11, colSpan: 3 },
 ];
 
+/**
+ * Arma el texto alternativo a partir de la posición del espacio. No se usa el nombre
+ * del archivo: no describe la imagen y puede exponer datos privados.
+ */
+const getMoodboardImageAlt = (position: number) => `Imagen ${position} del moodboard`;
+
 interface MoodboardGridProps {
   images: IMoodboardImage[];
   onImageAdd: (image: IMoodboardImage) => Promise<void>;
@@ -44,7 +50,7 @@ export function MoodboardGrid({ images, onImageAdd, onImageEdit, onImageRemove, 
       const result = await upload(file);
       await onImageAdd({
         imageUrl: result.secure_url,
-        imageAlt: file.name,
+        imageAlt: getMoodboardImageAlt(position),
         imagePositionNumber: position,
       });
     } catch (err) {
@@ -61,7 +67,7 @@ export function MoodboardGrid({ images, onImageAdd, onImageEdit, onImageRemove, 
       const result = await upload(file);
       await onImageEdit?.(imageId, {
         imageUrl: result.secure_url,
-        imageAlt: file.name,
+        imageAlt: getMoodboardImageAlt(position),
         imagePositionNumber: position,
       });
     } catch (err) {
@@ -100,7 +106,7 @@ export function MoodboardGrid({ images, onImageAdd, onImageEdit, onImageRemove, 
             <ImageUploadSlot
               key={slot.position}
               imageUrl={image?.imageUrl}
-              imageAlt={image?.imageAlt}
+              imageAlt={getMoodboardImageAlt(slot.position)}
               onImageSelect={(file) => handleImageSelect(file, slot.position)}
               onImageEdit={
                 image?._id && onImageEdit
