@@ -52,11 +52,18 @@ function withTrailingPeriod(text: string): string {
  * Mensaje del diálogo de reapertura. Si el padre directo también está
  * completado, se reabre en cascada y el texto lo nombra.
  */
-function buildReopenMessage(parentTitle: string | null) {
+/** Para qué se pide reabrir la meta: sumarle hijos o editarla. */
+type ReopenIntent = "addChild" | "edit";
+
+function buildReopenMessage(parentTitle: string | null, intent: ReopenIntent) {
   const cascade = parentTitle
     ? ` Como es parte de “${parentTitle}”, esa meta también se reabre.`
     : "";
-  return `Tu meta vuelve a estar activa, vas a poder sumar tareas y submetas.${cascade}`;
+  const outcome =
+    intent === "edit"
+      ? "vas a poder editarla"
+      : "vas a poder sumar tareas y submetas";
+  return `Tu meta vuelve a estar activa, ${outcome}.${cascade}`;
 }
 
 /** Detalle de una meta con su progreso, tareas y submetas, y acciones de pausar, cerrar, reabrir, editar y eliminar. */
@@ -86,6 +93,7 @@ export default function GoalDetail() {
   const [errorModalMessage, setErrorModalMessage] = useState("");
   const [isReopenModalOpen, setIsReopenModalOpen] = useState(false);
   const [isReopening, setIsReopening] = useState(false);
+  const [reopenIntent, setReopenIntent] = useState<ReopenIntent>("addChild");
   const [reopenParentTitle, setReopenParentTitle] = useState<string | null>(
     null,
   );
@@ -385,13 +393,14 @@ export default function GoalDetail() {
   };
 
   /**
-   * En una meta completada, "+" y "Agregar SubMeta" piden reabrirla primero.
+   * En una meta completada, "+", "Agregar SubMeta" y editar piden reabrirla primero.
    * Solo se nombra el padre directo, y solo si también está completado.
    */
-  const handleRequestReopen = async () => {
+  const handleRequestReopen = async (intent: ReopenIntent = "addChild") => {
     if (!goal || isPreparingReopenRef.current) return;
     isPreparingReopenRef.current = true;
     try {
+      setReopenIntent(intent);
       setReopenParentTitle(null);
       const parentId =
         typeof goal.parentGoalId === "string"
@@ -414,7 +423,7 @@ export default function GoalDetail() {
     }
   };
 
-  /** Reabre la meta completada y recarga sus datos. */
+  /** Reabre la meta completada y recarga sus datos; si se pidió para editar, abre el formulario. */
   const handleConfirmReopen = async () => {
     if (!goal?._id) return;
     setIsReopening(true);
@@ -424,6 +433,10 @@ export default function GoalDetail() {
         prev ? { ...prev, ...reopenedGoal } : reopenedGoal,
       );
       setIsReopenModalOpen(false);
+      if (reopenIntent === "edit") {
+        navigate(`/goals/${goal._id}/edit`);
+        return;
+      }
       await refreshGoal();
     } catch (error) {
       setIsReopenModalOpen(false);
@@ -510,6 +523,14 @@ export default function GoalDetail() {
       className="block size-[30px]"
     />
   );
+  const editIcon = (
+    <img
+      src={lapiz}
+      alt=""
+      aria-hidden="true"
+      className="w-5 h-5 shrink-0 invert brightness-0"
+    />
+  );
   const createChildClassName =
     "flex size-[30px] items-center justify-center hover:opacity-80 transition-opacity";
   const createChildAction = isGoalCompleted ? (
@@ -537,18 +558,24 @@ export default function GoalDetail() {
         <div className="flex items-center justify-between gap-3">
           <StatusBadge status={goal.status} showLock />
           <div className="flex items-center gap-3 shrink-0">
-            <Link
-              to={`/goals/${goal._id}/edit`}
-              className="p-2 hover:bg-white/10 rounded-lg transition-colors"
-              aria-label="Editar meta"
-            >
-              <img
-                src={lapiz}
-                alt=""
-                aria-hidden="true"
-                className="w-5 h-5 shrink-0 invert brightness-0"
-              />
-            </Link>
+            {isGoalCompleted ? (
+              <button
+                type="button"
+                onClick={() => void handleRequestReopen("edit")}
+                className="p-2 hover:bg-white/10 rounded-lg transition-colors"
+                aria-label="Editar meta"
+              >
+                {editIcon}
+              </button>
+            ) : (
+              <Link
+                to={`/goals/${goal._id}/edit`}
+                className="p-2 hover:bg-white/10 rounded-lg transition-colors"
+                aria-label="Editar meta"
+              >
+                {editIcon}
+              </Link>
+            )}
             <button
               type="button"
               onClick={() => setIsDeleteModalOpen(true)}
@@ -755,7 +782,7 @@ export default function GoalDetail() {
         onClose={() => setIsReopenModalOpen(false)}
         onConfirm={() => void handleConfirmReopen()}
         title="¿La reabrimos?"
-        message={buildReopenMessage(reopenParentTitle)}
+        message={buildReopenMessage(reopenParentTitle, reopenIntent)}
         confirmText="Reabrir"
         cancelText="Ahora no"
         variant="reopen"
