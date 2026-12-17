@@ -9,6 +9,7 @@ import {
   GoalCard,
   StatusBadge,
   TabGroup,
+  Spinner,
 } from "../../components/ui";
 import type {
   IGoal,
@@ -435,6 +436,10 @@ export default function GoalDetail() {
   };
 
   const showCloseCta = canCloseGoal(goal);
+  const isTabFirstLoading =
+    activeTab === "tasks"
+      ? loadingTasks && isFirstLoadTasks
+      : loadingSubGoals && isFirstLoadSubGoals;
 
   /** Elimina la meta y vuelve al listado. */
   const handleDeleteGoal = async () => {
@@ -664,7 +669,14 @@ export default function GoalDetail() {
           onTabChange={(tabId) => setActiveTab(tabId as TabType)}
         />
 
-        {activeTab === "tasks" && (
+        {/* Primera carga de una pestaña: spinner en el lugar de la lista, no el loader de pantalla completa */}
+        {isTabFirstLoading && (
+          <div className="flex justify-center py-10">
+            <Spinner size="lg" />
+          </div>
+        )}
+
+        {activeTab === "tasks" && !isTabFirstLoading && (
           <FilterableList
             data={filteredTasks}
             loading={loadingTasks}
@@ -683,7 +695,7 @@ export default function GoalDetail() {
           />
         )}
 
-        {activeTab === "subgoals" && (
+        {activeTab === "subgoals" && !isTabFirstLoading && (
           <FilterableList
             data={filteredSubGoals}
             loading={loadingSubGoals}
