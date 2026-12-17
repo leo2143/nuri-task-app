@@ -6,6 +6,7 @@ import {
   ConfirmModal,
   CustomCheckbox,
   Input,
+  RequiredFieldsNote,
   Select,
   TextArea,
 } from "../../../components/ui";
@@ -67,8 +68,8 @@ export default function AdminAchievementForm() {
 
   const pageTitle = isEditMode ? "Editar Logro" : "Crear Nuevo Logro";
   const pageDescription = isEditMode
-    ? "Modifica los campos que desees actualizar"
-    : "Completa los campos para agregar un nuevo logro";
+    ? "Modificá los campos que desees actualizar"
+    : "Completá los campos para agregar un nuevo logro";
   const submitButtonText = isEditMode ? "Guardar Cambios" : "Crear Logro";
   const loadingButtonText = isEditMode ? "Guardando..." : "Creando...";
 
@@ -160,6 +161,7 @@ export default function AdminAchievementForm() {
   const [titleError, setTitleError] = useState("");
   const [descriptionError, setDescriptionError] = useState("");
   const [targetCountError, setTargetCountError] = useState("");
+  const [imageError, setImageError] = useState("");
 
   // Cargar el catálogo de eventos y condiciones
   useEffect(() => {
@@ -286,10 +288,12 @@ export default function AdminAchievementForm() {
       title: validateTitle(title),
       description: validateDescription(description),
       targetCount: validateTargetCount(targetCount),
+      image: imageUrl ? "" : "Sumale una imagen al logro así se luce cuando lo ganen",
     };
     setTitleError(errors.title);
     setDescriptionError(errors.description);
     setTargetCountError(errors.targetCount);
+    setImageError(errors.image);
     if (Object.values(errors).some(Boolean)) return;
 
     if (isEditMode && changesProgressMeaning) {
@@ -415,6 +419,7 @@ export default function AdminAchievementForm() {
     try {
       const result = await upload(file);
       setImageUrl(result.secure_url);
+      setImageError("");
     } catch (error) {
       console.error("Error uploading achievement image:", error);
       setModalMessage(getImageErrorMessage(error));
@@ -451,6 +456,8 @@ export default function AdminAchievementForm() {
         method="post"
         noValidate
       >
+        <RequiredFieldsNote />
+
         {/* Título */}
         <Input
           type="text"
@@ -464,7 +471,6 @@ export default function AdminAchievementForm() {
           required
           disabled={loading}
           error={titleError}
-          helperText="Campo obligatorio"
         />
 
         <TextArea
@@ -472,7 +478,7 @@ export default function AdminAchievementForm() {
           name="description"
           label="Descripción"
           rows={4}
-          placeholder="Describe el logro..."
+          placeholder="Describí el logro..."
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           onBlur={handleDescriptionBlur}
@@ -610,6 +616,10 @@ export default function AdminAchievementForm() {
         <div className="space-y-2">
           <p id="admin-achievement-image" className="block text-sm font-medium text-tertiary">
             Icono/Imagen del Logro
+            <span aria-hidden="true" className="ml-0.5">
+              *
+            </span>
+            <span className="sr-only"> (requerido)</span>
           </p>
           <ImageUploadSlot
             imageUrl={imageUrl || undefined}
@@ -624,6 +634,11 @@ export default function AdminAchievementForm() {
           <p className="text-xs text-gray-500 text-center">
             Imagen o icono que representa el logro
           </p>
+          {imageError && (
+            <p role="alert" className="text-xs text-red-500 font-medium text-center">
+              {imageError}
+            </p>
+          )}
         </div>
 
         <div className="flex items-center gap-3">

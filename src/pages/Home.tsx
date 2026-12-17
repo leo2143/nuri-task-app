@@ -171,7 +171,7 @@ export default function Home() {
               {user?.name ?? ""},
             </h2>
             <h2 className="font-bold text-2xl font-body text-tertiary leading-tight pl-5">
-              ¡Tú Puedes!
+              ¡Vos Podés!
             </h2>
           </div>
           <img

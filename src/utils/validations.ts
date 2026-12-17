@@ -15,7 +15,8 @@ const validateRequired = (
   fieldName: string = "Este campo",
 ): string | null => {
   if (!value.trim()) {
-    return `${fieldName} no puede estar vacío`;
+    const field = fieldName.charAt(0).toLowerCase() + fieldName.slice(1);
+    return `Completá ${field} para continuar`;
   }
   return null;
 };

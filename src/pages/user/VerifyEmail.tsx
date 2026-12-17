@@ -90,7 +90,7 @@ export default function VerifyEmail() {
                 Este enlace ya no es válido
               </h1>
               <p className="text-neutral/80 font-body text-center text-sm">
-                El enlace de verificación expiró o ya fue usado. Son válidos por
+                El enlace de verificación expiró o ya fue usado. Es válido por
                 1 hora. Pedí uno nuevo e intentá otra vez.
               </p>
             </div>

@@ -5,7 +5,7 @@ import {
   home,
   homeBrown,
   heart,
-  heartBlue,
+  heartBrown,
   metricBrown,
   metrics,
 } from "../assets/svg-icons";
@@ -19,7 +19,7 @@ const items: FooterNavItem[] = [
   {
     to: "/moodboard",
     icon: heart,
-    iconHover: heartBlue,
+    iconHover: heartBrown,
     label: "Favoritos",
     iconClass: " w-8 h-8",
   },

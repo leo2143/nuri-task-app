@@ -59,7 +59,7 @@ export default function SubscriptionCallback() {
       <section className="flex flex-col items-center justify-center gap-6 text-center">
         <Loading />
         <p className="text-sm text-gray-600 font-body">
-          Estamos verificando tu pago con MercadoPago...
+          Estamos verificando tu pago con Mercado Pago...
         </p>
       </section>
     );
@@ -74,11 +74,11 @@ export default function SubscriptionCallback() {
           className="w-32 h-32"
         />
         <h2 className="font-heading font-bold text-tertiary text-xl">
-          Tu pago esta siendo procesado
+          Tu pago está siendo procesado
         </h2>
         <p className="text-gray-700 text-sm max-w-sm font-body">
-          MercadoPago puede tardar unos minutos en confirmar el pago. Una vez
-          confirmado, las funcionalidades premium se activaran automaticamente.
+          Mercado Pago puede tardar unos minutos en confirmar el pago. Una vez
+          confirmado, las funcionalidades premium se activarán automáticamente.
         </p>
         <div className="flex flex-col gap-3 w-full max-w-xs">
           <ButtonLink to="/" variant="primary" fullWidth>

@@ -15,8 +15,8 @@ export default function SubscriptionSuccess() {
         ¡Bienvenido a Premium!
       </h2>
       <p className="text-gray-700 text-sm max-w-sm">
-        Tu suscripcion fue activada correctamente. Ahora tenes acceso a todas
-        las funcionalidades: moodboard, metricas completas, logros avanzados y
+        Tu suscripción fue activada correctamente. Ahora tenés acceso a todas
+        las funcionalidades: moodboard, métricas completas, logros avanzados y
         metas ilimitadas.
       </p>
 

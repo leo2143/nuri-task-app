@@ -6,7 +6,7 @@ import type { IAuthUser, ILoginUser } from "../../interfaces/IUser";
 import Alert from "../../components/Alert";
 import Loading from "../../components/Loading";
 import { useAppNavigate, useField, useHttpError, useAuthActions } from "../../hooks";
-import { Button, Input, TramaHeader } from "../../components/ui";
+import { Button, Input, RequiredFieldsNote, TramaHeader } from "../../components/ui";
 import { validateEmail, validatePassword } from "../../utils/validations";
 import GoogleIcon from "../../assets/icons/google.svg";
 
@@ -121,11 +121,12 @@ export default function Login() {
             Iniciar Sesión
           </h1>
           <p className="text-neutral font-bold text-sm">
-            Ingresa tus credenciales para acceder a tu cuenta
+            Ingresá tus credenciales para acceder a tu cuenta
           </p>
         </div>
 
         <form onSubmit={onSubmit} className="space-y-5 w-full" noValidate>
+          <RequiredFieldsNote darkMode />
           <Input
             {...email}
             id="email"
@@ -185,12 +186,12 @@ export default function Login() {
 
         <div className="text-center mt-6">
           <p className="text-neutral font-bold text-sm">
-            ¿No tienes una cuenta?{" "}
+            ¿No tenés una cuenta?{" "}
             <Link
               to="/register"
               className="text-primary text-sm font-bold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary/50 rounded px-1"
             >
-              Créala aquí
+              Creala aquí
             </Link>
           </p>
         </div>
@@ -201,7 +202,7 @@ export default function Login() {
             aria-hidden="true"
           />
           <p className="text-neutral font-bold font-body text-sm">
-            O continúa con
+            O continuá con
           </p>
           <hr
             className="flex-1 h-1 m-0 border-0 bg-primary rounded"

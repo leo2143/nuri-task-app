@@ -48,7 +48,7 @@ export default function AdminUser() {
           <p className="text-tertiary/70 text-sm truncate">{user.email}</p>
           <span className="text-tertiary/50 text-xs">
             {user.isAdmin ? "Admin" : "Usuario"} • Suscripto:{" "}
-            {user.subscription?.isActive ? "Si" : "No"}
+            {user.subscription?.isActive ? "Sí" : "No"}
           </span>
         </div>
       </div>

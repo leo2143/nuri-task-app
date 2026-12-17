@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { userService } from "../../services/userService";
 import { useField, useHttpError } from "../../hooks";
-import { Button, Input, TramaHeader } from "../../components/ui";
+import { Button, Input, RequiredFieldsNote, TramaHeader } from "../../components/ui";
 import Alert from "../../components/Alert";
 import Loading from "../../components/Loading";
 import { validateEmail } from "../../utils/validations";
@@ -92,25 +92,26 @@ export default function ForgotPassword() {
             Recuperar Contraseña
           </h1>
           <p className="text-neutral font-bold text-sm">
-            Ingresa tu email para recibir las instrucciones para recuperar tu
+            Ingresá tu email para recibir las instrucciones para recuperar tu
             contraseña
           </p>
         </div>
 
         {!success ? (
           <form onSubmit={onSubmit} className="space-y-5" method="post">
+            <RequiredFieldsNote darkMode />
             <Input
               {...email}
               id="email"
               name="email"
-              label="Correo electronico"
+              label="Correo electrónico"
               placeholder="juanperez@email.com"
               required
               autoComplete="email"
               disabled={loading}
               error={emailError}
               onBlur={handleEmailBlur}
-              helperText="Ingresa el email con que te registraste"
+              helperText="Ingresá el email con el que te registraste"
               darkMode
             />
 
@@ -133,12 +134,12 @@ export default function ForgotPassword() {
 
             <div className="text-center mt-4">
               <p className="text-neutral font-bold text-sm">
-                ¿Ya tienes una cuenta?{" "}
+                ¿Ya tenés una cuenta?{" "}
                 <Link
                   to="/login"
                   className="text-primary text-sm font-bold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary/50 rounded px-1"
                 >
-                  Inicia sesión aquí
+                  Iniciá sesión aquí
                 </Link>
               </p>
             </div>
@@ -171,11 +172,11 @@ export default function ForgotPassword() {
 
               <div className="bg-neutral/10 border border-neutral/30 p-4 rounded-lg flex flex-col gap-2">
                 <h3 className="font-heading font-semibold text-neutral">
-                  📬 Revisa tu bandeja de entrada
+                  📬 Revisá tu bandeja de entrada
                 </h3>
                 <ul className="font-body text-sm text-neutral/80 space-y-1 list-disc list-inside">
                   <li>El email puede tardar unos minutos en llegar</li>
-                  <li>Revisa tu carpeta de spam o correo no deseado</li>
+                  <li>Revisá tu carpeta de spam o correo no deseado</li>
                   <li>El enlace es válido por 1 hora</li>
                 </ul>
               </div>

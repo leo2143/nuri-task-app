@@ -8,6 +8,7 @@ import {
   TextArea,
   ConfirmModal,
   GoalCard,
+  RequiredFieldsNote,
 } from "../../components/ui";
 import type {
   ICreateGoal,
@@ -53,8 +54,8 @@ export default function GoalForm() {
   const pageTitle = isEditMode
     ? "Editar tu meta"
     : parentGoalId
-      ? "Crea una meta asociada"
-      : "Crea tu meta";
+      ? "Creá una meta asociada"
+      : "Creá tu meta";
 
   // Estados del formulario
   const [title, setTitle] = useState("");
@@ -330,6 +331,8 @@ export default function GoalForm() {
           </>
         )}
 
+        <RequiredFieldsNote />
+
         {/* Título */}
         <Input
           type="text"
@@ -351,7 +354,7 @@ export default function GoalForm() {
           id="description"
           name="description"
           label="Contame un poco más"
-          placeholder="Quiero avanzar en mi carrera profesional"
+          placeholder="Una web con mis mejores proyectos y mi experiencia"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           onBlur={handleDescriptionBlur}
@@ -386,6 +389,7 @@ export default function GoalForm() {
               value={status === "completed" ? "active" : status}
               onChange={(e) => setStatus(e.target.value as GoalStatus)}
               options={statusOptions}
+              required
               disabled={loading}
             />
           )}
@@ -397,6 +401,7 @@ export default function GoalForm() {
             value={priority}
             onChange={(e) => setPriority(e.target.value as GoalPriority)}
             options={priorityOptions}
+            required
             disabled={loading}
             className={!isEditMode || goal?.status === "completed" ? "col-span-2" : ""}
           />

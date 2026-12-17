@@ -47,6 +47,7 @@ export default {
       },
       boxShadow: {
         "brand-glow": "0 0 5px 0 #75BDC9",
+        "brand-glow-lift": "0 10px 15px -3px #311F1840, 0 0 5px 0 #75BDC9",
         "brand-achievement": "0 4px 15px 0 #75BDC9",
         "toast-achievement": "0 0 8px #F2C8798C, 0 8px 20px rgba(58, 37, 29, 0.12)",
         "toast-goal": "0 0 8px #75BDC98C, 0 8px 20px rgba(58, 37, 29, 0.12)",
