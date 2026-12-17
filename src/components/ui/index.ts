@@ -1,6 +1,7 @@
 export { default as Button } from "./Button";
 export { default as ButtonLink } from "./ButtonLink";
 export { default as AdminCard } from "./AdminCard";
+export { default as StatCard } from "./StatCard";
 export { default as Input } from "./Input";
 export { default as InputFilter } from "./InputFilter";
 export { default as Badge } from "./Badge";
