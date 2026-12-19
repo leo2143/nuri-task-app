@@ -53,3 +53,4 @@ export { default as flowerCutRight } from "./flower-cut-right.svg";
 export { default as checkGreen } from "./check-green.svg";
 export { default as alert } from "./alert.svg";
 export { default as crown } from "./crown.svg";
+export { default as crownAvatar } from "./crown-avatar.svg";
