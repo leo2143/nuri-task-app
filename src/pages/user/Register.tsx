@@ -19,6 +19,7 @@ import {
   validatePassword,
   validateConfirmPassword,
 } from "../../utils/validations";
+import { USER_NAME_MAX_LENGTH } from "../../utils/userName";
 /** Formulario de registro de usuario. */
 export default function Register() {
   const navigate = useAppNavigate();
@@ -176,10 +177,12 @@ export default function Register() {
             {...name}
             id="name"
             name="name"
-            label="Nombre Completo"
-            placeholder="José Duarte"
+            label="¿Cómo te gustaría que te llamemos?"
+            placeholder="José"
             required
-            autoComplete="name"
+            autoComplete="given-name"
+            maxLength={USER_NAME_MAX_LENGTH}
+            helperText={`Máximo ${USER_NAME_MAX_LENGTH} caracteres`}
             disabled={loading}
             error={nameError}
             onBlur={handleNameBlur}

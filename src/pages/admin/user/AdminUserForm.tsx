@@ -18,6 +18,7 @@ import {
   validateEmail,
   validatePassword,
 } from "../../../utils/validations";
+import { USER_NAME_MAX_LENGTH } from "../../../utils/userName";
 
 /** Formulario de administración para crear o editar un usuario. */
 export default function AdminUserForm() {
@@ -307,8 +308,9 @@ export default function AdminUserForm() {
           type="text"
           id="name"
           name="name"
-          label="Nombre Completo"
-          placeholder="Ej: Juan Pérez"
+          label="Nombre"
+          placeholder="Ej: Juan"
+          maxLength={isEditMode ? undefined : USER_NAME_MAX_LENGTH}
           value={name}
           onChange={(e) => setName(e.target.value)}
           onBlur={handleNameBlur}
