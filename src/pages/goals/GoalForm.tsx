@@ -50,6 +50,7 @@ export default function GoalForm() {
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
   const [isErrorModalOpen, setIsErrorModalOpen] = useState(false);
   const [modalMessage, setModalMessage] = useState("");
+  const [createdGoalId, setCreatedGoalId] = useState<string | null>(null);
 
   const pageTitle = isEditMode
     ? "Editar tu meta"
@@ -222,7 +223,13 @@ export default function GoalForm() {
   // Handlers para modales
   const handleSuccessModalClose = () => {
     setIsSuccessModalOpen(false);
-    navigate(parentGoalId ? `/goals/${parentGoalId}` : "/goals");
+    if (parentGoalId) {
+      navigate(`/goals/${parentGoalId}`);
+      return;
+    }
+    // Reemplaza el formulario en el historial para que "atrás" no vuelva a él
+    const savedGoalId = id ?? createdGoalId;
+    navigate(savedGoalId ? `/goals/${savedGoalId}` : "/goals", { replace: true });
   };
 
   const handleErrorModalClose = () => {
@@ -279,7 +286,8 @@ export default function GoalForm() {
           dueDate: dueDate ? toCalendarDateIso(dueDate) : undefined,
           ...(parentGoalId ? { parentGoalId } : {}),
         };
-        await goalService.createGoal(createData);
+        const createdGoal = await goalService.createGoal(createData);
+        setCreatedGoalId(createdGoal._id ?? null);
         setModalMessage("¡Meta creada exitosamente!");
 
         // Limpiar formulario
