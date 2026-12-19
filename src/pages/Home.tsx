@@ -13,6 +13,7 @@ import TabGroup from "../components/ui/TabGroup";
 import { goalService } from "../services/goalService";
 import { todoservice } from "../services/todoService";
 import { useAuth, useNotifications, useToastActions } from "../hooks";
+import { getGreetingName } from "../utils/userName";
 import type { IGoal, ITodo } from "../interfaces";
 
 /** Pantalla de inicio con saludo, aviso para activar notificaciones push y pestañas de metas y tareas recientes. */
@@ -168,7 +169,7 @@ export default function Home() {
         <div className="flex justify-center gap-4 relative z-10">
           <div className="flex flex-col justify-center">
             <h2 className="font-bold text-2xl font-body text-tertiary leading-tight pl-5">
-              {user?.name ?? ""},
+              {getGreetingName(user?.name)},
             </h2>
             <h2 className="font-bold text-2xl font-body text-tertiary leading-tight pl-5">
               ¡Vos Podés!
