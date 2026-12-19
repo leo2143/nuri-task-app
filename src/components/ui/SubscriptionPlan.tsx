@@ -68,7 +68,7 @@ export default function SubscriptionPlan({
             src={nuriPatas}
             alt=""
             aria-hidden="true"
-            className=" h-auto mx-auto relative z-30 -top-[9.8rem]"
+            className=" h-auto mx-auto relative z-[29] -top-[9.8rem]"
           />
         </div>
         <article className="relative z-10 rounded-2xl bg-secondary p-6 pt-8 text-left">
