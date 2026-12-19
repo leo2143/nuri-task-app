@@ -6,7 +6,6 @@ import {
   Button,
   ButtonLink,
   Input,
-  RequiredFieldsNote,
   TramaHeader,
 } from "../../components/ui";
 import Alert from "../../components/Alert";
@@ -239,7 +238,6 @@ export default function ResetPassword() {
             </div>
 
             <form onSubmit={onSubmit} className="space-y-5" method="post">
-              <RequiredFieldsNote darkMode />
               <Input
                 {...newPassword}
                 id="newPassword"
