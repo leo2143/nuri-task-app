@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { Outlet } from "react-router-dom";
-import { useAuthState, useAuthActions, useAppNavigate } from "../hooks";
-import { subscriptionService } from "../services/subscriptionService";
+import { useAuthState, useAppNavigate } from "../hooks";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import OfflineBanner from "./OfflineBanner";
@@ -10,22 +9,18 @@ import { ToastHost } from "./ui";
 /** Layout de las rutas autenticadas con barra superior, inferior, avisos y toasts. */
 export default function ProtectedLayout() {
   const { user } = useAuthState();
-  const { markWelcomeSeen } = useAuthActions();
   const navigate = useAppNavigate();
   const welcomePending =
     !!user?.subscription?.welcomePending &&
     !!user.emailVerified &&
     !!user.onboardingCompleted;
 
-  // Lleva a la bienvenida Premium una sola vez por sesion, sin importar por donde volvio el usuario
+  // Lleva a la bienvenida Premium pendiente, sin importar por donde volvio el usuario
   useEffect(() => {
-    if (!welcomePending || !markWelcomeSeen()) return;
+    if (!welcomePending) return;
 
-    subscriptionService.acknowledgeWelcome().catch((error) => {
-      console.error("Error al confirmar bienvenida Premium:", error);
-    });
     navigate("/subscription/success", { replace: true });
-  }, [welcomePending, markWelcomeSeen, navigate]);
+  }, [welcomePending, navigate]);
 
   return (
     <div className="min-h-screen flex flex-col bg-neutral">

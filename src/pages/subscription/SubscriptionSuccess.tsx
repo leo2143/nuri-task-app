@@ -1,8 +1,29 @@
+import { useEffect, useState } from "react";
+import { Navigate } from "react-router-dom";
 import { ButtonLink } from "../../components/ui";
+import { useAuthActions, useAuthState } from "../../hooks";
+import { subscriptionService } from "../../services/subscriptionService";
 import nuriTaskIcon from "../../assets/ilustrations/nuri-task-icon.svg";
 
-/** Pantalla de confirmación de la suscripción activada. */
+/** Pantalla de confirmación de la suscripción activada; se muestra una sola vez por activación y, si no está pendiente, redirige a la suscripción. */
 export default function SubscriptionSuccess() {
+  const { user } = useAuthState();
+  const { markWelcomeSeen } = useAuthActions();
+  // Conserva el valor inicial: al marcarla como vista, welcomePending pasa a false
+  const [showWelcome] = useState(() => !!user?.subscription?.welcomePending);
+
+  useEffect(() => {
+    if (!showWelcome || !markWelcomeSeen()) return;
+
+    subscriptionService.acknowledgeWelcome().catch((error) => {
+      console.error("Error al confirmar bienvenida Premium:", error);
+    });
+  }, [showWelcome, markWelcomeSeen]);
+
+  if (!showWelcome) {
+    return <Navigate to="/subscription" replace />;
+  }
+
   return (
     <section className="flex flex-col items-center justify-center gap-6 text-center">
       <img
