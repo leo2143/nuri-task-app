@@ -110,8 +110,9 @@ export default function Input({
       ? "focus:ring-2 focus:ring-[#3C6973]"
       : "focus:ring-2 focus:ring-primary/50";
 
+  // Evita que en iOS el input de fecha desborde la pantalla
   const dateFieldStyles = isDate
-    ? "pl-11 pr-10 cursor-pointer [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-0 [&::-webkit-calendar-picker-indicator]:h-full [&::-webkit-calendar-picker-indicator]:w-full [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-0"
+    ? "pl-11 pr-10 cursor-pointer appearance-none min-w-0 min-h-[3rem] [&::-webkit-date-and-time-value]:text-left [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-0 [&::-webkit-calendar-picker-indicator]:h-full [&::-webkit-calendar-picker-indicator]:w-full [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-0"
     : "";
 
   // Oculta el ojo nativo de Edge para no duplicar el botón propio
