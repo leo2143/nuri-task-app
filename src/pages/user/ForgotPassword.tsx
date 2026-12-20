@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { userService } from "../../services/userService";
-import { useField, useHttpError } from "../../hooks";
+import { useBodyBackground, useField, useHttpError } from "../../hooks";
 import { Button, Input, TramaHeader } from "../../components/ui";
 import Alert from "../../components/Alert";
 import Loading from "../../components/Loading";
@@ -9,6 +9,7 @@ import { validateEmail } from "../../utils/validations";
 
 /** Formulario para solicitar el email de recuperación de contraseña. */
 export default function ForgotPassword() {
+  useBodyBackground("bg-secondary");
   // Hook para manejar errores HTTP
   const { error, errorMessage, handleError, clearError } = useHttpError();
 

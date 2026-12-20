@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { userService } from "../../services/userService";
-import { useAppNavigate, useField, useHttpError } from "../../hooks";
+import { useAppNavigate, useBodyBackground, useField, useHttpError } from "../../hooks";
 import {
   Button,
   ButtonLink,
@@ -18,6 +18,7 @@ import { nuriAlegreOjos, nuriError } from "../../assets/ilustrations";
 
 /** Formulario para establecer una contraseña nueva con el token recibido por email. */
 export default function ResetPassword() {
+  useBodyBackground("bg-secondary");
   const [searchParams] = useSearchParams();
   const navigate = useAppNavigate();
   const token = searchParams.get("token");

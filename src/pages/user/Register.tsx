@@ -8,6 +8,7 @@ import Loading from "../../components/Loading";
 import {
   useAppNavigate,
   useAuthActions,
+  useBodyBackground,
   useField,
   useHttpError,
 } from "../../hooks";
@@ -22,6 +23,7 @@ import {
 import { USER_NAME_MAX_LENGTH } from "../../utils/userName";
 /** Formulario de registro de usuario. */
 export default function Register() {
+  useBodyBackground("bg-secondary");
   const navigate = useAppNavigate();
   const { login: authLogin } = useAuthActions();
 
