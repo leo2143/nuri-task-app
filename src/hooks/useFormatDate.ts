@@ -1,6 +1,6 @@
 import { useMemo } from "react";
-import { formatMediumDate } from "../utils/formatDateInZone";
-import type { DateKind } from "../utils/formatDateInZone";
+import { formatDate } from "../utils/formatDateInZone";
+import type { DateKind, DateStyle } from "../utils/formatDateInZone";
 
 /**
  * Resultado del hook useFormatDate
@@ -16,6 +16,7 @@ export interface FormattedDateResult {
  *
  * Por defecto la fecha es un instante (createdAt, completedAt) y se muestra en la zona horaria de la app (ART).
  * Para una fecha de calendario (dueDate) pasá `{ kind: "calendarDate" }`: se muestra el día guardado, sin corrimiento.
+ * Para mostrarla solo con números ("01/01/2024") pasá `{ style: "numeric" }`.
  *
  * @example
  * const { formatted, iso, isValid } = useFormatDate(task.createdAt);
@@ -26,7 +27,10 @@ export interface FormattedDateResult {
  */
 export function useFormatDate(
   dateInput: Date | string | null | undefined,
-  { kind = "instant" }: { kind?: DateKind } = {},
+  {
+    kind = "instant",
+    style = "medium",
+  }: { kind?: DateKind; style?: DateStyle } = {},
 ): FormattedDateResult {
   return useMemo(() => {
     if (!dateInput) {
@@ -49,7 +53,7 @@ export function useFormatDate(
         };
       }
 
-      const formatted = formatMediumDate(date, "es-AR", { kind });
+      const formatted = formatDate(date, "es-AR", { kind, style });
 
       return {
         formatted,
@@ -63,5 +67,5 @@ export function useFormatDate(
         isValid: false,
       };
     }
-  }, [dateInput, kind]);
+  }, [dateInput, kind, style]);
 }
