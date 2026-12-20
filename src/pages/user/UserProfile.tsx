@@ -23,8 +23,8 @@ export default function UserProfile() {
     fetchFn: userService.getProfile,
   });
 
-  const subscriptionStartDate = useFormatDate(user?.subscription?.startDate);
-  const subscriptionEndDate = useFormatDate(user?.subscription?.endDate);
+  const subscriptionStartDate = useFormatDate(user?.subscription?.startDate, { style: "numeric" });
+  const subscriptionEndDate = useFormatDate(user?.subscription?.endDate, { style: "numeric" });
 
   const handleLogout = async () => {
     await logout();

@@ -1,4 +1,4 @@
-import { formatMediumDate } from "./formatDateInZone";
+import { formatDate } from "./formatDateInZone";
 
 const MINUTE = 60_000;
 const HOUR = MINUTE * 60;
@@ -18,5 +18,5 @@ export function formatRelativeTime(dateStr: string): string {
   if (diff < DAY) return `Hace ${Math.floor(diff / HOUR)}h`;
   if (diff < WEEK) return `Hace ${Math.floor(diff / DAY)}d`;
 
-  return formatMediumDate(date, "es-ES");
+  return formatDate(date, "es-ES");
 }

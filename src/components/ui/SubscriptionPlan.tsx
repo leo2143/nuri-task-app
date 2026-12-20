@@ -8,7 +8,6 @@ import { checkGreen, flowerCutRight } from "../../assets/svg-icons";
 
 /** Beneficios que se listan del plan premium. */
 const PREMIUM_FEATURES = [
-  "Submetas ilimitadas",
   "Metas ilimitadas",
   "Métricas",
   "Moodboard",

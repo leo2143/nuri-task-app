@@ -9,9 +9,18 @@ export type DateKind = "instant" | "calendarDate";
 /** Zona fija con la que el servidor interpreta y muestra los instantes */
 const APP_TIME_ZONE = "America/Argentina/Buenos_Aires";
 
+/** Estilo de la fecha: medium ("1 ene 2024") o numeric ("01/01/2024"). */
+export type DateStyle = "medium" | "numeric";
+
 interface DateDisplayOptions {
   kind?: DateKind;
+  style?: DateStyle;
 }
+
+const STYLE_OPTIONS: Record<DateStyle, Intl.DateTimeFormatOptions> = {
+  medium: { dateStyle: "medium" },
+  numeric: { day: "2-digit", month: "2-digit", year: "numeric" },
+};
 
 /** Fecha de calendario → "YYYY-MM-DD" (día UTC guardado), formato de los inputs de fecha. */
 export function toDateInputValue(date: Date | string): string {
@@ -24,23 +33,16 @@ export function toCalendarDateIso(ymd: string): string {
 }
 
 /**
- * Formatea una fecha en formato medio ("1 ene 2024") según su tipo.
+ * Formatea una fecha según su tipo y estilo (por defecto, medio: "1 ene 2024").
  * @param date Fecha válida
  */
-export function formatMediumDate(
+export function formatDate(
   date: Date,
   locale: string,
-  { kind = "instant" }: DateDisplayOptions = {},
+  { kind = "instant", style = "medium" }: DateDisplayOptions = {},
 ): string {
-  if (kind === "calendarDate") {
-    return new Intl.DateTimeFormat(locale, {
-      dateStyle: "medium",
-      timeZone: "UTC",
-    }).format(date);
-  }
-
   return new Intl.DateTimeFormat(locale, {
-    dateStyle: "medium",
-    timeZone: APP_TIME_ZONE,
+    ...STYLE_OPTIONS[style],
+    timeZone: kind === "calendarDate" ? "UTC" : APP_TIME_ZONE,
   }).format(date);
 }
