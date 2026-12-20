@@ -120,8 +120,8 @@ export default function Select({
     .trim();
 
   const dropdownStyles = darkMode
-    ? "absolute z-50 w-full -mt-0.5 bg-white/10 border-2 border-t-transparent border-white/20 rounded-b-lg max-h-60 overflow-auto"
-    : "absolute z-50 w-full -mt-0.5 bg-white border-2 border-t-transparent border-brand/50 rounded-b-lg shadow-brand-glow max-h-60 overflow-auto";
+    ? "absolute z-20 w-full -mt-0.5 bg-white/10 border-2 border-t-transparent border-white/20 rounded-b-lg max-h-60 overflow-auto"
+    : "absolute z-20 w-full -mt-0.5 bg-white border-2 border-t-transparent border-brand/50 rounded-b-lg shadow-brand-glow max-h-60 overflow-auto";
 
   const optionStyles = (isSelected: boolean) =>
     darkMode
