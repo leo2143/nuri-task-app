@@ -89,6 +89,7 @@ export interface IUserProfile {
     isActive: boolean;
     startDate: string | null;
     endDate: string | null;
+    cancelledAt?: string | null;
     welcomePending?: boolean;
   };
   profileImageUrl: string | null;
@@ -111,6 +112,7 @@ export interface IAuthUser {
   profileImageUrl?: string;
   subscription?: {
     isActive: boolean;
+    cancelledAt?: string | null;
     welcomePending?: boolean;
   };
   onboardingCompleted?: boolean;

@@ -7,6 +7,7 @@ interface ISubscriptionData {
     isActive: boolean;
     startDate: string | null;
     endDate: string | null;
+    cancelledAt?: string | null;
     welcomePending?: boolean;
   };
 }

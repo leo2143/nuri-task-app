@@ -24,6 +24,7 @@ export default function UserProfile() {
   });
 
   const subscriptionStartDate = useFormatDate(user?.subscription?.startDate);
+  const subscriptionEndDate = useFormatDate(user?.subscription?.endDate);
 
   const handleLogout = async () => {
     await logout();
@@ -86,6 +87,7 @@ export default function UserProfile() {
   }
 
   const hasActiveSubscription = Boolean(user.subscription?.isActive);
+  const isSubscriptionCancelled = Boolean(user.subscription?.cancelledAt);
   const showPremiumUpsell = !user.isAdmin && !hasActiveSubscription;
 
   return (
@@ -155,27 +157,34 @@ export default function UserProfile() {
                 items={[
                   {
                     label: "Estado de suscripción",
-                    value: "Activa",
+                    value: isSubscriptionCancelled ? "Cancelada" : "Activa",
                   },
                   {
                     label: "Fecha de inicio",
                     value: subscriptionStartDate.formatted || "—",
                   },
-                  {
-                    label: "Renovación",
-                    value: "Automática mensual",
-                  },
+                  isSubscriptionCancelled
+                    ? {
+                        label: "Premium hasta",
+                        value: subscriptionEndDate.formatted || "—",
+                      }
+                    : {
+                        label: "Renovación",
+                        value: "Automática mensual",
+                      },
                 ]}
               />
-              <Button
-                type="button"
-                variant="secondary"
-                fullWidth
-                onClick={handleCancelSubscription}
-                disabled={isCancelling}
-              >
-                {isCancelling ? "Cancelando..." : "Cancelar suscripción"}
-              </Button>
+              {!isSubscriptionCancelled && (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  fullWidth
+                  onClick={handleCancelSubscription}
+                  disabled={isCancelling}
+                >
+                  {isCancelling ? "Cancelando..." : "Cancelar suscripción"}
+                </Button>
+              )}
             </>
           ) : showPremiumUpsell ? (
             <article className="w-full bg-brand/15 rounded-xl p-6 text-center">
