@@ -106,6 +106,7 @@ export default function ForgotPassword() {
               label="Correo electrónico"
               placeholder="juanperez@email.com"
               required
+              hideRequiredMark
               autoComplete="email"
               disabled={loading}
               error={emailError}

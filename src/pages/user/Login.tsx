@@ -134,6 +134,7 @@ export default function Login() {
             label="Correo electrónico"
             placeholder="tuemail@email.com"
             required
+            hideRequiredMark
             autoComplete="email"
             disabled={loading}
             error={emailError}
@@ -149,6 +150,7 @@ export default function Login() {
             label="Contraseña"
             placeholder="**********"
             required
+            hideRequiredMark
             autoComplete="current-password"
             disabled={loading}
             error={passwordError}
