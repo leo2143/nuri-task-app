@@ -44,6 +44,7 @@ function toAuthUser(profile: IUserProfile): IAuthUser {
     subscription: profile.subscription
       ? {
           isActive: profile.subscription.isActive,
+          cancelledAt: profile.subscription.cancelledAt,
           welcomePending: profile.subscription.welcomePending,
         }
       : undefined,
@@ -155,6 +156,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
               ...prevUser,
               subscription: {
                 isActive: data.subscription.isActive,
+                cancelledAt: data.subscription.cancelledAt,
                 welcomePending:
                   !welcomeHandledRef.current &&
                   !!data.subscription.welcomePending,
@@ -177,7 +179,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return true;
   }, []);
 
-  // Refresca la suscripción al volver a la pestaña para detectar un pago confirmado
+  // Refresca la suscripción al volver a la pestaña para detectar un pago confirmado o el fin del período pagado
   useEffect(() => {
     const handleVisibility = () => {
       const current = userRef.current;
@@ -185,7 +187,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         document.visibilityState !== "visible" ||
         !current ||
         current.isAdmin ||
-        current.subscription?.isActive
+        (current.subscription?.isActive && !current.subscription.cancelledAt)
       ) {
         return;
       }
