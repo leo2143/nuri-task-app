@@ -6,6 +6,7 @@ export type { FormattedDateResult } from "./useFormatDate";
 export { useCloudinaryUpload, getImageErrorMessage } from "./useCloudinaryUpload";
 export { useUnsavedChanges } from "./useUnsavedChanges";
 export { useGoalLimit } from "./useGoalLimit";
+export { useBodyBackground } from "./useBodyBackground";
 
 export { useFetchById, useFetchList, useFetchData } from "./useFetch";
 export type {

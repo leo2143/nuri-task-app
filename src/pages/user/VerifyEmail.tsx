@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Button, TramaHeader } from "../../components/ui";
 import Loading from "../../components/Loading";
-import { useAppNavigate, useAuthActions } from "../../hooks";
+import { useAppNavigate, useAuthActions, useBodyBackground } from "../../hooks";
 import { userService } from "../../services/userService";
 import { nuriAlegre, nuriTriste } from "../../assets/ilustrations";
 
@@ -11,6 +11,7 @@ type VerifyState = "loading" | "success" | "error";
 
 /** Verifica el email con el token de la URL y muestra el resultado. */
 export default function VerifyEmail() {
+  useBodyBackground("bg-secondary");
   const [searchParams] = useSearchParams();
   const navigate = useAppNavigate();
   const { login } = useAuthActions();

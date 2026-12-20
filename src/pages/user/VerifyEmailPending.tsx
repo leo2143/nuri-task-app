@@ -1,12 +1,13 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { Link } from "react-router-dom";
 import { Button, TramaHeader } from "../../components/ui";
-import { useAuth } from "../../hooks";
+import { useAuth, useBodyBackground } from "../../hooks";
 import { userService } from "../../services/userService";
 import { nuriManitoJuntas } from "../../assets/ilustrations";
 
 /** Pantalla que pide verificar el email, con reenvío del correo con espera entre envíos. */
 export default function VerifyEmailPending() {
+  useBodyBackground("bg-secondary");
   const { user, logout } = useAuth();
   const [cooldown, setCooldown] = useState(0);
   const [sending, setSending] = useState(false);
