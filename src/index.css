@@ -115,6 +115,16 @@
       background-size: auto 120px;
     }
 
+    /* Login ocupa justo el alto visible y su panel cubre la zona segura inferior */
+    .login-screen {
+      min-height: calc(100dvh - env(safe-area-inset-top));
+      margin-bottom: calc(-1 * env(safe-area-inset-bottom));
+    }
+
+    .login-panel {
+      padding-bottom: calc(2.5rem + env(safe-area-inset-bottom));
+    }
+
     /* Trama negra — default de TramaHeader */
     .trama-black-bg {
       background-image: url("./assets/icons/trama-blue-black.svg");
