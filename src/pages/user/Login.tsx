@@ -110,12 +110,12 @@ export default function Login() {
   };
 
   return (
-    <section className="min-h-screen flex flex-col bg-background">
+    <section className="login-screen flex flex-col">
       {loading && <Loading />}
 
       <TramaHeader variant="white" />
 
-      <div className="relative flex-1 bg-secondary rounded-t-[2.5rem] px-8 pt-20 pb-10 flex flex-col">
+      <div className="login-panel relative flex-1 bg-secondary rounded-t-[2.5rem] px-8 pt-20 flex flex-col">
         <div className="mb-6 text-center">
           <h1 className="text-3xl font-heading font-bold text-neutral mb-2">
             Iniciar Sesión
